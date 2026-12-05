@@ -2020,6 +2020,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // AI Scan Action (Ultra-Fast 1-Pass Scanning)
   btnStartAiScan.addEventListener('click', async () => {
+    if (btnStartAiScan.disabled) return;
     if (currentCardFiles.length === 0) {
       showToast('Please upload a wedding card photo or PDF first!', 'error');
       return;
@@ -2029,6 +2030,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (apiKey === 'null' || apiKey === 'undefined') apiKey = '';
     const numFiles = currentCardFiles.length;
 
+    btnStartAiScan.disabled = true;
     showLoading(true, 'AI Scanning Card...', `Extracting details from ${numFiles} page(s) in seconds...`);
 
     try {
@@ -2046,7 +2048,6 @@ document.addEventListener('DOMContentLoaded', () => {
         body: formData
       });
       const res = await resp.json();
-      showLoading(false);
 
       if (res.success && res.data) {
         weddingData = res.data;
@@ -2065,8 +2066,10 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Scan error: ' + (res.error || 'Failed to extract'), 'error');
       }
     } catch (err) {
-      showLoading(false);
       showToast('Server connection failed: ' + err.message, 'error');
+    } finally {
+      showLoading(false);
+      btnStartAiScan.disabled = false;
     }
   });
 
