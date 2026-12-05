@@ -1,8 +1,11 @@
 import json
 import base64
 import os
+import re
+import threading
+import time
 import requests
-from typing import Dict, Any, List, Union
+from typing import Dict, Any, List, Tuple, Union
 from xml_engine import devanagari_to_english, get_english_order_name
 
 CHHATTISGARHI_CARD_SYSTEM_PROMPT = """
@@ -136,171 +139,289 @@ try:
 except Exception:
     DEFAULT_GEMINI_API_KEY = ""
 
-def get_candidate_api_keys(user_key: str = None) -> List[str]:
-    """Gathers all available API keys in priority order with deduplication."""
-    keys = []
-    # 1. User/client key (if valid string)
-    if user_key and isinstance(user_key, str):
-        clean_user = user_key.strip()
-        if clean_user and clean_user.lower() not in ["null", "undefined", "none", ""] and len(clean_user) >= 15:
-            keys.append(clean_user)
+_PLACEHOLDER_VALUES = {"null", "undefined", "none", ""}
+_KEY_ENV_NAMES = (
+    "GEMINI_API_KEY",
+    "GEMINI_API_KEYS",
+    "GEMINI_API_KEY_1",
+    "GEMINI_API_KEY_2",
+    "GEMINI_API_KEY_3",
+    "GEMINI_API_KEY_4",
+    "GEMINI_BACKUP_KEY",
+)
 
-    # 2. Environment variable
-    env_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if env_key and env_key not in keys and env_key.lower() not in ["null", "undefined", "none", ""]:
-        keys.append(env_key)
 
-    # 3. .env file in project directory
+def _parse_api_keys_value(raw_value: str) -> List[str]:
+    """Splits a single or comma/newline-delimited key string into valid API keys."""
+    if not raw_value or not isinstance(raw_value, str):
+        return []
+    parsed_keys = []
+    for part in re.split(r"[,\r\n]+", raw_value):
+        clean_key = part.strip().strip('"').strip("'").strip()
+        if clean_key and clean_key.lower() not in _PLACEHOLDER_VALUES and len(clean_key) >= 15:
+            parsed_keys.append(clean_key)
+    return parsed_keys
+
+
+def _load_env_file_values() -> Dict[str, str]:
+    """Reads key=value pairs from the project .env file if present."""
+    values: Dict[str, str] = {}
     try:
         env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
         if os.path.exists(env_path):
             with open(env_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    if line.startswith("GEMINI_API_KEY="):
-                        file_k = line.split("=", 1)[1].strip()
-                        if file_k and file_k not in keys and file_k.lower() not in ["null", "undefined", "none", ""]:
-                            keys.append(file_k)
-                        break
+                for raw_line in f:
+                    line = raw_line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    k, v = line.split("=", 1)
+                    values[k.strip()] = v.strip()
     except Exception:
         pass
+    return values
 
-    # 4. Embedded fallback key (guarantees scanning always works seamlessly)
-    if DEFAULT_GEMINI_API_KEY and DEFAULT_GEMINI_API_KEY not in keys:
-        keys.append(DEFAULT_GEMINI_API_KEY)
+
+def get_candidate_api_keys(user_key: str = None) -> List[str]:
+    """Gathers all available API keys in priority order with deduplication."""
+    keys: List[str] = []
+
+    def add_raw(raw_val: str):
+        for candidate in _parse_api_keys_value(raw_val):
+            if candidate not in keys:
+                keys.append(candidate)
+
+    # 1. User/client key (supports single or comma-separated keys)
+    add_raw(user_key)
+
+    # 2. Environment variables (GEMINI_API_KEY, GEMINI_API_KEYS, GEMINI_API_KEY_2, etc.)
+    for env_name in _KEY_ENV_NAMES:
+        add_raw(os.environ.get(env_name, ""))
+
+    # 3. .env file in project directory
+    env_values = _load_env_file_values()
+    for env_name in _KEY_ENV_NAMES:
+        add_raw(env_values.get(env_name, ""))
+
+    # 4. Embedded fallback key (last-resort fallback if no other working key is set)
+    add_raw(DEFAULT_GEMINI_API_KEY)
 
     return keys
 
-def call_gemini_vision(parts: List[Dict[str, Any]], api_key: str = None) -> Dict[str, Any]:
-    """Helper to call Gemini API with vision parts, multi-model fallback, safety settings and JSON response parsing."""
-    import time
 
+def _extract_json_from_response(resp_json: Dict[str, Any]) -> Dict[str, Any]:
+    """Extracts and parses a non-empty JSON dict from a Gemini generateContent response."""
+    candidates = resp_json.get("candidates") or []
+    if not candidates:
+        raise ValueError("Empty candidates in Gemini response")
+
+    parts_out = candidates[0].get("content", {}).get("parts") or []
+    text = (parts_out[0].get("text", "") if parts_out else "").strip()
+    if not text:
+        raise ValueError("Empty text in Gemini candidate")
+
+    if text.startswith("```json"):
+        text = text[7:]
+    elif text.startswith("```"):
+        text = text[3:]
+    if text.endswith("```"):
+        text = text[:-3]
+    text = text.strip()
+
+    try:
+        parsed = json.loads(text)
+    except Exception:
+        s_idx = text.find("{")
+        e_idx = text.rfind("}")
+        if s_idx == -1 or e_idx == -1 or e_idx <= s_idx:
+            raise
+        parsed = json.loads(text[s_idx:e_idx + 1])
+
+    if not isinstance(parsed, dict) or len(parsed) == 0:
+        raise ValueError("Gemini returned empty or non-object JSON")
+    return parsed
+
+
+def _extract_retry_delay_seconds(resp_text: str) -> float:
+    """Extracts suggested retry delay in seconds from a Gemini 429 response body."""
+    match = re.search(r'"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"', resp_text)
+    if not match:
+        match = re.search(r'retry in\s+(\d+(?:\.\d+)?)s', resp_text, re.IGNORECASE)
+    if match:
+        try:
+            return float(match.group(1))
+        except ValueError:
+            return 0.0
+    return 0.0
+
+
+_COOLDOWN_LOCK = threading.Lock()
+_MODEL_COOLDOWN_UNTIL: Dict[Tuple[str, str], float] = {}
+
+
+def _is_in_cooldown(api_key: str, model: str, now: float = None) -> bool:
+    """Returns True if (api_key, model) is temporarily cooled down after a 429/503."""
+    ts = now if now is not None else time.time()
+    with _COOLDOWN_LOCK:
+        until = _MODEL_COOLDOWN_UNTIL.get((api_key, model), 0.0)
+        if until > ts:
+            return True
+        if until:
+            _MODEL_COOLDOWN_UNTIL.pop((api_key, model), None)
+        return False
+
+
+def _mark_cooldown(api_key: str, model: str, seconds: float):
+    """Puts (api_key, model) on temporary cooldown to avoid hammering throttled endpoints."""
+    if seconds <= 0:
+        return
+    until = time.time() + seconds
+    with _COOLDOWN_LOCK:
+        prev = _MODEL_COOLDOWN_UNTIL.get((api_key, model), 0.0)
+        if until > prev:
+            _MODEL_COOLDOWN_UNTIL[(api_key, model)] = until
+
+
+def _try_gemini_model(
+    model: str,
+    current_key: str,
+    key_tag: str,
+    parts: List[Dict[str, Any]],
+    safety_settings: List[Dict[str, str]],
+    attempt: int,
+) -> tuple:
+    """Attempts a single Gemini generateContent call; returns (parsed, error, is_dead_key, retry_delay)."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={current_key}"
+    payload = {
+        "contents": [{"parts": parts}],
+        "generationConfig": {
+            "temperature": 0.1,
+            "response_mime_type": "application/json",
+        },
+        "safetySettings": safety_settings,
+    }
+    headers = {"Content-Type": "application/json"}
+    req_timeout = 16 if attempt == 0 else 22
+
+    try:
+        res = requests.post(url, json=payload, headers=headers, timeout=req_timeout)
+    except requests.exceptions.Timeout:
+        print(f"⚠️ [AI Scanner] {model} timed out (>{req_timeout}s), falling back to next model...")
+        return None, f"{model} request timed out (>{req_timeout}s)", False, 0.0
+    except Exception as req_err:
+        print(f"⚠️ [AI Scanner] {model} error: {req_err}")
+        return None, f"{model} connection exception: {str(req_err)}", False, 0.0
+
+    # Retry once without response_mime_type if rejected by a specific model
+    if res.status_code == 400 and ("response_mime_type" in res.text or "generation_config" in res.text.lower()):
+        payload["generationConfig"].pop("response_mime_type", None)
+        try:
+            res = requests.post(url, json=payload, headers=headers, timeout=req_timeout)
+        except requests.exceptions.Timeout:
+            return None, f"{model} plain-mode timed out (>{req_timeout}s)", False, 0.0
+        except Exception as req_err:
+            return None, f"{model} plain-mode connection exception: {str(req_err)}", False, 0.0
+
+    if res.status_code == 200:
+        try:
+            parsed = _extract_json_from_response(res.json())
+            print(f"✅ [AI Scanner] Extracted card details using {model} / {key_tag} (attempt {attempt + 1})")
+            return parsed, None, False, 0.0
+        except Exception as parse_err:
+            print(f"⚠️ [AI Scanner] {model} parse error: {parse_err}, trying next model...")
+            return None, f"{model} returned non-JSON text: {str(parse_err)}", False, 0.0
+
+    if res.status_code in (400, 403) and (
+        "API_KEY_INVALID" in res.text
+        or "API key not valid" in res.text
+        or "PERMISSION_DENIED" in res.text
+    ):
+        print(f"⚠️ [AI Scanner] Key {key_tag} invalid/denied ({res.status_code}), switching to backup key...")
+        return None, f"API key {key_tag} invalid: {res.text[:100]}", True, 0.0
+
+    if res.status_code == 429:
+        delay = _extract_retry_delay_seconds(res.text)
+        _mark_cooldown(current_key, model, min(max(delay, 45.0), 120.0))
+        print(f"⚠️ [AI Scanner] {model} ({key_tag}) hit 429 quota/rate-limit, trying next model...")
+        return None, f"API key {key_tag} ({model}) quota exhausted: {res.text[:120]}", False, delay
+
+    if res.status_code == 503:
+        _mark_cooldown(current_key, model, 30.0)
+        print(f"⚠️ [AI Scanner] {model} busy (503), falling back to next model...")
+        return None, f"{model} returned 503: {res.text[:100]}", False, 0.0
+
+    if res.status_code == 404:
+        _mark_cooldown(current_key, model, 3600.0)
+        print(f"⚠️ [AI Scanner] {model} not found (404), trying next model...")
+        return None, f"{model} unavailable (404)", False, 0.0
+
+    print(f"⚠️ [AI Scanner] {model} HTTP {res.status_code}: {res.text[:100]}")
+    return None, f"{model} returned {res.status_code}: {res.text[:120]}", False, 0.0
+
+
+def call_gemini_vision(parts: List[Dict[str, Any]], api_key: str = None) -> Dict[str, Any]:
+    """Calls Gemini Vision API with multi-model and multi-key fallback and JSON parsing."""
     candidate_keys = get_candidate_api_keys(api_key)
     if not candidate_keys:
         raise RuntimeError("No Gemini API key available. Please configure GEMINI_API_KEY.")
 
-    # High-reliability candidate models in order of speed and stability
+    # Ordered across distinct active Flash / Flash-Lite model families for speed & resilience
     candidate_models = [
         "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.6-flash",
         "gemini-3-flash-preview",
         "gemini-3.5-flash-lite",
-        "gemini-3.8-flash",
-        "gemini-3.6-flash",
+        "gemini-3.1-flash-lite-preview",
         "gemini-3.7-flash",
-        "gemini-3.1-flash-lite",
-        "gemini-flash-latest"
     ]
 
     safety_settings = [
         {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_NONE"},
         {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_NONE"},
         {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_NONE"},
-        {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"}
+        {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_NONE"},
     ]
 
     last_error = None
+    dead_keys = set()
+    shortest_retry_delay = 0.0
+    saw_rate_limit = False
 
     for attempt in range(2):
+        now = time.time()
+        # Only skip cooled-down pairs if at least one non-cooled-down (key, model) pair exists
+        has_ready_pair = any(
+            (k not in dead_keys) and not _is_in_cooldown(k, m, now)
+            for k in candidate_keys
+            for m in candidate_models
+        )
+
         for current_key in candidate_keys:
+            if current_key in dead_keys:
+                continue
             key_tag = f"...{current_key[-6:]}" if len(current_key) > 6 else "key"
             for model in candidate_models:
-                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={current_key}"
-                payload = {
-                    "contents": [{"parts": parts}],
-                    "generationConfig": {
-                        "temperature": 0.1,
-                        "response_mime_type": "application/json"
-                    },
-                    "safetySettings": safety_settings
-                }
-                headers = {"Content-Type": "application/json"}
-
-                try:
-                    res = requests.post(url, json=payload, headers=headers, timeout=18)
-
-                    if res.status_code == 200:
-                        try:
-                            resp_json = res.json()
-                            candidates = resp_json.get("candidates", [])
-                            if candidates:
-                                text = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
-                                if text.startswith("```json"):
-                                    text = text[7:]
-                                if text.startswith("```"):
-                                    text = text[3:]
-                                if text.endswith("```"):
-                                    text = text[:-3]
-                                text = text.strip()
-                                parsed = json.loads(text)
-                                if isinstance(parsed, dict) and len(parsed) > 0:
-                                    print(f"✅ [AI Scanner] Successfully extracted card details using model {model} (attempt {attempt+1})")
-                                    return parsed
-                        except Exception as parse_err:
-                            # Try substring extraction
-                            try:
-                                s_idx = text.find("{")
-                                e_idx = text.rfind("}")
-                                if s_idx != -1 and e_idx != -1 and e_idx > s_idx:
-                                    parsed = json.loads(text[s_idx:e_idx + 1])
-                                    if isinstance(parsed, dict):
-                                        print(f"✅ [AI Scanner] Successfully parsed JSON substring with model {model}")
-                                        return parsed
-                            except Exception:
-                                pass
-                            last_error = f"{model} returned non-JSON text: {str(parse_err)}"
-                            print(f"⚠️ [AI Scanner] {model} parse error: {parse_err}, trying next model...")
-                            continue
-
-                    # If response_mime_type is rejected by any specific model (400 bad request)
-                    elif res.status_code == 400 and ("response_mime_type" in res.text or "generation_config" in res.text.lower()):
-                        payload["generationConfig"].pop("response_mime_type", None)
-                        res2 = requests.post(url, json=payload, headers=headers, timeout=18)
-                        if res2.status_code == 200:
-                            resp_json2 = res2.json()
-                            candidates = resp_json2.get("candidates", [])
-                            if candidates:
-                                text = candidates[0].get("content", {}).get("parts", [{}])[0].get("text", "").strip()
-                                if text.startswith("```json"): text = text[7:]
-                                if text.startswith("```"): text = text[3:]
-                                if text.endswith("```"): text = text[:-3]
-                                text = text.strip()
-                                parsed = json.loads(text)
-                                if isinstance(parsed, dict) and len(parsed) > 0:
-                                    print(f"✅ [AI Scanner] Successfully extracted data using {model} (plain mode)")
-                                    return parsed
-
-                    # If API Key is Invalid or Permission Denied: switch to backup key immediately
-                    elif res.status_code in (400, 403) and ("API_KEY_INVALID" in res.text or "API key not valid" in res.text or "PERMISSION_DENIED" in res.text):
-                        print(f"⚠️ [AI Scanner] Key {key_tag} is invalid/denied ({res.status_code}), switching to backup key...")
-                        last_error = f"API key {key_tag} invalid: {res.text[:100]}"
-                        break
-
-                    # If Quota Exceeded on this key: switch to backup key immediately
-                    elif res.status_code == 429 and ("RESOURCE_EXHAUSTED" in res.text or "quota" in res.text.lower()):
-                        print(f"⚠️ [AI Scanner] Key {key_tag} quota exhausted (429), switching to backup key...")
-                        last_error = f"API key {key_tag} quota exhausted: {res.text[:100]}"
-                        break
-
-                    # If High Demand (503) or temporary error:
-                    elif res.status_code in (503, 429, 500, 502, 504):
-                        last_error = f"{model} returned {res.status_code} ({res.text[:100]})"
-                        print(f"⚠️ [AI Scanner] {model} busy ({res.status_code}), falling back to next candidate model...")
-                        continue
-
-                    else:
-                        last_error = f"{model} returned {res.status_code}: {res.text[:120]}"
-                        print(f"⚠️ [AI Scanner] {model} HTTP {res.status_code}: {res.text[:100]}")
-
-                except requests.exceptions.Timeout:
-                    last_error = f"{model} request timed out (>18s)"
-                    print(f"⚠️ [AI Scanner] {model} timed out (>18s), falling back to next model...")
-                    continue
-                except Exception as req_err:
-                    last_error = f"{model} connection exception: {str(req_err)}"
-                    print(f"⚠️ [AI Scanner] {model} error: {req_err}")
+                if attempt == 0 and has_ready_pair and _is_in_cooldown(current_key, model, now):
                     continue
 
-        if attempt == 0:
-            time.sleep(1.2)
+                parsed, err, is_dead, retry_delay = _try_gemini_model(
+                    model, current_key, key_tag, parts, safety_settings, attempt
+                )
+                if parsed is not None:
+                    return parsed
+                last_error = err
+                if retry_delay > 0 or ("quota exhausted" in (err or "")):
+                    saw_rate_limit = True
+                    if retry_delay > 0 and (shortest_retry_delay == 0.0 or retry_delay < shortest_retry_delay):
+                        shortest_retry_delay = retry_delay
+                if is_dead:
+                    dead_keys.add(current_key)
+                    break
+
+        if attempt == 0 and len(dead_keys) < len(candidate_keys):
+            sleep_secs = min(max(shortest_retry_delay, 2.5), 8.0) if saw_rate_limit else 1.5
+            time.sleep(sleep_secs)
 
     raise RuntimeError(f"Gemini API Error: All models/keys exhausted. Last error: {last_error}")
 
@@ -382,21 +503,6 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
 
     if not pages_list:
         raise ValueError("No card images or PDF pages provided for scan")
-
-    if not api_key:
-        api_key = os.environ.get("GEMINI_API_KEY")
-
-    if not api_key:
-        env_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
-        if os.path.exists(env_path):
-            with open(env_path, "r", encoding="utf-8") as f:
-                for line in f:
-                    if line.startswith("GEMINI_API_KEY="):
-                        api_key = line.split("=", 1)[1].strip()
-                        break
-
-    if not api_key:
-        api_key = os.environ.get("GEMINI_API_KEY", "")
 
     # -----------------------------------------------------------------
     # FAST SINGLE-PASS DEEP EXTRACTION (Ultra-Optimized)
