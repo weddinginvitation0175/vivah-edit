@@ -534,6 +534,27 @@ def get_details_font_size(text: str) -> str:
         return "10.500000"
 
 
+def get_scaled_font_size(text_elem, new_text: str, fallback_size: str, preserve_scale: bool) -> str:
+    """Preserves template font size/scale balance when preserve_scale is enabled."""
+    if not preserve_scale:
+        return fallback_size
+    orig_size_str = text_elem.get("size", "")
+    content_elem = text_elem.find("content")
+    orig_text = content_elem.text if content_elem is not None and content_elem.text else ""
+    try:
+        orig_size = float(orig_size_str)
+    except (TypeError, ValueError):
+        return fallback_size
+    if orig_size <= 0:
+        return fallback_size
+    orig_lines = max(1, len([l for l in orig_text.strip().splitlines() if l.strip()]))
+    new_lines = max(1, len([l for l in new_text.strip().splitlines() if l.strip()]))
+    if new_lines <= orig_lines:
+        return f"{orig_size:.6f}"
+    scaled = max(orig_size * 0.65, orig_size * (orig_lines / new_lines))
+    return f"{scaled:.6f}"
+
+
 MAPS_DIR = os.path.join(os.path.dirname(__file__), "templates", "maps")
 os.makedirs(MAPS_DIR, exist_ok=True)
 
@@ -960,6 +981,8 @@ def generate_wedding_xml(
     processed_tids = set()
     vhost_raw = layers.get("vinit_host", [])
     vinit_host_ids = vhost_raw if isinstance(vhost_raw, list) else ([vhost_raw] if vhost_raw else [])
+    clear_layers = set(layers.get("clear_layers", []) or [])
+    preserve_font_scale = bool(layers.get("preserve_font_scale", False))
 
     for text_elem in root.iter("text"):
         tid = text_elem.get("id")
@@ -1070,7 +1093,7 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
-            text_elem.set("size", slide1_details_size)
+            text_elem.set("size", get_scaled_font_size(text_elem, slide1_details_text, slide1_details_size, preserve_font_scale))
             content_elem.text = slide1_details_text
 
         elif tid in [slide1_info.get("address_id"), layers.get("slide1_address"), layers.get("groom_address")]:
@@ -1105,7 +1128,7 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
-            text_elem.set("size", slide2_details_size)
+            text_elem.set("size", get_scaled_font_size(text_elem, slide2_details_text, slide2_details_size, preserve_font_scale))
             content_elem.text = slide2_details_text
 
         elif tid in [slide2_info.get("address_id"), layers.get("slide2_address"), layers.get("bride_address")]:
@@ -1169,7 +1192,6 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
-            text_elem.set("size", vinit_font_size)
             v_lines = [line.strip() for line in vinit_names.split("\n") if line.strip()]
             if layers.get("vinit_host") and len(v_lines) > 1:
                 details_vinit = "\n".join(v_lines[1:])
@@ -1187,9 +1209,11 @@ def generate_wedding_xml(
                 if venue_dist:
                     clean_vd = re.sub(r"^जिला\s*[-–:]?\s*", "", venue_dist).strip()
                     v_loc.append(f"जिला - {clean_vd}")
-                content_elem.text = f"{details_vinit}\n" + ", \n".join(v_loc)
+                final_vinit_text = f"{details_vinit}\n" + ", \n".join(v_loc)
             else:
-                content_elem.text = details_vinit
+                final_vinit_text = details_vinit
+            text_elem.set("size", get_scaled_font_size(text_elem, final_vinit_text, vinit_font_size, preserve_font_scale))
+            content_elem.text = final_vinit_text
 
         # Main Wedding Date layer
         elif tid == layers.get("main_date"):
@@ -1289,6 +1313,11 @@ def generate_wedding_xml(
             if use_unicode: text_elem.set("font", unicode_devanagari_font)
             content_elem.text = format_slot_day(slot4)
 
+        elif tid in clear_layers:
+            processed_tids.add(tid)
+            content_elem.text = ""
+            text_elem.set("hidden", "true")
+
     # Dynamic Ceremony slots updating (for any custom templates with detected ceremony slots)
     for idx, slot_info in enumerate(ceremonies):
         if idx >= len(slots):
@@ -1315,10 +1344,14 @@ def generate_wedding_xml(
                     d_str = format_slot_date(slot)
                     day_str = format_slot_day(slot)
                     d_clean = d_str if d_str.startswith("दिनांक") else f"दिनांक - {d_str}"
-                    day_clean = day_str if day_str.startswith("दिन") else f"दिन - {day_str}"
+                    day_trimmed = day_str.strip()
                     if font_mode == "unicode":
                         el.set("font", unicode_devanagari_font)
-                    el.find("content").text = f"{d_clean}\n{day_clean} "
+                    if day_trimmed:
+                        day_clean = day_trimmed if (day_trimmed.startswith("दिन") or "||" in day_trimmed) else f"दिन - {day_trimmed}"
+                        el.find("content").text = f"{d_clean}\n{day_clean} "
+                    else:
+                        el.find("content").text = d_clean
         elif slot_info.get("type") == "combined_inline":
             dd_id = slot_info.get("date_day_id")
             if dd_id and dd_id not in processed_tids:
@@ -1336,7 +1369,7 @@ def generate_wedding_xml(
                         prefix_day = f"दिन- {day_val}" if (day_val and not day_val.startswith("दिन")) else day_val
                         el.find("content").text = f"{prefix_day} {d_val}".strip() if prefix_day else d_val
                     else:
-                        el.find("content").text = f"{d_val}, {day_val}"
+                        el.find("content").text = f"{d_val}, {day_val}" if (d_val and day_val) else (d_val or day_val)
         elif slot_info.get("type") == "separate":
             d_id = slot_info.get("date_id")
             if d_id and d_id not in processed_tids:
@@ -1387,12 +1420,18 @@ def generate_wedding_xml(
     s2_shape = layers.get("slide2_photo_shape")
     s3_shape = layers.get("slide3_photo_shape")
 
+    s1_group = layers.get("slide1_photo_group")
+    s2_group = layers.get("slide2_photo_group")
+    s3_group = layers.get("slide3_photo_group")
+
     for embed in root.iter("embedScene"):
         eid = embed.get("id")
-        if eid == "102400169":
+        if eid in [s1_group, "102400169"]:
             embed.set("label", first_label)
-        elif eid == "102400177":
+        elif eid in [s2_group, "102400177"]:
             embed.set("label", second_label)
+        elif s3_group and eid == s3_group:
+            embed.set("label", "📸 COUPLE PHOTO")
 
     for shape in root.iter("shape"):
         sid = shape.get("id")
