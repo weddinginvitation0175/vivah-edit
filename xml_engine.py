@@ -385,6 +385,70 @@ def adjust_functions(data: dict, target_slots: int = 4) -> list:
             {"title": "आशीर्वाद समारोह", "date": "12.07.2026", "day": "गुरुवार", "time": ""}
         ]
 
+    # CASE: 2 target slots (e.g. 2-ceremony templates like Ganesh design)
+    if target_slots == 2:
+        def _merge_event_group(evs: list) -> dict:
+            if len(evs) == 1:
+                return evs[0]
+            titles = []
+            seen_tokens = set()
+            for ev in evs:
+                raw_t = (ev.get("title") or "").strip()
+                if not raw_t:
+                    continue
+                sub_parts = [p.strip() for p in re.split(r"[,،/|]\s*|\s+(?:एवं|व|तथा)\s+", raw_t) if p.strip()]
+                new_parts = []
+                for p in sub_parts:
+                    if p not in seen_tokens:
+                        seen_tokens.add(p)
+                        new_parts.append(p)
+                if new_parts:
+                    titles.append(", ".join(new_parts))
+            dates = []
+            for ev in evs:
+                d = (ev.get("date") or "").strip()
+                if d and d not in dates:
+                    dates.append(d)
+            days = []
+            for ev in evs:
+                dy = (ev.get("day") or "").strip()
+                if dy and dy not in days:
+                    days.append(dy)
+            times = [(ev.get("time") or "").strip() for ev in evs if (ev.get("time") or "").strip()]
+            return {
+                "title": ", ".join(titles),
+                "date": " व ".join(dates),
+                "day": " व ".join(days),
+                "time": times[-1] if times else ""
+            }
+
+        if len(events) == 1:
+            s1 = events[0]
+            s2 = {
+                "title": "स्नेहिल निमंत्रण",
+                "date": "सपरिवार सादर आमंत्रित हैं",
+                "day": "|| शुभ विवाह ||",
+                "time": ""
+            }
+            return [s1, s2, s1, s1]
+        if len(events) == 2:
+            return [events[0], events[1], events[1], events[1]]
+
+        distinct_dates = []
+        for ev in events:
+            d = (ev.get("date") or "").strip()
+            if d and d not in distinct_dates:
+                distinct_dates.append(d)
+        if len(distinct_dates) == 2 and all((ev.get("date") or "").strip() for ev in events):
+            g1 = [ev for ev in events if ev["date"].strip() == distinct_dates[0]]
+            g2 = [ev for ev in events if ev["date"].strip() == distinct_dates[1]]
+        else:
+            g1 = events[:-1]
+            g2 = [events[-1]]
+        s1 = _merge_event_group(g1)
+        s2 = _merge_event_group(g2)
+        return [s1, s2, s2, s2]
+
     # CASE: 5 target slots (e.g. 5-ceremony templates)
     if target_slots == 5:
         if len(events) >= 5:
@@ -1154,8 +1218,17 @@ def generate_wedding_xml(
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
             if venue_gram:
-                clean_vg = re.sub(r"^ग्राम\s*[-–:]?\s*", "", venue_gram).strip()
-                content_elem.text = f"ग्राम - {clean_vg} " if ("भवन" not in clean_vg and "होटल" not in clean_vg and "लॉन" not in clean_vg) else f"स्थल - {venue_gram} "
+                clean_vg = re.sub(r"^(?:ग्राम|स्थल)\s*[-–:]?\s*", "", venue_gram).strip()
+                venue_keywords = ("भवन", "होटल", "लॉन", "मंदिर", "परिसर", "वाटिका", "पैलेस", "सदन", "रिसॉर्ट", "धर्मशाला", "मैरिज")
+                if layers.get("venue_include_district"):
+                    base_venue = f"स्थल - {clean_vg}" if any(k in clean_vg for k in venue_keywords) else f"ग्राम - {clean_vg}"
+                    if venue_dist and "जिला" not in clean_vg:
+                        clean_vd = re.sub(r"^जिला\s*[-–:]?\s*", "", venue_dist).strip()
+                        content_elem.text = f"{base_venue}\nजिला - {clean_vd} "
+                    else:
+                        content_elem.text = f"{base_venue} "
+                else:
+                    content_elem.text = f"ग्राम - {clean_vg} " if ("भवन" not in clean_vg and "होटल" not in clean_vg and "लॉन" not in clean_vg) else f"स्थल - {clean_vg} "
             else:
                 content_elem.text = "विवाह स्थल "
         elif tid == layers.get("venue_district") or tid == "102400215":
@@ -1218,11 +1291,22 @@ def generate_wedding_xml(
         # Main Wedding Date layer
         elif tid == layers.get("main_date"):
             processed_tids.add(tid)
-            wedding_date = slot4.get("date") or slot1.get("date") or "15-11-2026"
+            candidate_dates = [
+                s.get("date", "").strip()
+                for s in reversed(slots)
+                if s.get("date", "").strip() and s.get("date", "").strip() != "सपरिवार सादर आमंत्रित हैं"
+            ]
+            wedding_date = candidate_dates[0] if candidate_dates else "15-11-2026"
+            orig_md = (content_elem.text or "").strip()
             clean_date = wedding_date.replace("दिनांक - ", "").replace("दिनांक : ", "").strip()
+            found_dates = re.findall(r'\d{4}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]\d{2,4}', clean_date)
+            if found_dates:
+                clean_date = found_dates[-1]
             if re.match(r'^\d{4}-\d{2}-\d{2}$', clean_date):
                 parts = clean_date.split("-")
                 clean_date = f"{parts[2]}-{parts[1]}-{parts[0]}"
+            if "-" in orig_md and "." not in orig_md:
+                clean_date = clean_date.replace(".", "-").replace("/", "-")
             content_elem.text = clean_date
 
         # Branding
@@ -1406,7 +1490,11 @@ def generate_wedding_xml(
                 if time_val:
                     if font_mode == "unicode":
                         el.set("font", unicode_devanagari_font)
-                    el.find("content").text = time_val if (time_val.startswith("at ") or "बजे" in time_val) else f"at {time_val}"
+                    has_deva = bool(re.search(r"[\u0900-\u097F]", time_val))
+                    el.find("content").text = time_val if (time_val.startswith("at ") or "बजे" in time_val or has_deva) else f"at {time_val}"
+                elif slot_info.get("clear_if_empty"):
+                    el.find("content").text = ""
+                    el.set("hidden", "true")
 
     # Photo layer handling: Match card_side
     first_label = "📸 BRIDE PHOTO (दुल्हन)" if card_side == "bride" else "📸 GROOM PHOTO (दूल्हा)"
