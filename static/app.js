@@ -831,13 +831,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const serverDefault = data.default_template;
         const savedPref = localStorage.getItem(`preferred_template_id_${editorId}`);
 
-        // Target template priority: explicitly requested > localStorage > server default > first in list
+        // Target template priority: explicitly requested > server default > localStorage > first in list
         let activeId = selectedId;
         if (!activeId) {
-          if (savedPref && templates.some(t => t.id === savedPref)) {
-            activeId = savedPref;
-          } else if (serverDefault && templates.some(t => t.id === serverDefault)) {
+          if (serverDefault && templates.some(t => t.id === serverDefault)) {
             activeId = serverDefault;
+          } else if (savedPref && templates.some(t => t.id === savedPref)) {
+            activeId = savedPref;
           } else if (templates.length > 0) {
             activeId = templates[0].id;
           }
