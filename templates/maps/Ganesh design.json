@@ -1,0 +1,47 @@
+{
+  "layers": {
+    "pariwar": "102352030",
+    "pariwar_suffix": " की ओर से",
+    "preserve_font_scale": true,
+    "bride_honorific": "102352041",
+    "bride_slide_name": "102352040",
+    "bride_details": "102400527",
+    "groom_honorific": "102352052",
+    "groom_slide_name": "102400528",
+    "groom_details": "102352050",
+    "venue_header": "102400539",
+    "venue_gram": "102400538",
+    "venue_include_district": true,
+    "vinit_header": "102352081",
+    "vinit_details": "102352079",
+    "main_date": "102352088"
+  },
+  "ceremonies": [
+    {
+      "type": "combined_date_day",
+      "title_id": "102400529",
+      "date_day_id": "102352057"
+    },
+    {
+      "type": "combined_date_day",
+      "title_id": "102400534",
+      "date_day_id": "102400533",
+      "time_id": "102400536",
+      "clear_if_empty": true
+    }
+  ],
+  "person_slides": [
+    {
+      "startTime": 12000,
+      "honorific_id": "102352041",
+      "name_id": "102352040",
+      "details_id": "102400527"
+    },
+    {
+      "startTime": 18000,
+      "honorific_id": "102352052",
+      "name_id": "102400528",
+      "details_id": "102352050"
+    }
+  ]
+}
