@@ -941,22 +941,30 @@ async def delete_scanned_card(scan_id: str, auth: bool = Depends(require_auth)):
 async def generate_xml(
     data: str = Form(...),
     font_mode: str = Form("hybrid"),
-    template_name: str = Form("Green_Pink_2027_Final.xml"),
+    template_name: Optional[str] = Form(None),
     export_format: str = Form("auto"),
     editor_id: Optional[str] = Form(None),
+    x_editor_id: Optional[str] = Header(None),
     groom_photo: Optional[UploadFile] = File(None),
     bride_photo: Optional[UploadFile] = File(None),
     auth: dict = Depends(require_auth)
 ):
     try:
         parsed_data = json.loads(data)
+        target_id = (editor_id or x_editor_id or (auth.get("editor_id") if isinstance(auth, dict) else None) or "amar").strip().lower()
+        if not template_name or not template_name.strip():
+            ed_data = get_editors_data()
+            target_ed = next((e for e in ed_data.get("editors", []) if e.get("id", "").lower() == target_id), None)
+            cfg = get_config()
+            template_name = (target_ed.get("default_template") if target_ed else "") or cfg.get("default_template") or "Green_Pink_2027_Final.xml"
+        else:
+            template_name = template_name.strip()
         side = parsed_data.get("card_side", "groom")
         g_name = parsed_data.get("groom_name", "")
         b_name = parsed_data.get("bride_name", "")
         print(f"🎬 [API Generate] Template: {template_name} | Side: {side} | Groom: {g_name} | Bride: {b_name} | FontMode: {font_mode}")
         template_path = os.path.join(TEMPLATES_DIR, template_name)
         if not os.path.exists(template_path):
-            target_id = (editor_id or (auth.get("editor_id") if isinstance(auth, dict) else None) or "amar").strip().lower()
             alt_path = os.path.join(TEMPLATES_DIR, f"{target_id}_{template_name}")
             if os.path.exists(alt_path):
                 template_path = alt_path
