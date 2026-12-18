@@ -228,11 +228,11 @@ def get_editors_data() -> dict:
                 "avatar": "fa-crown",
                 "color": "from-amber-500 to-rose-600",
                 "templates": [
-                    "Blue Yellow Design 2027 final Copy.xml",
+                    "Balloon Design.xml",
                     "Green_Pink_2027_Final.xml",
-                    "Balloon Design.xml"
+                    "Titali Design.xml"
                 ],
-                "default_template": "Blue Yellow Design 2027 final Copy.xml"
+                "default_template": "Balloon Design.xml"
             },
             {
                 "id": "sunil",
