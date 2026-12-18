@@ -230,7 +230,7 @@ def get_editors_data() -> dict:
                 "templates": [
                     "Blue Yellow Design 2027 final Copy.xml",
                     "Green_Pink_2027_Final.xml",
-                    "White Yellow Design Final.xml"
+                    "Balloon Design.xml"
                 ],
                 "default_template": "Blue Yellow Design 2027 final Copy.xml"
             },
