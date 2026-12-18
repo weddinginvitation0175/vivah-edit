@@ -555,14 +555,22 @@ def clean_relation_prefix(name_str: str, prefixes: list) -> str:
 
 
 def format_cg_district(district: str) -> str:
-    """Ensures Chhattisgarh districts have mandatory '(छः गः)' short tag."""
+    """Ensures Chhattisgarh districts have mandatory '(छः गः)' short tag, while preserving explicit non-CG state tags."""
     if not district:
         return ""
     d = district.strip()
     if any(tag in d for tag in ["(छः गः)", "(छ.ग.)", "(छ. ग.)", "(छ०ग०)", "(छःगः)"]):
         return d
+    if re.search(r"\([^)]+\)\s*$", d):
+        return d
     d = re.sub(r'[\s,\-]+(छत्तीसगढ़|छ\.ग\.|छत्तीशगढ़)$', '', d).strip()
     return f"{d} (छः गः)"
+
+
+def format_inline_location(loc_parts: list, max_line_len: int = 42) -> str:
+    """Joins village/district parts on one line when compact, or wraps cleanly across lines if long."""
+    joined = ", ".join(loc_parts)
+    return "\n".join(loc_parts) if len(joined) > max_line_len else joined
 
 
 def format_slot_date(slot: dict) -> str:
@@ -916,7 +924,7 @@ def generate_wedding_xml(
 
     groom_address_text = "\n".join(g_loc) if g_loc else ""
     if not has_separate_address and g_loc:
-        groom_lines.append(", ".join(g_loc))
+        groom_lines.append(format_inline_location(g_loc))
 
     groom_details_text = "\n".join(groom_lines) + "\n"
 
@@ -950,7 +958,7 @@ def generate_wedding_xml(
 
     bride_address_text = "\n".join(b_loc) if b_loc else ""
     if not has_separate_address and b_loc:
-        bride_lines.append(", ".join(b_loc))
+        bride_lines.append(format_inline_location(b_loc))
 
     bride_details_text = "\n".join(bride_lines) + "\n"
 
