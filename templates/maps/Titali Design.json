@@ -1,5 +1,8 @@
 {
   "layers": {
+    "pariwar": "102400242",
+    "pariwar_name_only": true,
+    "preserve_font_scale": true,
     "sang": "102400246",
     "big_name_top": "102400247",
     "big_name_bottom": "10343800",
@@ -12,10 +15,15 @@
     "bride_slide_name": "102400543",
     "bride_honorific": "102400266",
     "venue_gram": "102400300",
+    "venue_district": "102400299",
     "venue_header": "102400301",
     "vinit_details": "102400306",
     "branding": "102400307",
-    "vinit_header": "102400316"
+    "vinit_header": "102400316",
+    "slide2_photo_group": "102400263",
+    "slide2_photo_shape": "102400314",
+    "slide3_photo_group": "10343819",
+    "slide3_photo_shape": "102400315"
   },
   "ceremonies": [
     {
@@ -38,7 +46,7 @@
     },
     {
       "type": "separate",
-      "title_id": null,
+      "title_id": "102400291",
       "date_id": "102400290",
       "day_id": "102400289"
     }
