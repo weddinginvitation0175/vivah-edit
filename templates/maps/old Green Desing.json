@@ -1,0 +1,67 @@
+{
+  "layers": {
+    "pariwar": "20261102",
+    "pariwar_name_only": true,
+    "preserve_font_scale": true,
+    "bride_slide_name": "20260901",
+    "bride_details": "20260902",
+    "groom_slide_name": "20260801",
+    "groom_details": "20260802",
+    "vinit_header": "20260401",
+    "vinit_details": "20260402",
+    "branding": "957",
+    "clear_layers": [
+      "20260101",
+      "20260102",
+      "20260103",
+      "20260203",
+      "20260403",
+      "20260701",
+      "20260702",
+      "20260703",
+      "20260803",
+      "20260903",
+      "20261002",
+      "20261003",
+      "20261103"
+    ]
+  },
+  "person_slides": [
+    {
+      "startTime": 6416,
+      "name_id": "20260901",
+      "details_id": "20260902"
+    },
+    {
+      "startTime": 9600,
+      "name_id": "20260801",
+      "details_id": "20260802"
+    }
+  ],
+  "ceremonies": [
+    {
+      "type": "separate",
+      "title_id": "20260601",
+      "date_id": "20260602",
+      "day_id": "20260603"
+    },
+    {
+      "type": "separate",
+      "title_id": "20260501",
+      "date_id": "20260502",
+      "day_id": "20260503"
+    },
+    {
+      "type": "combined_date_day",
+      "title_id": "20260201",
+      "date_day_id": "20260202"
+    },
+    {
+      "type": "combined_date_day",
+      "title_id": "20260301",
+      "date_day_id": "20260302",
+      "time_id": "20260303",
+      "clear_if_empty": true
+    }
+  ]
+}
