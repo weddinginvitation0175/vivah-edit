@@ -1,0 +1,2036 @@
+<?xml version='1.0' encoding='UTF-8' ?><!--
+Created by Alight Motion (http://alightmotion.com)
+Exported: 2026-12-25 08:59 AM
+5.0.273.1028417 (1028417)
+e3844be (06-Mar-2026 3:14:40 pm)
+-->
+<scene title="Old Green" width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="35133" fps="60" modifiedTime="1798169384990" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+  <media uri="content://media/external/audio/media/1001637880" filename="AKTI_-_अक्ति___पुतरी_पुतरा_बिहाव___FLUTE_TUNE___OP_DEWANGAN___KOK_Creation___अक्षय_तृतीया___CG_Song(128k).mp3" title="AKTI_-_अक्ति___पुतरी_पुतरा_बिहाव___FLUTE_TUNE___OP_DEWANGAN___KOK_Creation___अक्षय_तृतीया___CG_Song(128k).mp3" type="audio/mpeg" duration="274599183" size="4394141" infoUpdated="1798169372953" />
+  <media uri="content://media/external/video/media/1001654354" filename="brush green screen [B7FC54F].mp4" title="brush green screen [B7FC54F].mp4" type="video/mp4" duration="12522700" size="26762590" fps="0.60" orientation="90" infoUpdated="1798169372953" width="1920" height="1080" />
+  <media uri="content://media/external/video/media/1001654366" filename="brush green screen [D18E8F8].mp4" title="brush green screen [D18E8F8].mp4" type="video/mp4" duration="12522700" size="27407502" fps="0.60" orientation="90" infoUpdated="1798169372953" width="1920" height="1080" />
+  <bookmark t="5341" />
+  <bookmark t="7175" />
+  <bookmark t="11308" />
+  <shape id="626" label="Comment_or_Dm_for_wedding_invitation_video__#invitation_#wedding.mp4" startTime="-33" endTime="24782" fillType="media" fillVideo="content://media/external/video/media/1001636374" outTime="24815" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <gain value="0.000000" />
+    <property name="size" type="vec2" value="540.000000,960.000000" />
+  </shape>
+  <embedScene id="627" label="chulmati Copy" hidden="true" startTime="29416" endTime="33050" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="47.917603,-275.660278,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.276610,1.276610" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260101" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="6.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="745.436340,2164.725098,-182.198364" />
+              <scale value="10.770431,10.770431" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>विवाह स्थल </content>
+          </text>
+          <text id="20260102" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="315.978485,1067.321777,-182.198364" />
+              <scale value="6.586109,6.586109" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>नीम झाड़, साहू पारा 
+कुशालपुर, रायपुर छ.ग.</content>
+          </text>
+          <text id="20260103" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="742.084717,1406.974731,-182.198364" />
+              <scale value="3.779316,3.779316" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>सुबह 11 बजे</content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="113.772583,55.984680,2217.111572" />
+          <scale value="2.465741,2.465741" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="888" label="chulmati Copy 10" startTime="22300" endTime="25934" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="10.445190,-185.550049,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.180760,1.180760" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260201" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="6.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="814.472351,1012.648438,-182.198364" />
+              <scale value="8.573421,8.573421" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>हरिद्रालेपन, बारात आगमन</content>
+          </text>
+          <text id="20260202" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="405.529602,1012.648438,-182.198364" />
+              <scale value="5.830596,5.830596" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिनांक - 20-02-2026
+दिन - शुक्रवार</content>
+          </text>
+          <text id="20260203" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="5.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="807.238647,1194.687378,-182.198364" />
+              <scale value="4.624406,4.624406" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>रात्रि 8 बजे से बिखरती चांदनी तक</content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="152.679352,-43.395020,2217.111572" />
+          <scale value="2.127010,2.127010" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="102368805" label="chulmati Copy 3" startTime="25866" endTime="29500" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="10.445190,-185.550049,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.180760,1.180760" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260301" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="6.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="872.098511,1012.648438,-182.198364" />
+              <scale value="8.800000,8.800000" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>कन्या विदाई</content>
+          </text>
+          <text id="20260302" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="405.529602,1012.648438,-182.198364" />
+              <scale value="5.830596,5.830596" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिनांक - 20-02-2026
+दिन - शुक्रवार</content>
+          </text>
+          <text id="20260303" label="दिनांक- 11-02-2026 Copy" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="5.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="746.129700,1012.648438,-182.198364" />
+              <scale value="5.112370,5.112370" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>(शाम 06 बजे)</content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="143.463287,-3.458862,2217.111572" />
+          <scale value="2.127010,2.127010" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="622" label="chulmati Copy 6" startTime="29433" endTime="35133" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="57.188538,-216.100586,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.499657,1.499657" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <bookmark t="2250" />
+          <text id="20260401" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="924.377075,1014.401733,-182.198364" />
+              <scale value="8.682170,8.682170" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content> विनीत</content>
+          </text>
+          <text id="20260402" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="6.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="395.396454,1014.401733,-182.198364" />
+              <scale value="6.281206,6.281206" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>स्व. श्री हरिसिंह (पापा)
+श्रीमति उत्तरी बाई (मां)
+एवं समस्त राठिया परिवार</content>
+          </text>
+          <text id="20260403" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="365.777527,1419.041748,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - गुरुवार</content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="108.223846,-289.423706,2217.111572" />
+          <scale value="2.397719,2.397719" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="667" label="chulmati Copy 9" startTime="18500" endTime="22332" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="68.199646,-199.082336,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.190515,1.190515" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260501" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="6.500000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="872.013672,1014.000000,-182.198364" />
+              <scale value="8.819176,8.819176" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>मंडप </content>
+          </text>
+          <text id="20260502" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="517.372314,1014.000000,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिनांक - 19-02-2026</content>
+          </text>
+          <text id="20260503" label="दिनांक- 11-02-2026 Copy" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="365.777527,1014.000000,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - गुरुवार </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="92.713379,-73.803711,2217.111572" />
+          <scale value="2.465741,2.465741" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="621" label="मंडप " startTime="15800" endTime="18500" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-30.104370,-199.082214,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.190515,1.190515" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260601" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="6.500000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="811.695190,1014.000000,-182.198364" />
+              <scale value="8.819176,8.819176" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>फलदान, लगिन, तेल</content>
+          </text>
+          <text id="20260602" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="517.372314,1014.000000,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिनांक - 18-02-2026</content>
+          </text>
+          <text id="20260603" label="दिनांक- 11-02-2026 Copy" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="365.777527,1014.000000,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - बुधवार </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="51.055817,-18.174072,2217.111572" />
+          <scale value="2.200458,2.200458" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="990" label="मंडप Copy" startTime="12816" endTime="15966" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" hidden="true" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-30.104370,-199.082214,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.190515,1.190515" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260701" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="796.816711,2033.042480,-182.198364" />
+              <scale value="9.441508,9.441508" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>चूलमाटी</content>
+          </text>
+          <text id="20260702" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="517.372314,1205.791748,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिनांक - 02-02-2026</content>
+          </text>
+          <text id="20260703" label="दिनांक- 11-02-2026 Copy" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="365.777527,1419.041748,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - सोमवार </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" hidden="true" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="51.055817,-18.174072,2217.111572" />
+          <scale value="2.200458,2.200458" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="980" label="chulmati Copy 5" startTime="9600" endTime="12934" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="37.616699,559.082275,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.190515,1.190515" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260801" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="5.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="867.163574,1015.965088,-182.198364" />
+              <scale value="10.384223,10.384223" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>चि. सतीजन </content>
+          </text>
+          <text id="20260802" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="371.328003,1015.965088,-182.198364" />
+              <scale value="5.377920,5.377920" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>सुपुत्री - श्री मधुसुदन राठिया
+पता - पतरापाली, पोस्ट - टेरम
+जिला - रायगढ़ (छः ग:)
+</content>
+          </text>
+          <text id="20260803" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="258.870605,1076.403564,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - सोमवार </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" hidden="true" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="46.389832,-428.141113,2217.111572" />
+          <scale value="2.749336,2.749336" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="625" label="chulmati Copy 7" startTime="6416" endTime="9699" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-79.730164,491.742737,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.190515,1.190515" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20260901" startTime="33" endTime="2998" fillType="gradient" mediaFillMode="fill" size="5.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="812.197571,1043.494019,-182.198364" />
+              <scale value="10.450199,10.450199" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>सौ. कां. साक्षी </content>
+          </text>
+          <text id="20260902" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="433.007141,1043.494019,-182.198364" />
+              <scale value="4.849539,4.849539" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>सुपुत्री - स्व.श्री हरिसिंह राठिया
+मु.पो. छाल
+जिला - रायगढ़ (छः ग:)</content>
+          </text>
+          <text id="20260903" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="808.101196,1950.031494,-182.198364" />
+              <scale value="4.326498,4.326498" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>(मोहिनी) </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="845.818298,-1233.793945,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" hidden="true" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="24.885864,-214.637085,2217.111572" />
+          <scale value="2.749336,2.749336" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <embedScene id="618" label="chulmati Copy 2" startTime="0" endTime="3250" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.000000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="277.095703,-180.650208,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="1.190515,1.190515" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20261001" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="711.935669,2104.518066,-182.198364" />
+              <scale value="11.321554,11.321554" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>बिहाव
+नेवता </content>
+          </text>
+          <text id="20261002" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="517.372314,1205.791748,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>तारिक - 02-02-2026</content>
+          </text>
+          <text id="20261003" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="365.777527,1419.041748,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - सोमवार </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="356">
+        <transform>
+          <location value="-367.510803,-1288.438721,408.812012" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="1.636795,1.636795" />
+          <rotation value="90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.302667" v="540.000000,960.000000,0.000000" e="cubicBezier 0.24853465 0.0 0.14282848 1.0" />
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.986000" v="540.000000,960.000000,250.000000" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="17.449341,-76.875610,2217.111572" />
+          <scale value="2.465741,2.465741" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <shape id="628" label="butterfly_green_screen_template_❤️❤️_non_copyright_themes(720p).mp4" startTime="11533" endTime="22301" fillType="media" fillVideo="content://media/external/video/media/1001634435" inTime="300" outTime="11053" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="792.671936,1451.520020,0.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.243800" />
+      <property name="feather" type="float" value="0.356000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="540.000000,960.000000" />
+  </shape>
+  <embedScene id="624" label="chulmati Copy 8" startTime="3200" endTime="6450" fillType="intrinsic" mediaFillMode="fill" templatePPId="tS2jOMZaM8-c4f8408d245cc33c">
+    <transform>
+      <location value="540.000000,960.000000,0.000000" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <effect id="com.alightcreative.effects.hueshift" locallyApplied="true">
+      <property name="hue" type="float" value="163.500000" />
+    </effect>
+    <scene title="chulmati " width="1080" height="1920" exportWidth="1080" exportHeight="1920" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="3015" fps="60" modifiedTime="1768401189119" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" retimeAdaptFPS="false">
+      <bookmark t="5341" />
+      <shape id="336" label="Picsart_25-12-14_18-45-04-808.png" startTime="0" endTime="3015" fillType="media" fillImage="am:8691D49DCA43CD1022FE50E34573AE404416BE31.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="0.000000,0.000000,2689.875977" />
+          <scale value="2.807191,2.807191" />
+        </transform>
+        <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+          <property name="mode" type="bool" value="false" />
+          <property name="strength" type="float" value="0.025000" />
+          <property name="fill" type="float" value="0.000000" />
+        </effect>
+        <property name="size" type="vec2" value="540.000000,959.500000" />
+      </shape>
+      <embedScene id="359" label="Group 3" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="97.739685,-212.188354,1691.180664" />
+          <pivot value="96.532593,108.166992" />
+          <scale value="0.787717,0.787717" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <effect id="com.alightcreative.effects.stripes" locallyApplied="false">
+          <property name="amount" type="float" value="2.800000" />
+          <property name="width" type="float" value="0.080000" />
+          <property name="angle" type="float" value="42.000000" />
+          <property name="phase" type="float">
+            <kf t="0.085572" v="0.500000" />
+            <kf t="0.986733" v="2.000000" />
+            <kf t="0.997678" v="2.260000" />
+          </property>
+          <property name="color" type="color" value="#ffd762ff" />
+          <property name="punchout" type="bool" value="false" />
+          <property name="smoothing" type="float" value="0.030000" />
+          <property name="screenSpace" type="bool" value="false" />
+        </effect>
+        <scene title="" width="1130" height="1920" exportWidth="1130" exportHeight="1920" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <text id="20261101" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="5.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="401.291992,1687.935791,-182.198364" />
+              <scale value="9.348544,9.348544" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>
+परिवार की ओर से 
+ स्नेहिल निमंत्रण </content>
+          </text>
+          <text id="20261102" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="22.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="center">
+            <transform>
+              <location value="839.925110,920.000000,-182.198364" />
+              <scale value="3.600000,3.600000" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>राठौर </content>
+          </text>
+          <text id="20261103" label="दिनांक- 11-02-2026 Copy" hidden="true" startTime="50" endTime="3015" fillType="gradient" mediaFillMode="fill" size="7.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="283" align="left">
+            <transform>
+              <location value="365.777527,1419.041748,-182.198364" />
+              <scale value="5.303887,5.303887" />
+              <rotation value="90.000000" />
+            </transform>
+            <fillColor value="#ff7f7f7f" />
+            <gradient type="linear" startColor="#ff712cf5" endColor="#ffe9d5ff" start="0.238642,0.404236" end="0.079409,1.210115" />
+            <content>दिन - सोमवार </content>
+          </text>
+        </scene>
+      </embedScene>
+      <embedScene id="356" label="Group 2" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="859.642273,-1250.690430,1048.677734" />
+          <pivot value="321.726868,-145.818604" />
+          <scale value="1.458063,1.458063" />
+          <rotation value="-90.000000" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1302" height="1935" exportWidth="1302" exportHeight="1935" precompose="dynamicResolution" bgcolor="#00000000" totalTime="2015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="343" label="PhotoRoom-20251214_184732.png" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="992.798828,1469.587158,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+          <shape id="344" label="PhotoRoom-20251214_184732.png Copy" startTime="0" endTime="2015" fillType="media" fillImage="am:2C9A366B0E038C9351E5C66C2A8C4D2EEFC01C42.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="953.454102,174.375183,0.000000" />
+              <scale value="0.322917,0.322917" />
+              <rotation value="90.000000" />
+            </transform>
+            <property name="size" type="vec2" value="540.000000,960.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <embedScene id="479" label="Group 1" startTime="0" endTime="3015" fillType="intrinsic" outTime="3015" mediaFillMode="fill" parent="358">
+        <transform>
+          <location value="-354.341339,-201.568787,1457.489746" />
+          <pivot value="-130.301819,0.000000" />
+          <scale value="2.386551,2.386551" />
+        </transform>
+        <fillColor value="#ff000000" />
+        <scene title="" width="1137" height="2424" exportWidth="1137" exportHeight="2424" precompose="dynamicResolution" bgcolor="#00000000" totalTime="3015" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+          <shape id="340" label="PhotoRoom-20251214_184657.png" startTime="0" endTime="3015" fillType="media" fillImage="am:6682147FFB2AEC2270C92C154F6A8517EFE2AE01.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="880.391968,1880.166748,0.000000" />
+              <scale value="0.708044,0.708044" />
+              <rotation value="-50.487793" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="342" label="Picsart_25-12-14_19-20-44-713.png" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="438.409576,594.422607,0.000000" />
+              <scale value="0.755201,0.755201" />
+              <rotation value="-3.292694" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+          <shape id="469" label="Picsart_25-12-14_19-20-44-713.png Copy" startTime="0" endTime="3015" fillType="media" fillImage="am:0B6470BD667C4A4B44A620FCD06749B94DE8EE4B.png" mediaFillMode="fill" s=".rect">
+            <transform>
+              <location value="1140.332397,664.320068,0.000000" />
+              <scale value="0.729542,0.729542" />
+              <rotation value="32.926830" />
+            </transform>
+            <effect id="com.alightcreative.effects.gaussianblurplus" hidden="true" locallyApplied="false">
+              <property name="mode" type="bool" value="false" />
+              <property name="strength" type="float" value="0.010000" />
+              <property name="fill" type="float" value="0.000000" />
+            </effect>
+            <property name="size" type="vec2" value="540.000000,721.000000" />
+          </shape>
+        </scene>
+      </embedScene>
+      <nullobj id="358" label="Null 1" startTime="0" endTime="3000" mediaFillMode="fill" type="perspective">
+        <transform>
+          <location>
+            <kf t="0.000000" v="540.000000,960.000000,-2000.000000" />
+            <kf t="0.236000" v="540.000000,960.000000,-605.330566" />
+            <kf t="0.986000" v="540.000000,960.000000,-222.330566" />
+          </location>
+        </transform>
+      </nullobj>
+      <shape id="362" label="20251215_151246.png" startTime="16" endTime="3015" fillType="media" fillImage="am:0FA824F93ADAAAE1E27F6B0AA984B9D47CC09606.png" mediaFillMode="fill" parent="358" s=".rect">
+        <transform>
+          <location value="45.967285,36.172363,2217.111572" />
+          <scale value="2.465741,2.465741" />
+          <rotation value="-0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.000000,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <shape id="629" label="butterfly_green_screen_template_❤️❤️_non_copyright_themes(720p).mp4 Copy" startTime="-300" endTime="10768" fillType="media" fillVideo="content://media/external/video/media/1001634435" outTime="11053" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="440.159912,1514.495972,0.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.243800" />
+      <property name="feather" type="float" value="0.356000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="540.000000,960.000000" />
+  </shape>
+  <audio id="693" label="AKTI_-_अक्ति___पुतरी_पुतरा_बिहाव___FLUTE_TUNE___OP_DEWANGAN___KOK_Creation___अक्षय_तृतीया___CG_Song(128k).mp3" startTime="-50" endTime="34916" src="content://media/external/audio/media/1001637880" inTime="6283" outTime="41249" mediaFillMode="fill">
+    <gain value="0.000000" />
+  </audio>
+  <text id="957" startTime="30550" endTime="35116" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Tillana&amp;weight=600" wrapWidth="512" align="left">
+    <transform>
+      <location value="539.409241,1551.666016,0.000000" />
+      <scale value="0.707446,0.707446" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>For Edit 7067392032</content>
+  </text>
+  <shape id="993" label="brush green screen [D3C5B2C].mp4" startTime="6433" endTime="9699" fillType="media" fillVideo="content://media/external/video/media/1001646728" inTime="2550" outTime="5816" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="556.317871,778.234131,0.000000" />
+      <scale value="0.581950,0.581950" />
+      <rotation value="90.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.200000" />
+      <property name="feather" type="float" value="0.050000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <shape id="994" label="brush green screen [D3C5B2C].mp4" startTime="9616" endTime="12882" fillType="media" fillVideo="content://media/external/video/media/1001646728" inTime="8950" outTime="12216" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="581.471985,757.248108,0.000000" />
+      <rotation value="90.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.200000" />
+      <property name="feather" type="float" value="0.050000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="380.842529,214.223999" />
+  </shape>
+  <shape id="102368800" label="brush green screen [B7FC54F].mp4" startTime="12900" endTime="15865" fillType="media" fillVideo="content://media/external/video/media/1001654354" inTime="9201" outTime="12166" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="530.783813,1059.072021,0.000000" />
+      <rotation value="90.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.200000" />
+      <property name="feather" type="float" value="0.050000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="740.522644,416.544067" />
+  </shape>
+  <shape id="102368799" label="brush green screen [B7FC54F].mp4" startTime="6433" endTime="9666" fillType="media" fillVideo="content://media/external/video/media/1001654354" inTime="2400" outTime="5633" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="541.536011,744.959961,0.000000" />
+      <rotation value="90.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.200000" />
+      <property name="feather" type="float" value="0.050000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="520.277100,292.656036" />
+  </shape>
+  <shape id="102368802" label="brush green screen [D18E8F8].mp4" startTime="9683" endTime="12865" fillType="media" fillVideo="content://media/external/video/media/1001654366" inTime="2217" outTime="5399" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="556.895935,737.279907,0.000000" />
+      <rotation value="90.000000" />
+    </transform>
+    <effect id="com.alightcreative.effects.chromakey" locallyApplied="true">
+      <property name="keyColor" type="color" value="#ff00b140" />
+      <property name="threshold" type="float" value="0.200000" />
+      <property name="feather" type="float" value="0.050000" />
+      <property name="defringe" type="bool" value="true" />
+      <property name="invert" type="bool" value="false" />
+    </effect>
+    <property name="size" type="vec2" value="546.389404,307.344055" />
+  </shape>
+</scene>
