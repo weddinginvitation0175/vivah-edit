@@ -1538,12 +1538,45 @@ def generate_wedding_xml(
     s2_group = layers.get("slide2_photo_group")
     s3_group = layers.get("slide3_photo_group")
 
+    def _inject_photo_shape_into_embed(embed_elem, photo_info: dict, label_text: str, shape_id: str):
+        inner_scene = embed_elem.find("scene")
+        if inner_scene is None:
+            return
+        for sh in inner_scene.findall("shape"):
+            if sh.get("blending") != "mask" and (sh.get("fillType") == "media" or "fillImage" in sh.attrib):
+                sh.set("fillType", "media")
+                sh.set("fillImage", f"am:{photo_info['filename']}")
+                sh.set("label", label_text)
+                return
+        w = float(inner_scene.get("width", "1920") or 1920)
+        h = float(inner_scene.get("height", "1080") or 1080)
+        end_t = inner_scene.get("totalTime", "6065")
+        sh = ET.Element("shape", {
+            "id": shape_id,
+            "label": label_text,
+            "startTime": "0",
+            "endTime": str(end_t),
+            "fillType": "media",
+            "fillImage": f"am:{photo_info['filename']}",
+            "mediaFillMode": "fill",
+            "s": ".rect",
+        })
+        tr = ET.SubElement(sh, "transform")
+        ET.SubElement(tr, "location", {"value": f"{w / 2:.6f},{h / 2:.6f},0.000000"})
+        ET.SubElement(sh, "property", {"name": "size", "type": "vec2", "value": f"{min(w, h) * 0.5:.6f},{min(w, h) * 0.75:.6f}"})
+        insert_idx = next((idx_c for idx_c, child in enumerate(list(inner_scene)) if child.tag == "shape"), 0)
+        inner_scene.insert(insert_idx, sh)
+
     for embed in root.iter("embedScene"):
         eid = embed.get("id")
         if eid in [s1_group, "102400169"]:
             embed.set("label", first_label)
+            if not s1_shape and slide1_photo:
+                _inject_photo_shape_into_embed(embed, slide1_photo, f"{first_big_name}.jpeg", "990001")
         elif eid in [s2_group, "102400177"]:
             embed.set("label", second_label)
+            if not s2_shape and slide2_photo:
+                _inject_photo_shape_into_embed(embed, slide2_photo, f"{second_big_name}.jpeg", "990002")
         elif s3_group and eid == s3_group:
             embed.set("label", "📸 COUPLE PHOTO")
 
@@ -1572,19 +1605,22 @@ def generate_wedding_xml(
             else:
                 shape.set("label", "📸 COUPLE PHOTO - Color & Fill")
 
-    # Generic fallback: Also inspect any embedScene with label="Photo" (only if explicit shapes not mapped)
-    if not (s1_shape or s2_shape):
-        photo_scenes = [es for es in root.iter("embedScene") if (es.get("label") or "").strip().lower() == "photo"]
+    # Generic fallback: Also inspect visible embedScenes with label="Photo" (only if explicit photo targets not mapped)
+    if not (s1_shape or s2_shape or s1_group or s2_group):
+        photo_scenes = [
+            es for es in root.iter("embedScene")
+            if (es.get("label") or "").strip().lower() == "photo" and es.get("hidden") != "true"
+        ]
         if len(photo_scenes) >= 1 and slide1_photo:
             for sh in photo_scenes[0].iter("shape"):
-                if sh.get("fillType") == "media" or "fillImage" in sh.attrib:
+                if sh.get("blending") != "mask" and (sh.get("fillType") == "media" or "fillImage" in sh.attrib):
                     sh.set("fillType", "media")
                     sh.set("fillImage", f"am:{slide1_photo['filename']}")
                     sh.set("label", f"{first_big_name}.jpeg")
                     break
         if len(photo_scenes) >= 2 and slide2_photo:
             for sh in photo_scenes[1].iter("shape"):
-                if sh.get("fillType") == "media" or "fillImage" in sh.attrib:
+                if sh.get("blending") != "mask" and (sh.get("fillType") == "media" or "fillImage" in sh.attrib):
                     sh.set("fillType", "media")
                     sh.set("fillImage", f"am:{slide2_photo['filename']}")
                     sh.set("label", f"{second_big_name}.jpeg")
