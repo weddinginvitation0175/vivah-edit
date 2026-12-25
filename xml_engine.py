@@ -1410,6 +1410,24 @@ def generate_wedding_xml(
             content_elem.text = ""
             text_elem.set("hidden", "true")
 
+        elif use_unicode and ("AMS" in font):
+            static_ams_to_unicode = {
+                "ibahava naevataa": " बिहाव नेवता",
+                "sneaihla Aaama/PaNa": " स्नेहिल आमंत्रण",
+                "sneaihla inama/PaNa": " स्नेहिल निमंत्रण",
+                "maa/gailak kaya_kXma": " मांगलिक कार्यक्रम",
+                "ivavaah Aaama/PaNa": " विवाह आमंत्रण",
+                "Aaama/PaNa": " आमंत्रण",
+                "ivavaah": " विवाह",
+                "ivanaIta": " विनीत",
+                "ik Aaer sae": " की ओर से",
+            }
+            stripped_c = (content_elem.text or "").strip()
+            if stripped_c in static_ams_to_unicode:
+                processed_tids.add(tid)
+                text_elem.set("font", unicode_devanagari_font)
+                content_elem.text = static_ams_to_unicode[stripped_c]
+
     # Dynamic Ceremony slots updating (for any custom templates with detected ceremony slots)
     for idx, slot_info in enumerate(ceremonies):
         if idx >= len(slots):
