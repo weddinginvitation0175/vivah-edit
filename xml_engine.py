@@ -385,43 +385,43 @@ def adjust_functions(data: dict, target_slots: int = 4) -> list:
             {"title": "आशीर्वाद समारोह", "date": "12.07.2026", "day": "गुरुवार", "time": ""}
         ]
 
+    def _merge_event_group(evs: list) -> dict:
+        if len(evs) == 1:
+            return evs[0]
+        titles = []
+        seen_tokens = set()
+        for ev in evs:
+            raw_t = (ev.get("title") or "").strip()
+            if not raw_t:
+                continue
+            sub_parts = [p.strip() for p in re.split(r"[,،/|]\s*|\s+(?:एवं|व|तथा)\s+", raw_t) if p.strip()]
+            new_parts = []
+            for p in sub_parts:
+                if p not in seen_tokens:
+                    seen_tokens.add(p)
+                    new_parts.append(p)
+            if new_parts:
+                titles.append(", ".join(new_parts))
+        dates = []
+        for ev in evs:
+            d = (ev.get("date") or "").strip()
+            if d and d not in dates:
+                dates.append(d)
+        days = []
+        for ev in evs:
+            dy = (ev.get("day") or "").strip()
+            if dy and dy not in days:
+                days.append(dy)
+        times = [(ev.get("time") or "").strip() for ev in evs if (ev.get("time") or "").strip()]
+        return {
+            "title": ", ".join(titles),
+            "date": " व ".join(dates),
+            "day": " व ".join(days),
+            "time": times[-1] if times else ""
+        }
+
     # CASE: 2 target slots (e.g. 2-ceremony templates like Ganesh design)
     if target_slots == 2:
-        def _merge_event_group(evs: list) -> dict:
-            if len(evs) == 1:
-                return evs[0]
-            titles = []
-            seen_tokens = set()
-            for ev in evs:
-                raw_t = (ev.get("title") or "").strip()
-                if not raw_t:
-                    continue
-                sub_parts = [p.strip() for p in re.split(r"[,،/|]\s*|\s+(?:एवं|व|तथा)\s+", raw_t) if p.strip()]
-                new_parts = []
-                for p in sub_parts:
-                    if p not in seen_tokens:
-                        seen_tokens.add(p)
-                        new_parts.append(p)
-                if new_parts:
-                    titles.append(", ".join(new_parts))
-            dates = []
-            for ev in evs:
-                d = (ev.get("date") or "").strip()
-                if d and d not in dates:
-                    dates.append(d)
-            days = []
-            for ev in evs:
-                dy = (ev.get("day") or "").strip()
-                if dy and dy not in days:
-                    days.append(dy)
-            times = [(ev.get("time") or "").strip() for ev in evs if (ev.get("time") or "").strip()]
-            return {
-                "title": ", ".join(titles),
-                "date": " व ".join(dates),
-                "day": " व ".join(days),
-                "time": times[-1] if times else ""
-            }
-
         if len(events) == 1:
             s1 = events[0]
             s2 = {
@@ -448,6 +448,57 @@ def adjust_functions(data: dict, target_slots: int = 4) -> list:
         s1 = _merge_event_group(g1)
         s2 = _merge_event_group(g2)
         return [s1, s2, s2, s2]
+
+    # CASE: 3 target slots (e.g. 3-ceremony templates like Ladka 03 or Balloon Design)
+    if target_slots == 3:
+        if len(events) == 3:
+            return [events[0], events[1], events[2], events[2]]
+        if len(events) > 3:
+            work = list(events)
+            while len(work) > 3:
+                merged_idx = None
+                for idx_w in range(len(work) - 2, -1, -1):
+                    d_a = (work[idx_w].get("date") or "").strip()
+                    d_b = (work[idx_w + 1].get("date") or "").strip()
+                    if d_a and d_a == d_b:
+                        merged_idx = idx_w
+                        break
+                if merged_idx is not None:
+                    work = work[:merged_idx] + [_merge_event_group(work[merged_idx:merged_idx + 2])] + work[merged_idx + 2:]
+                else:
+                    work = work[:-2] + [_merge_event_group(work[-2:])]
+            return [work[0], work[1], work[2], work[2]]
+
+        needed = 3 - len(events)
+        slots = []
+        splits_done = 0
+        for ev in events:
+            raw_t = ev.get("title", "")
+            sub_rituals = [r.strip() for r in re.split(r"[,،/|]\s*|\s+(?:एवं|व|तथा)\s+", raw_t) if r.strip()]
+            if len(sub_rituals) >= 2 and splits_done < needed:
+                slots.append({
+                    "title": sub_rituals[0],
+                    "date": ev.get("date", ""),
+                    "day": ev.get("day", ""),
+                    "time": ev.get("time", "")
+                })
+                slots.append({
+                    "title": " व ".join(sub_rituals[1:]),
+                    "date": ev.get("date", ""),
+                    "day": ev.get("day", ""),
+                    "time": ev.get("time", "")
+                })
+                splits_done += 1
+            else:
+                slots.append(ev)
+        while len(slots) < 3:
+            slots.append({
+                "title": "स्नेहिल निमंत्रण",
+                "date": "सपरिवार सादर आमंत्रित हैं",
+                "day": "|| शुभ विवाह ||",
+                "time": ""
+            })
+        return [slots[0], slots[1], slots[2], slots[2]]
 
     # CASE: 5 target slots (e.g. 5-ceremony templates)
     if target_slots == 5:
@@ -1533,10 +1584,13 @@ def generate_wedding_xml(
     s1_shape = layers.get("slide1_photo_shape")
     s2_shape = layers.get("slide2_photo_shape")
     s3_shape = layers.get("slide3_photo_shape")
+    intro_shape = layers.get("intro_photo_shape")
 
     s1_group = layers.get("slide1_photo_group")
     s2_group = layers.get("slide2_photo_group")
     s3_group = layers.get("slide3_photo_group")
+    intro_group = layers.get("intro_photo_group")
+    couple_ph = slide1_photo or slide2_photo
 
     def _inject_photo_shape_into_embed(embed_elem, photo_info: dict, label_text: str, shape_id: str):
         inner_scene = embed_elem.find("scene")
@@ -1579,6 +1633,12 @@ def generate_wedding_xml(
                 _inject_photo_shape_into_embed(embed, slide2_photo, f"{second_big_name}.jpeg", "990002")
         elif s3_group and eid == s3_group:
             embed.set("label", "📸 COUPLE PHOTO")
+            if not s3_shape and couple_ph:
+                _inject_photo_shape_into_embed(embed, couple_ph, "Couple.jpeg", "990003")
+        elif intro_group and eid == intro_group:
+            embed.set("label", "📸 INTRO PHOTO")
+            if not intro_shape and couple_ph:
+                _inject_photo_shape_into_embed(embed, couple_ph, "Intro.jpeg", "990004")
 
     for shape in root.iter("shape"):
         sid = shape.get("id")
@@ -1597,13 +1657,19 @@ def generate_wedding_xml(
             else:
                 shape.set("label", f"{second_label} - Color & Fill")
         elif sid == s3_shape:
-            couple_ph = slide1_photo or slide2_photo
             if couple_ph:
                 shape.set("fillType", "media")
                 shape.set("fillImage", f"am:{couple_ph['filename']}")
                 shape.set("label", "Couple.jpeg")
             else:
                 shape.set("label", "📸 COUPLE PHOTO - Color & Fill")
+        elif intro_shape and sid == intro_shape:
+            if couple_ph:
+                shape.set("fillType", "media")
+                shape.set("fillImage", f"am:{couple_ph['filename']}")
+                shape.set("label", "Intro.jpeg")
+            else:
+                shape.set("label", "📸 INTRO PHOTO - Color & Fill")
 
     # Generic fallback: Also inspect visible embedScenes with label="Photo" (only if explicit photo targets not mapped)
     if not (s1_shape or s2_shape or s1_group or s2_group):
