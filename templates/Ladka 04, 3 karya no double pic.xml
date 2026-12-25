@@ -1,0 +1,1318 @@
+<?xml version='1.0' encoding='UTF-8' ?><!--
+Created by Alight Motion (http://alightmotion.com)
+Exported: 2026-12-25 08:12 PM
+5.0.273.1028417 (1028417)
+e3844be (Mar 6, 2026 3:14:40 PM)
+-->
+<scene title="baal 3 kry  no double picCopy Copy Copy Copy Copy Copy Copy Copy Copy Copy" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#ff000000" totalTime="54232" fps="30" modifiedTime="1798209777368" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="freeze" thumbnailTime="800" retimeAdaptFPS="false">
+  <media uri="content://media/external/audio/media/1000462907" filename="FUL_HASAN_LAGE___फूल_हासन_लागे___MAR_DARE_MAYA_MA___मार_डारे_मया_मा___ANUJ_SHARMA____CGFILM___CGSONG(256k).mp3" title="FUL_HASAN_LAGE___फूल_हासन_लागे___MAR_DARE_MAYA_MA___मार_डारे_मया_मा___ANUJ_SHARMA____CGFILM___CGSONG(256k).mp3" type="audio/mpeg" duration="318432000" size="5095340" infoUpdated="1798209642867" />
+  <media uri="content://media/external/images/media/1000522512" filename="Picsart_26-05-11_15-14-02-786.jpg" title="Picsart_26-05-11_15-14-02-786.jpg" type="image/jpeg" size="2799898" orientation="0" infoUpdated="1798209384668" width="1843" height="4096" />
+  <bookmark t="1550" />
+  <bookmark t="14750" />
+  <shape id="10179386" label="Flower Background [0BF53CE].png" startTime="0" endTime="6032" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="10179391" startTime="0" endTime="6032" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Aakul 5.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="915.621216,583.771790,500.000000" />
+      <scale value="3.955390,3.955390" />
+    </transform>
+    <fillColor value="#ff470188" />
+    <path-stroke direction="centered" end-size="1.500000">
+      <color value="#ff340065" />
+      <size value="3.000000" />
+    </path-stroke>
+    <content>ibahava naevataa</content>
+  </text>
+  <shape id="10179399" label="Petal Image" startTime="0" endTime="6032" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.242593,-0.242593" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002653" v="0.250000" />
+        <kf t="0.997347" v="0.340000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002653" v="-1254.000000,0.000000" />
+        <kf t="0.997347" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.gaussianblur" hidden="true" locallyApplied="false">
+      <property name="strength" type="float" value="0.290000" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179390" label="Camera 1" startTime="0" endTime="6032" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.997347" v="960.000000,540.000000,-1640.995605" />
+        <kf t="0.229277" v="960.000000,540.000000,-1089.995605" />
+        <kf t="0.002653" v="960.000000,540.000000,405.816895" />
+      </location>
+      <rotation>
+        <kf t="0.997347" v="0.000000" />
+        <kf t="0.002653" v="17.560974" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="10179478" label="Flower Background [0BF53CE].png" startTime="6033" endTime="12065" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="10179480" startTime="6033" endTime="12065" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Kartik.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="996.253113,771.576172,500.000000" />
+      <scale value="2.051450,2.051450" />
+    </transform>
+    <fillColor value="#ff240098" />
+    <path-stroke direction="centered" end-size="1.500000">
+      <color value="#ff3d00a8" />
+      <size value="3.500000" />
+    </path-stroke>
+    <content>sneaihla Aaama/PaNa</content>
+  </text>
+  <text id="10179483" startTime="6033" endTime="12065" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Laila&amp;weight=700" wrapWidth="849" align="center">
+    <transform>
+      <location value="863.690491,409.588379,500.000000" />
+      <scale value="2.586968,2.586968" />
+    </transform>
+    <fillColor value="#ff240098" />
+    <content>करंगा</content>
+  </text>
+  <text id="102391581" label="साहू Copy" startTime="6033" endTime="12065" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Martel&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="1078.510254,582.350708,500.000000" />
+      <scale value="1.665262,1.665262" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>परिवार का</content>
+  </text>
+  <shape id="10179485" label="Frames [CB861A4].png" startTime="6066" endTime="12065" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="991.554260,529.182190,500.000000" />
+      <scale value="1.433967,1.433967" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <shape id="10179481" label="Petal Image" startTime="6033" endTime="12065" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.257407,-0.257407" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002653" v="0.250000" />
+        <kf t="1.000000" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002653" v="-1254.000000,0.000000" />
+        <kf t="0.997347" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179482" label="Camera 1" startTime="6033" endTime="12065" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.997347" v="960.000000,540.000000,-1640.995605" />
+        <kf t="0.229277" v="960.000000,540.000000,-1089.995605" />
+        <kf t="0.002653" v="960.000000,540.000000,405.816895" />
+      </location>
+      <rotation>
+        <kf t="0.997347" v="0.000000" />
+        <kf t="0.002653" v="-9.878052" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="10179486" label="Flower Background [0BF53CE].png" startTime="12066" endTime="18098" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="10179487" startTime="12066" endTime="18098" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Martel&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="1582.222534,702.914917,500.000000" />
+      <scale value="0.711386,0.711386" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <path-stroke direction="centered" end-size="1.500000">
+      <size value="1.500000" />
+    </path-stroke>
+    <content>सुपौत्र - स्व.श्री लखमू करंगा
+सुपुत्र - श्री घज्जीलाल करंगा
+माता - श्रीमती सुंदरबती करंगा
+ ग्राम - ताड़ोपाल (स्कूलपारा)
+जिला - नारायणपुर (छ.ग.)</content>
+  </text>
+  <text id="102391582" label="चि. धनेश Copy" startTime="12066" endTime="18098" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Baloo&amp;weight=400" wrapWidth="849" align="center">
+    <transform>
+      <location value="1583.128540,492.287170,500.000000" />
+      <scale value="1.421078,1.421078" />
+    </transform>
+    <fillColor value="#ff2b0098" />
+    <content>चि. बालसिंह</content>
+  </text>
+  <text id="10179488" startTime="12066" endTime="18098" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Mukta&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="1585.839600,393.466980,500.000000" />
+      <scale value="1.298666,1.298666" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>आयुष्मान </content>
+  </text>
+  <shape id="10179491" label="Frames [CB861A4].png" startTime="12099" endTime="18098" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1610.931519,579.474304,500.000000" />
+      <scale value="1.161683,1.161683" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <embedScene id="10179496" label="Photo" startTime="12033" endTime="18099" fillType="intrinsic" outTime="6066" mediaFillMode="fill">
+    <transform>
+      <location value="647.338501,509.450317,500.000000" />
+      <scale value="0.952634,0.952634" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <scene title="" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="6066" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+      <shape id="10179493" label="Ink Drop [7F010A3].mp4" startTime="0" endTime="6066" fillType="media" blending="mask" fillVideo="am:924BA4A543A39F67E299C1694D6E7100152900EA.mp4" inTime="33" outTime="6099" mediaFillMode="fill" s=".rect">
+        <transform>
+          <location value="963.552002,612.859375,0.000000" />
+        </transform>
+        <effect id="com.alightcreative.effects.chromakey" locallyApplied="false">
+          <property name="keyColor" type="color" value="#ffffffff" />
+          <property name="threshold" type="float" value="0.100000" />
+          <property name="feather" type="float" value="0.050000" />
+          <property name="defringe" type="bool" value="false" />
+          <property name="invert" type="bool" value="false" />
+        </effect>
+        <property name="size" type="vec2" value="737.984253,540.000000" />
+      </shape>
+    </scene>
+  </embedScene>
+  <shape id="10179489" label="Petal Image" startTime="12066" endTime="18098" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,488.528564" />
+      <scale value="-0.262963,-0.262963" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002653" v="0.250000" />
+        <kf t="1.000000" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002653" v="-1254.000000,0.000000" />
+        <kf t="0.997347" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179492" label="Camera 2" startTime="12033" endTime="18098" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.107172" v="848.973145,539.998413,-1640.995605" />
+        <kf t="0.002803" v="273.607239,539.998413,-1640.995605" />
+        <kf t="0.997527" v="1147.174683,540.000000,-1640.995605" />
+      </location>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.500000" />
+      <depth-of-field value="166.276886" />
+      <distance value="2255.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="10179497" label="Flower Background [0BF53CE].png" startTime="18066" endTime="24098" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="10179499" startTime="18066" endTime="24098" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Martel&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="458.175903,662.962769,500.000000" />
+      <scale value="0.680667,0.680667" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <path-stroke direction="centered" end-size="1.500000">
+      <size value="2.500000" />
+    </path-stroke>
+    <content>सुपौत्री - श्री पकाऊ नेताम
+सुपुत्री - श्री सुदमल नेताम
+माता - श्रीमती मितला नेताम
+ग्राम - चिंगनार (रेमापारा) 
+ जिला - कोंडागांव (छ.ग.)</content>
+  </text>
+  <text id="10179498" startTime="18066" endTime="24098" fillType="color" mediaFillMode="fill" size="18.000000" font="googlefonts?name=Roboto&amp;weight=900" wrapWidth="849" align="center">
+    <transform>
+      <location value="476.983459,445.808533,500.000000" />
+      <scale value="1.427096,1.427096" />
+    </transform>
+    <fillColor value="#ff5300a1" />
+    <path-stroke direction="centered" end-size="1.500000">
+      <color value="#ff5206a0" />
+      <size value="1.500000" />
+    </path-stroke>
+    <content>सौ.कां. रंजीता</content>
+  </text>
+  <text id="102391583" label="आयुष्मती Copy" startTime="18066" endTime="24098" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=hidayatullah DEMO.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="479.247620,338.865540,500.000000" />
+      <scale value="1.435200,1.435200" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <path-stroke direction="centered" end-size="1.500000">
+      <size value="2.500000" />
+    </path-stroke>
+    <content>आयुष्मती</content>
+  </text>
+  <shape id="10179501" label="Frames [CB861A4].png" startTime="18066" endTime="24099" fillType="media" fillImage="am:2334DEADADE8A5C3E975E5314A7201C7F8BB60AC.png" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="503.907166,532.290222,500.000000" />
+      <scale value="1.161683,1.161683" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <embedScene id="10179502" label="Photo" startTime="18066" endTime="24099" fillType="intrinsic" outTime="6066" speed="1.005470" mediaFillMode="fill">
+    <transform>
+      <location value="1565.244141,498.150391,500.000000" />
+      <scale value="0.975290,0.975290" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <scene title="" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="6066" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+      <shape id="10179493" label="Ink Drop [7F010A3].mp4" startTime="0" endTime="6066" fillType="media" blending="mask" fillVideo="am:924BA4A543A39F67E299C1694D6E7100152900EA.mp4" inTime="33" outTime="6099" mediaFillMode="fill" s=".rect">
+        <transform>
+          <location value="843.660217,558.576660,0.000000" />
+          <scale value="1.185480,1.185480" />
+        </transform>
+        <effect id="com.alightcreative.effects.chromakey" locallyApplied="false">
+          <property name="keyColor" type="color" value="#ffffffff" />
+          <property name="threshold" type="float" value="0.100000" />
+          <property name="feather" type="float" value="0.050000" />
+          <property name="defringe" type="bool" value="false" />
+          <property name="invert" type="bool" value="false" />
+        </effect>
+        <property name="size" type="vec2" value="293.048584,528.760925" />
+      </shape>
+    </scene>
+  </embedScene>
+  <shape id="10179500" label="Petal Image" startTime="18066" endTime="24099" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" speed="0.999834" mediaFillMode="stretch" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,488.528564" />
+      <scale value="-0.262963,-0.262963" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002653" v="0.250000" />
+        <kf t="1.000000" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002653" v="-1254.000000,0.000000" />
+        <kf t="0.997347" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179503" label="Camera 2" startTime="18066" endTime="24099" speed="1.011002" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.005636" v="1686.202515,539.823975,-1640.995605" />
+        <kf t="0.102271" v="1252.981934,534.221619,-1640.995605" />
+        <kf t="0.997541" v="1038.615112,539.825256,-1640.995605" />
+      </location>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.500000" />
+      <depth-of-field value="166.276886" />
+      <distance value="2255.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="10179504" label="Flower Background [0BF53CE].png" startTime="24100" endTime="30132" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="10179505" startTime="24100" endTime="30132" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Kalam&amp;weight=700" wrapWidth="849" align="center">
+    <transform>
+      <location value="950.895264,727.728088,500.000000" />
+      <scale value="1.747068,1.747068" />
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>01 जून 2026 सोमवार</content>
+  </text>
+  <text id="102391584" label="मंडप Copy" startTime="24100" endTime="30132" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Mukta&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="938.628906,577.132141,500.000000" />
+      <scale value="2.426470,2.426470" />
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>मंडपाच्छादन</content>
+  </text>
+  <text id="10179506" startTime="24100" endTime="30132" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Gourav Bold.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="1015.484009,391.921753,500.000000" />
+      <scale value="1.803264,1.803264" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>maa/gailak kaya_kXma </content>
+  </text>
+  <shape id="10179507" label="Frames [CB861A4].png" startTime="24133" endTime="30132" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="991.554260,529.182190,500.000000" />
+      <scale value="1.433967,1.433967" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <shape id="10179508" label="Petal Image" startTime="24100" endTime="30132" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.257407,-0.257407" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002653" v="0.250000" />
+        <kf t="1.000000" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002653" v="-1254.000000,0.000000" />
+        <kf t="0.997347" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179509" label="Camera 1" startTime="24100" endTime="30132" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.997347" v="960.000000,540.000000,-1640.995605" />
+        <kf t="0.229277" v="960.000000,540.000000,-1089.995605" />
+        <kf t="0.002653" v="960.000000,540.000000,405.816895" />
+      </location>
+      <rotation>
+        <kf t="0.997347" v="0.000000" />
+        <kf t="0.002653" v="-9.878052" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="10179531" label="Flower Background [0BF53CE].png Copy" startTime="30133" endTime="36132" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <embedScene id="10179530" label="Photo" hidden="true" startTime="30100" endTime="36132" fillType="intrinsic" outTime="6065" speed="1.005470" mediaFillMode="fill">
+    <transform>
+      <location value="1012.440552,404.611938,500.000000" />
+      <scale value="1.004990,1.004990" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <scene title="" width="1920" height="1080" exportWidth="1920" exportHeight="1080" precompose="dynamicResolution" bgcolor="#00000000" totalTime="6099" fps="30" modifiedTime="0" amver="1028417" ffver="106" am="com.alightcreative.motion/5.0.273.1028417" amplatform="android" retime="off" retimeAdaptFPS="false">
+      <shape id="102392930" label="Picsart_26-05-11_15-14-02-786.jpg" startTime="0" endTime="6099" fillType="media" fillImage="content://media/external/images/media/1000522512" mediaFillMode="fill" s=".rect">
+        <transform>
+          <location value="874.746582,1039.347290,0.000000" />
+        </transform>
+        <property name="size" type="vec2" value="540.511108,1203.612549" />
+      </shape>
+      <shape id="10179493" label="Ink Drop [7F010A3].mp4" startTime="0" endTime="6098" fillType="media" blending="mask" fillVideo="am:924BA4A543A39F67E299C1694D6E7100152900EA.mp4" inTime="33" outTime="6131" mediaFillMode="fill" s=".rect">
+        <transform>
+          <location value="960.000000,540.000000,0.000000" />
+        </transform>
+        <effect id="com.alightcreative.effects.chromakey" locallyApplied="false">
+          <property name="keyColor" type="color" value="#ffffffff" />
+          <property name="threshold" type="float" value="0.100000" />
+          <property name="feather" type="float" value="0.050000" />
+          <property name="defringe" type="bool" value="false" />
+          <property name="invert" type="bool" value="false" />
+        </effect>
+        <property name="size" type="vec2" value="960.000000,460.032959" />
+      </shape>
+    </scene>
+  </embedScene>
+  <text id="102391585" startTime="30133" endTime="36132" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Kalam&amp;weight=700" wrapWidth="849" align="center">
+    <transform>
+      <location value="953.859802,755.734985,500.000000" />
+      <scale value="1.900554,1.900554" />
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>01 जून 2026 सोमवार </content>
+  </text>
+  <text id="10179533" startTime="30133" endTime="36132" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Mukta&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="963.931763,603.824097,500.000000" />
+      <scale value="2.422264,2.422264" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>तेल, हरिद्रालेपन</content>
+  </text>
+  <shape id="10179532" label="Petal Image Copy" startTime="30133" endTime="36132" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.257407,-0.257407" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002668" v="0.250000" />
+        <kf t="1.005501" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002668" v="-1254.000000,0.000000" />
+        <kf t="1.002833" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179534" label="Camera 1" startTime="30100" endTime="36165" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.991920" v="960.000000,540.000000,-1495.815918" />
+        <kf t="0.002639" v="960.000000,540.000000,-2614.183105" />
+        <kf t="0.228029" v="960.000000,540.000000,-1781.378418" />
+      </location>
+      <rotation>
+        <kf t="0.002639" v="-9.878052" />
+        <kf t="0.991920" v="0.000000" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="10179510" label="Flower Background [0BF53CE].png" startTime="36100" endTime="42183" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="102391586" startTime="36100" endTime="42198" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Kalam&amp;weight=700" wrapWidth="849" align="center">
+    <transform>
+      <location value="958.991150,751.737549,500.000000" />
+      <scale value="1.704588,1.704588" />
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>02 जून 2026 मंगलवार </content>
+  </text>
+  <text id="102391587" label="मंडप Copy" startTime="36100" endTime="42198" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Mukta&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="956.889038,607.213196,500.000000" />
+      <scale value="2.621353,2.621353" />
+    </transform>
+    <fillColor value="#ff470188" />
+    <content>पाणिग्रहण</content>
+  </text>
+  <text id="102391588" startTime="36100" endTime="42198" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Gourav Bold.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="1033.246094,425.683899,500.000000" />
+      <scale value="1.803264,1.803264" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>maa/gailak kaya_kXma </content>
+  </text>
+  <shape id="10179513" label="Frames [CB861A4].png" startTime="36100" endTime="42183" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="991.554260,529.182190,500.000000" />
+      <scale value="1.433967,1.433967" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <shape id="10179514" label="Petal Image" startTime="36100" endTime="42183" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.257407,-0.257407" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.011015" v="0.250000" />
+        <kf t="1.000000" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.011015" v="-1254.000000,0.000000" />
+        <kf t="0.997369" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="10179515" label="Camera 1" startTime="36100" endTime="42183" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.997369" v="960.000000,540.000000,-1640.995605" />
+        <kf t="0.235739" v="960.000000,540.000000,-1089.995605" />
+        <kf t="0.011015" v="960.000000,540.000000,405.816895" />
+      </location>
+      <rotation>
+        <kf t="0.997369" v="0.000000" />
+        <kf t="0.011015" v="9.878049" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="102391745" label="Flower Background [0BF53CE].png" startTime="42166" endTime="48198" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="102391746" startTime="42181" endTime="48213" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Kalam&amp;weight=700" wrapWidth="849" align="center">
+    <transform>
+      <location value="982.483948,727.468628,500.000000" />
+      <scale value="1.355558,1.355558" />
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>ग्राम - ताड़ोपाल (स्कूलपारा)
+जिला - नारायणपुर (छ.ग.)</content>
+  </text>
+  <text id="102391747" label="मंडप Copy" startTime="42181" endTime="48213" fillType="color" mediaFillMode="fill" size="14.000000" font="googlefonts?name=Mukta&amp;weight=800" wrapWidth="849" align="center">
+    <transform>
+      <location value="957.594116,555.240479,500.000000" />
+      <scale value="2.762856,2.762856" />
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>विवाह स्थल</content>
+  </text>
+  <text id="102391748" startTime="42181" endTime="48213" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Gourav Bold.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="1017.261841,368.819336,500.000000" />
+      <scale value="1.803264,1.803264" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>maa/gailak kaya_kXma </content>
+  </text>
+  <shape id="102391749" label="Frames [CB861A4].png" startTime="42199" endTime="48198" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="991.554260,529.182190,500.000000" />
+      <scale value="1.433967,1.433967" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <shape id="102391750" label="Petal Image" startTime="42166" endTime="48165" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.257407,-0.257407" />
+      <rotation value="9.878049" />
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.002668" v="0.250000" />
+        <kf t="1.005501" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.002668" v="-1254.000000,0.000000" />
+        <kf t="1.002833" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="102391751" label="Camera 1" startTime="42166" endTime="48198" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.997347" v="960.000000,540.000000,-1640.995605" />
+        <kf t="0.229277" v="960.000000,540.000000,-1089.995605" />
+        <kf t="0.002653" v="960.000000,540.000000,405.816895" />
+      </location>
+      <rotation>
+        <kf t="0.997347" v="0.000000" />
+        <kf t="0.002653" v="9.878049" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <shape id="102391752" label="Flower Background [0BF53CE].png" startTime="48133" endTime="54232" fillType="media" fillImage="am:77959E2C6725216306B5A50E643125C7E79DFDA0.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="960.000061,540.000000,2000.000000" />
+      <scale value="2.240625,2.240625" />
+      <opacity>
+        <kf t="0.319725" v="1.000000" />
+        <kf t="0.997376" v="0.000000" />
+      </opacity>
+    </transform>
+    <effect id="com.alightcreative.effects.tile" locallyApplied="false">
+      <property name="scale" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="mirror" type="bool" value="true" />
+      <property name="vertoffs" type="bool" value="false" />
+      <property name="angle" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="0.385000" />
+      <property name="vib" type="float" value="1.000000" />
+    </effect>
+    <effect id="com.alightcreative.effects.brightcont2" locallyApplied="false">
+      <property name="brightness" type="float" value="0.000000" />
+      <property name="contrast" type="float" value="0.190000" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <text id="102391753" startTime="48133" endTime="54232" fillType="color" mediaFillMode="fill" size="16.000000" font="googlefonts?name=Kalam&amp;weight=700" wrapWidth="849" align="center">
+    <transform>
+      <location value="963.961060,683.375000,500.000000" />
+      <scale value="1.257615,1.257615" />
+      <opacity>
+        <kf t="0.319724" v="1.000000" />
+        <kf t="0.997377" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#ff500098" />
+    <content>श्री धज्जीलाल करंगा (पापा)
+श्रीमती सुंदरबती करंगा (माँ)
+एवं समस्त करंगा परिवार </content>
+  </text>
+  <text id="102391754" startTime="48133" endTime="54232" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Aaditya 1.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="973.623291,383.239746,500.000000" />
+      <scale value="2.609084,2.609084" />
+      <opacity>
+        <kf t="0.319724" v="1.000000" />
+        <kf t="0.997377" v="0.000000" />
+      </opacity>
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>ivanaIta</content>
+  </text>
+  <shape id="102391755" label="Frames [CB861A4].png" startTime="48133" endTime="54232" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="991.554260,529.182190,500.000000" />
+      <scale value="1.433967,1.433967" />
+      <opacity>
+        <kf t="0.319724" v="1.000000" />
+        <kf t="0.997377" v="0.000000" />
+      </opacity>
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <shape id="102391756" label="Petal Image" startTime="48133" endTime="54232" fillType="media" fillImage="am:2D9D7151F32C26FC98B16EE3DDA3FFDB92B55E12.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="1589.063110,570.976501,311.266479" />
+      <scale value="-0.257407,-0.257407" />
+      <rotation value="9.878049" />
+      <opacity>
+        <kf t="0.319725" v="1.000000" />
+        <kf t="0.997376" v="0.000000" />
+      </opacity>
+    </transform>
+    <effect id="com.alightcreative.effects.repeat.scatter" locallyApplied="false">
+      <property name="count" type="float" value="30.000000" />
+      <property name="radius" type="float" value="1938.000000" />
+      <property name="evolution" type="float">
+        <kf t="0.008034" v="0.250000" />
+        <kf t="0.994425" v="0.140000" />
+      </property>
+      <property name="scatterSeed" type="float" value="0.250000" />
+      <property name="offset" type="vec2">
+        <kf t="0.008034" v="-1254.000000,0.000000" />
+        <kf t="0.991802" v="786.000000,0.000000" />
+      </property>
+      <property name="angle" type="float" value="-96.000000" />
+      <property name="scale" type="float" value="0.000000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="fillColor" type="color" value="#ff2d1ef6" />
+      <property name="blend" type="float" value="0.000000" />
+      <property name="colorAltCopies" type="bool" value="false" />
+      <property name="start" type="float" value="0.000000" />
+      <property name="end" type="float" value="1.000000" />
+      <property name="phase" type="float" value="0.000000" />
+      <property name="easeIn" type="float" value="0.000000" />
+      <property name="easeOut" type="float" value="0.000000" />
+      <property name="overlap" type="float" value="0.000000" />
+      <property name="shape" type="int" value="0" />
+      <property name="invert" type="bool" value="false" />
+      <property name="randomOrder" type="bool" value="false" />
+      <property name="seed" type="float" value="0.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#ff008300" />
+      <property name="color2" type="color" value="#ffc90004" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-320.000000,-147.000000" />
+      <property name="scale" type="float" value="1.000000" />
+      <property name="alpha" type="float" value="0.750000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="536.000000,540.000000" />
+  </shape>
+  <camera id="102391757" label="Camera 1" startTime="48133" endTime="54232" mediaFillMode="fill" type="perspective">
+    <transform>
+      <location>
+        <kf t="0.997376" v="960.000000,540.000000,-1640.995605" />
+        <kf t="0.237744" v="960.000000,540.000000,-1089.995605" />
+        <kf t="0.013609" v="960.000000,540.000000,405.816895" />
+      </location>
+      <rotation>
+        <kf t="0.997376" v="0.000000" />
+        <kf t="0.013609" v="9.878049" />
+      </rotation>
+    </transform>
+    <fov value="60.000000" />
+    <focus-blur>
+      <strength value="0.635000" />
+      <depth-of-field value="443.000000" />
+      <distance value="2091.000000" />
+    </focus-blur>
+    <fog enabled="false">
+      <near-z value="1662.768799" />
+      <far-z value="3325.537598" />
+    </fog>
+  </camera>
+  <text id="102392947" startTime="30100" endTime="36132" fillType="color" mediaFillMode="fill" size="18.000000" font="imported?name=AMS Gourav Bold.ttf" wrapWidth="849" align="center">
+    <transform>
+      <location value="1015.484009,425.683960,500.000000" />
+      <scale value="1.803264,1.803264" />
+    </transform>
+    <fillColor value="#ff000000" />
+    <content>maa/gailak kaya_kXma </content>
+  </text>
+  <shape id="102392948" label="Frames [CB861A4].png" startTime="30133" endTime="36132" fillType="media" fillImage="am:DEDACF09B8270FDE8DDC73728F40EF723DCA3400.jpg" mediaFillMode="fill" s=".rect">
+    <transform>
+      <location value="991.554260,529.182190,500.000000" />
+      <scale value="1.433967,1.433967" />
+    </transform>
+    <effect id="com.alightcreative.effects.satvib" locallyApplied="false">
+      <property name="saturation" type="float" value="-0.385000" />
+      <property name="vib" type="float" value="2.000000" />
+    </effect>
+    <effect id="com.alightcreative.gradientoverlay2" locallyApplied="false">
+      <property name="color1" type="color" value="#fff20453" />
+      <property name="color2" type="color" value="#ff006f00" />
+      <property name="angle" type="float" value="0.000000" />
+      <property name="offset" type="vec2" value="-546.000000,42.000000" />
+      <property name="scale" type="float" value="0.270000" />
+      <property name="alpha" type="float" value="1.000000" />
+      <property name="gradType" type="int" value="0" />
+      <property name="blendMode" type="int" value="0" />
+    </effect>
+    <property name="size" type="vec2" value="960.000000,540.000000" />
+  </shape>
+  <audio id="102392955" label="FUL_HASAN_LAGE___फूल_हासन_लागे___MAR_DARE_MAYA_MA___मार_डारे_मया_मा___ANUJ_SHARMA____CGFILM___CGSONG(256k).mp3" startTime="0" endTime="54232" src="content://media/external/audio/media/1000462907" inTime="28666" outTime="82898" mediaFillMode="fill">
+    <gain>
+      <kf t="1.019380" v="1.000000" />
+      <kf t="1.104809" v="0.000000" />
+      <kf t="0.913667" v="1.000000" />
+      <kf t="0.999705" v="0.000000" />
+    </gain>
+  </audio>
+</scene>
