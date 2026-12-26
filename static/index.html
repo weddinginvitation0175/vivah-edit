@@ -319,7 +319,7 @@
 
         <div>
           <label class="block text-[11px] text-white/70 mb-1">Grandparents</label>
-          <input type="text" id="inpGroomGrandparents" class="w-full input-clean" placeholder="Late Shri ... & Smt ..." />
+          <input type="text" id="inpGroomGrandparents" class="w-full input-clean" placeholder="Grandparents (if on card)" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -329,7 +329,7 @@
           </div>
           <div>
             <label class="block text-[11px] text-white/70 mb-1">Mother Name</label>
-            <input type="text" id="inpGroomMother" class="w-full input-clean" placeholder="Mother's Name" />
+            <input type="text" id="inpGroomMother" class="w-full input-clean" placeholder="Mother's Name (if on card)" />
           </div>
         </div>
 
@@ -354,7 +354,7 @@
 
         <div>
           <label class="block text-[11px] text-white/70 mb-1">Grandparents</label>
-          <input type="text" id="inpBrideGrandparents" class="w-full input-clean" placeholder="Late Shri ... & Smt ..." />
+          <input type="text" id="inpBrideGrandparents" class="w-full input-clean" placeholder="Grandparents (if on card)" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
@@ -364,7 +364,7 @@
           </div>
           <div>
             <label class="block text-[11px] text-white/70 mb-1">Mother Name</label>
-            <input type="text" id="inpBrideMother" class="w-full input-clean" placeholder="Mother's Name" />
+            <input type="text" id="inpBrideMother" class="w-full input-clean" placeholder="Mother's Name (if on card)" />
           </div>
         </div>
 
@@ -391,16 +391,16 @@
         <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-2">
           <div>
             <label class="block text-[10px] text-white/60 mb-1">Ceremony 1</label>
-            <input type="text" id="inpEv1Title" class="w-full input-clean font-semibold text-amber-200" placeholder="Haldi, Mandap" value="हल्दी, मंडप" />
+            <input type="text" id="inpEv1Title" class="w-full input-clean font-semibold text-amber-200" placeholder="e.g. हल्दी, मंडप (leave blank if none)" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Date</label>
-              <input type="text" id="inpEv1Date" class="w-full input-clean text-xs font-mono" placeholder="20.02.2027" />
+              <input type="text" id="inpEv1Date" class="w-full input-clean text-xs font-mono" placeholder="DD.MM.YYYY" />
             </div>
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Day</label>
-              <input type="text" id="inpEv1Day" class="w-full input-clean text-xs" placeholder="Saturday" />
+              <input type="text" id="inpEv1Day" class="w-full input-clean text-xs" placeholder="Day" />
             </div>
           </div>
         </div>
@@ -409,16 +409,16 @@
         <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-2">
           <div>
             <label class="block text-[10px] text-white/60 mb-1">Ceremony 2</label>
-            <input type="text" id="inpEv2Title" class="w-full input-clean font-semibold text-amber-200" placeholder="Matrika Pujan" value="मातृका पूजन" />
+            <input type="text" id="inpEv2Title" class="w-full input-clean font-semibold text-amber-200" placeholder="e.g. मातृका पूजन (leave blank if none)" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Date</label>
-              <input type="text" id="inpEv2Date" class="w-full input-clean text-xs font-mono" placeholder="21.02.2027" />
+              <input type="text" id="inpEv2Date" class="w-full input-clean text-xs font-mono" placeholder="DD.MM.YYYY" />
             </div>
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Day</label>
-              <input type="text" id="inpEv2Day" class="w-full input-clean text-xs" placeholder="Sunday" />
+              <input type="text" id="inpEv2Day" class="w-full input-clean text-xs" placeholder="Day" />
             </div>
           </div>
         </div>
@@ -427,16 +427,16 @@
         <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-2">
           <div>
             <label class="block text-[10px] text-white/60 mb-1">Ceremony 3</label>
-            <input type="text" id="inpEv3Title" class="w-full input-clean font-semibold text-amber-200" placeholder="Sangeet Sandhya" value="संगीत संध्या" />
+            <input type="text" id="inpEv3Title" class="w-full input-clean font-semibold text-amber-200" placeholder="e.g. संगीत संध्या (leave blank if none)" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Date</label>
-              <input type="text" id="inpEv3Date" class="w-full input-clean text-xs font-mono" placeholder="20.02.2027" />
+              <input type="text" id="inpEv3Date" class="w-full input-clean text-xs font-mono" placeholder="DD.MM.YYYY" />
             </div>
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Day</label>
-              <input type="text" id="inpEv3Day" class="w-full input-clean text-xs" placeholder="Saturday" />
+              <input type="text" id="inpEv3Day" class="w-full input-clean text-xs" placeholder="Day" />
             </div>
           </div>
         </div>
@@ -445,16 +445,34 @@
         <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-2">
           <div>
             <label class="block text-[10px] text-white/60 mb-1">Ceremony 4</label>
-            <input type="text" id="inpEv4Title" class="w-full input-clean font-semibold text-amber-200" placeholder="Barat Departure" value="बारात प्रस्थान" />
+            <input type="text" id="inpEv4Title" class="w-full input-clean font-semibold text-amber-200" placeholder="e.g. बारात प्रस्थान (leave blank if none)" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Date</label>
-              <input type="text" id="inpEv4Date" class="w-full input-clean text-xs font-mono" placeholder="21.02.2027" />
+              <input type="text" id="inpEv4Date" class="w-full input-clean text-xs font-mono" placeholder="DD.MM.YYYY" />
             </div>
             <div>
               <label class="block text-[9px] text-white/40 mb-0.5">Day</label>
-              <input type="text" id="inpEv4Day" class="w-full input-clean text-xs" placeholder="Sunday" />
+              <input type="text" id="inpEv4Day" class="w-full input-clean text-xs" placeholder="Day" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Event 5 -->
+        <div class="p-2.5 rounded-xl bg-black/40 border border-white/10 space-y-2">
+          <div>
+            <label class="block text-[10px] text-white/60 mb-1">Ceremony 5 <span class="text-white/40">(Optional)</span></label>
+            <input type="text" id="inpEv5Title" class="w-full input-clean font-semibold text-amber-200" placeholder="e.g. आशीर्वाद समारोह (leave blank if none)" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[9px] text-white/40 mb-0.5">Date</label>
+              <input type="text" id="inpEv5Date" class="w-full input-clean text-xs font-mono" placeholder="DD.MM.YYYY" />
+            </div>
+            <div>
+              <label class="block text-[9px] text-white/40 mb-0.5">Day</label>
+              <input type="text" id="inpEv5Day" class="w-full input-clean text-xs" placeholder="Day" />
             </div>
           </div>
         </div>
@@ -1136,6 +1154,6 @@
   </div>
 
   <!-- APP SCRIPT -->
-  <script src="/app.js?v=10.2"></script>
+  <script src="/app.js?v=10.3"></script>
 </body>
 </html>
