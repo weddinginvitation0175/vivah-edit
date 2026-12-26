@@ -15,7 +15,7 @@
     "bride_slide_name": "102400543",
     "bride_honorific": "102400266",
     "venue_gram": "102400300",
-    "venue_district": "102400299",
+    "venue_include_district": true,
     "venue_header": "102400301",
     "vinit_details": "102400306",
     "branding": "102400307",
