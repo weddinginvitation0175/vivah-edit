@@ -6,7 +6,13 @@ import threading
 import time
 import requests
 from typing import Dict, Any, List, Tuple, Union
-from xml_engine import devanagari_to_english, get_english_order_name
+from xml_engine import (
+    devanagari_to_english,
+    get_english_order_name,
+    fix_hindi_location_matras,
+    normalize_district_and_state,
+    normalize_state_name,
+)
 
 CHHATTISGARHI_CARD_SYSTEM_PROMPT = """
 You are an expert OCR & Information Extraction AI specialized in Indian Wedding Cards (Lagan Patrika / Vivah Nimantran Patra / बिहाव नेवता) in Hindi, Chhattisgarhi, and English.
@@ -46,9 +52,13 @@ CRITICAL EXTRACTION RULES (SAME-TO-SAME CARD FIDELITY):
      * Symmetrically, on Bride-side cards ("card_side": "bride" / दुल्हन शादी), extract `groom_mother` and `groom_grandparents` ONLY if explicitly printed inside the Groom's own block ("चि. ... सुपुत्र ..."); otherwise return "".
    - HONORIFIC & DECEASED MARKER FIDELITY:
      * Preserve "स्व." / "स्व. श्री" / "स्व. श्रीमती" / "श्रीमती" / "श्री" EXACTLY as written on the card. Never remove "स्व." from a deceased parent/grandparent, and never add "श्रीमती" if there is no name.
-   - DISTRICT & STATE RULE:
-     * If a district is in Chhattisgarh (or has "(छ.ग.)" / "(छः गः)" / no state written on a Chhattisgarh card), format as "District (छः गः)".
-     * If the card explicitly prints a DIFFERENT state (e.g., "(म.प्र.)", "(MP)", "(महा.)", "(महाराष्ट्र)", "(ओडिशा)", "(झारखण्ड)"), preserve that exact state tag verbatim — NEVER append "(छः गः)" over another state!
+   - DISTRICT, VILLAGE & STATE RULE (CHECK OUTSIDE CHHATTISGARH — MP, MH, OD, JH, UP, ETC.):
+     * DO NOT assume every card is from Chhattisgarh! Many wedding cards are from **Madhya Pradesh** (मध्यप्रदेश / म.प्र. / MP — e.g. बालाघाट, मंडला, डिंडोरी, अनूपपुर, शहडोल, सिवनी, छिंदवाड़ा, जबलपुर, कटनी, रीवा, सतना, सिंगरौली, बैतूल, भोपाल, इंदौर, etc.), **Maharashtra** (गोंदिया, भंडारा, गडचिरोली, नागपुर, चंद्रपुर), **Odisha** (बरगढ़, संबलपुर, झारसुगुड़ा, नुआपाड़ा, सुंदरगढ़), **Jharkhand**, or **Uttar Pradesh** — OR groom and bride may be from two DIFFERENT states!
+     * Check ALL pages carefully for state names, abbreviations (`म.प्र.`, `मध्यप्रदेश`, `MP`, `महा.`, `महाराष्ट्र`, `ओडिशा`, `उड़ीसा`, `छ.ग.`, `छः गः`, `छत्तीसगढ़`), tehsil names, and PIN codes (`45xxxx–48xxxx` = MP, `49xxxx` = CG, `44xxxx` = Maharashtra, `76xxxx–77xxxx` = Odisha, `82xxxx–83xxxx` = Jharkhand).
+     * NEVER write "छत्तीसगढ़" or "(छः गः)" on a Madhya Pradesh or outside-Chhattisgarh address!
+     * If a district has a state printed on the card (in that block, header, or Vinit/Venue of that side), write the district with that EXACT state tag: `(म.प्र.)` for Madhya Pradesh, `(महा.)` for Maharashtra, `(ओडिशा)` for Odisha, `(झारखण्ड)` for Jharkhand, `(उ.प्र.)` for UP, and `(छः गः)` for Chhattisgarh.
+     * If the card is from outside Chhattisgarh and NO state is printed anywhere for that address, output just the district name and `""` for `*_state` (never add छत्तीसगढ़!).
+     * MATRA & SPELLING CORRECTION (GAON, JILA, STATE): If the card print has Hindi matra/spelling mistakes in village (`ग्राम`), post (`पो.`), tehsil (`तह.`), district (`जिला`), or state (`राज्य`) — e.g., `छत्तिसगढ़`->`छत्तीसगढ़`, `मध्यप्रदेष`->`मध्यप्रदेश`, `बिलासपूर`->`बिलासपुर`, `जबलपूर`->`जबलपुर`, `डोंगरगढ`->`डोंगरगढ़`, `डिंडोरि`->`डिंडोरी`, `सिवनि`->`सिवनी`, `बालौदाबाजार`->`बलौदाबाजार`, `किरनापूर`->`किरनापुर`, `तिह.`->`तह.` — fix the matra mistake cleanly while keeping the exact same place name!
      * If no district is printed for a field, return "".
    - NOTE: DO NOT extract Gotra. Gotra is strictly excluded and never needed.
 
@@ -79,17 +89,17 @@ Return ONLY a valid JSON object matching this schema:
   "groom_father": "Father's name exactly as printed (e.g. श्री .../स्व. श्री ...) or \"\"",
   "groom_mother": "Mother's name exactly as printed or \"\"",
   "groom_grandparents": "Grandfather/Grandmother exactly as printed or \"\"",
-  "groom_village": "Village / town / para / post as printed or \"\"",
-  "groom_district": "District with state tag or \"\"",
-  "groom_state": "State as printed (default छत्तीसगढ़ if CG card) or \"\"",
+  "groom_village": "Village / town / para / post as printed (with matras fixed) or \"\"",
+  "groom_district": "District with exact card state tag (e.g. बालाघाट (म.प्र.) or दुर्ग (छः गः)) or \"\"",
+  "groom_state": "Exact state printed on card (e.g. मध्यप्रदेश, छत्तीसगढ़, महाराष्ट्र) or \"\"",
   "bride_name": "Bride's name as printed on card (without सौ.कां. prefix)",
   "bride_name_en": "Bride's name in English letters (e.g. Priya)",
   "bride_father": "Father's name exactly as printed (e.g. श्री .../स्व. श्री ...) or \"\"",
   "bride_mother": "Mother's name ONLY if explicitly printed in bride's section, else \"\"",
   "bride_grandparents": "Grandfather/Grandmother ONLY if printed in bride's section, else \"\"",
-  "bride_village": "Village / town / para / post as printed or \"\"",
-  "bride_district": "District with state tag or \"\"",
-  "bride_state": "State as printed (default छत्तीसगढ़ if CG card) or \"\"",
+  "bride_village": "Village / town / para / post as printed (with matras fixed) or \"\"",
+  "bride_district": "District with exact card state tag (e.g. बालाघाट (म.प्र.) or दुर्ग (छः गः)) or \"\"",
+  "bride_state": "Exact state printed on card (e.g. मध्यप्रदेश, छत्तीसगढ़, महाराष्ट्र) or \"\"",
   "event1_title": "Exact title of ceremony 1 or \"\"",
   "event1_date": "DD.MM.YYYY or \"\"",
   "event1_day": "Day in Hindi or \"\"",
@@ -130,8 +140,9 @@ MANDATORY AUDIT CHECKLIST:
    - Grandparents: Verify if grandparents are explicitly mentioned in that person's section; if not, set "". Clean "सुपौत्र"/"पौत्र"/"सुपौत्री"/"पौत्री" prefix, but KEEP "नाती"/"नातिन" if printed.
    - Parents: Verify father and mother names match the card verbatim (including "स्व."). If `bride_mother` (especially on Groom-side cards) or `groom_mother` is NOT printed in that person's section on the card, it MUST be "". Ensure Groom's parents and Bride's parents are not mixed up.
 
-3. DISTRICT MANDATE:
-   - For Chhattisgarh districts (or "(छ.ग.)"), ensure format "District (छः गः)". If another state (e.g. "(म.प्र.)", "(महा.)") is explicitly printed on the card, preserve it unchanged.
+3. DISTRICT, VILLAGE & STATE ACCURACY (OUTSIDE-CG & MATRA CHECK):
+   - Check whether each address (Groom, Bride, Venue) is in Madhya Pradesh (म.प्र.), Maharashtra (महा.), Odisha, Jharkhand, UP, or Chhattisgarh! NEVER force "(छः गः)" onto a non-Chhattisgarh card.
+   - Ensure village, district, and state names match the card and fix any Hindi matra typos (e.g. बालाघट->बालाघाट, डिंडोरि->डिंडोरी, छत्तिसगढ़->छत्तीसगढ़, मध्यप्रदेष->मध्यप्रदेश, ...पूर->...पुर, ...गढ->...गढ़).
 
 4. STRICT NEGATIVE RULES:
    - NO GOTRA: Gotra must NEVER be extracted.
@@ -538,8 +549,9 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
         "Carefully examine ALL pages together and extract every factual piece of information "
         "(host family clan, groom vs bride side, names, parents, grandparents, all ceremonies with dates/days, venue, vinit) "
         "EXACTLY as written on the card (same-to-same). If a detail (like bride_mother on a groom card or grandparents) is NOT written on the card, return \"\". "
-        "Follow all rules strictly: NO GOTRA, NO TIME, preserve non-CG state tags or append '(छः गः)' for CG districts. "
-        "Return a single consolidated, 100% accurate JSON:"
+        "Check carefully if the card is from outside Chhattisgarh (such as Madhya Pradesh / म.प्र., Maharashtra, Odisha, etc.) — NEVER force छत्तीसगढ़ onto non-CG addresses. "
+        "Fix any Hindi matra/spelling mistakes in village (gaon), district (jila), and state names. "
+        "Follow all rules strictly: NO GOTRA, NO TIME. Return a single consolidated, 100% accurate JSON:"
     )
     parts.append({"text": prompt})
 
@@ -572,20 +584,28 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
     if b_raw:
         final_data["bride_name"] = re.sub(r"^(?:आयुष्मती|सौ\.?\s*कां\.?|कु\.?|सुश्री)\s*[-–:]?\s*", "", b_raw).strip()
 
-    # 1. District Rule: Normalize CG districts to '(छः गः)' while preserving explicit non-CG state tags
-    for key in ["groom_district", "bride_district", "venue_district"]:
-        val = (final_data.get(key) or "").strip()
-        if val:
-            if any(tag in val for tag in ["(छः गः)", "(छ.ग.)", "(छ. ग.)", "(छ०ग०)", "(छःगः)"]):
-                val = re.sub(r"\((?:छ\.?\s*ग\.?|छ०ग०|छःगः)\)\s*$", "(छः गः)", val).strip()
-            elif re.search(r"\([^)]+\)\s*$", val):
-                # Preserve explicit non-CG state tag (e.g. (म.प्र.), (महा.)) verbatim
-                pass
-            else:
-                val = re.sub(r'[\s,\-]+(छत्तीसगढ़|छ\.ग\.|छत्तीशगढ़)$', '', val).strip()
-                if val:
-                    val = f"{val} (छः गः)"
-            final_data[key] = val
+    # 1. Geo Matra Correction & Multi-State District Normalization (CG, MP, MH, OD, JH, UP, etc.)
+    for vkey in ("groom_village", "bride_village", "venue_gram"):
+        v_val = (final_data.get(vkey) or "").strip()
+        if v_val:
+            final_data[vkey] = fix_hindi_location_matras(v_val)
+
+    for dkey, skey in [
+        ("groom_district", "groom_state"),
+        ("bride_district", "bride_state"),
+        ("venue_district", "venue_state"),
+    ]:
+        d_raw = (final_data.get(dkey) or "").strip()
+        s_raw = (final_data.get(skey) or "").strip()
+        if d_raw:
+            norm_d, norm_s = normalize_district_and_state(d_raw, s_raw)
+            final_data[dkey] = norm_d
+            if skey != "venue_state":
+                final_data[skey] = norm_s
+        elif skey != "venue_state" and s_raw:
+            norm_s_full, _ = normalize_state_name(s_raw)
+            final_data[skey] = norm_s_full
+    final_data.pop("venue_state", None)
 
     # 2. Strict Gotra Exclude
     if "gotra" in final_data:
