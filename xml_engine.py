@@ -529,17 +529,267 @@ def clean_relation_prefix(name_str: str, prefixes: list) -> str:
     return s
 
 
-def format_cg_district(district: str) -> str:
-    """Ensures Chhattisgarh districts have mandatory '(छः गः)' short tag, while preserving explicit non-CG state tags."""
-    if not district:
+_STATE_PATTERNS = [
+    (re.compile(r"^(?:छत्तीसगढ़|छत्तीसगढ|छत्तिसगढ़|छत्तिसगढ|छतीसगढ़|छतीसगढ|छत्तीशगढ़|छत्तिशगढ़|छतिसगढ़|छ\.?\s*ग\.?|छः\s*गः|छ०\s*ग०|cg|c\.g\.|chhattisgarh)$", re.IGNORECASE), ("छत्तीसगढ़", "(छः गः)")),
+    (re.compile(r"^(?:मध्य\s*प्रदेश|मध्यप्रदेष|मध्य\s*प्रदेष|मधयप्रदेश|मघ्यप्रदेश|मद्य\s*प्रदेश|म\.?\s*प्र\.?|एम\.?\s*पी\.?|एमपी|mp|m\.p\.|madhya\s*pradesh)$", re.IGNORECASE), ("मध्यप्रदेश", "(म.प्र.)")),
+    (re.compile(r"^(?:महाराष्ट्र|महाराष्ट|महराष्ट्र|महाराष्ट्|महा\.?|mh|m\.h\.|maharashtra)$", re.IGNORECASE), ("महाराष्ट्र", "(महा.)")),
+    (re.compile(r"^(?:ओडिशा|उड़ीसा|उडीसा|ओडीसा|उडिशा|ओदिसा|odisha|orissa|od|or)$", re.IGNORECASE), ("ओडिशा", "(ओडिशा)")),
+    (re.compile(r"^(?:झारखण्ड|झारखंड|झारखंड़|झारखन्ड|jharkhand|jh)$", re.IGNORECASE), ("झारखण्ड", "(झारखण्ड)")),
+    (re.compile(r"^(?:उत्तर\s*प्रदेश|उतर\s*प्रदेश|उत्तर\s*प्रदेष|उ\.?\s*प्र\.?|up|u\.p\.|uttar\s*pradesh)$", re.IGNORECASE), ("उत्तर प्रदेश", "(उ.प्र.)")),
+    (re.compile(r"^(?:बिहार|bihar|br)$", re.IGNORECASE), ("बिहार", "(बिहार)")),
+    (re.compile(r"^(?:राजस्थान|राज\.?|rajasthan|rj)$", re.IGNORECASE), ("राजस्थान", "(राजस्थान)")),
+    (re.compile(r"^(?:तेलंगाना|telangana|ts|tg)$", re.IGNORECASE), ("तेलंगाना", "(तेलंगाना)")),
+    (re.compile(r"^(?:आंध्र\s*प्रदेश|आन्ध्र\s*प्रदेश|andhra\s*pradesh|ap)$", re.IGNORECASE), ("आंध्र प्रदेश", "(आं.प्र.)")),
+    (re.compile(r"^(?:पश्चिम\s*बंगाल|प\.?\s*बं\.?|west\s*bengal|wb)$", re.IGNORECASE), ("पश्चिम बंगाल", "(प.बं.)")),
+    (re.compile(r"^(?:गुजरात|gujarat|gj)$", re.IGNORECASE), ("गुजरात", "(गुजरात)")),
+    (re.compile(r"^(?:दिल्ली|नई\s*दिल्ली|delhi|new\s*delhi|dl)$", re.IGNORECASE), ("दिल्ली", "(दिल्ली)")),
+]
+
+_GEO_SPELLING_FIXES = {
+    # State typos
+    "छत्तिसगढ़": "छत्तीसगढ़", "छत्तीसगढ": "छत्तीसगढ़", "छत्तिसगढ": "छत्तीसगढ़",
+    "छतीसगढ़": "छत्तीसगढ़", "छतीसगढ": "छत्तीसगढ़", "छत्तीशगढ़": "छत्तीसगढ़",
+    "छत्तिशगढ़": "छत्तीसगढ़", "छतिसगढ़": "छत्तीसगढ़",
+    "मध्यप्रदेष": "मध्यप्रदेश", "मधयप्रदेश": "मध्यप्रदेश", "मघ्यप्रदेश": "मध्यप्रदेश",
+    "मद्यप्रदेश": "मध्यप्रदेश", "महाराष्ट": "महाराष्ट्र", "महराष्ट्र": "महाराष्ट्र",
+    "उडीसा": "ओडिशा", "ओडीसा": "ओडिशा", "उडिशा": "ओडिशा", "ओदिसा": "ओडिशा",
+    "झारखंड़": "झारखण्ड", "झारखन्ड": "झारखण्ड", "उतर": "उत्तर",
+    # Common address/village words
+    "तिह.": "तह.", "तहसिल": "तहसील", "पोष्ट": "पोस्ट", "निवाश": "निवास",
+    "मन्दिर": "मंदिर", "गराम": "ग्राम", "जीला": "जिला",
+    # Chhattisgarh districts & towns
+    "बालौदाबाजार": "बलौदाबाजार", "बलोदाबाजार": "बलौदाबाजार",
+    "बलौदा बाजार": "बलौदाबाजार", "बलौदाबाजार-भाटापारा": "बलौदाबाजार-भाटापारा",
+    "राजनंदगांव": "राजनांदगांव", "राजनादगांव": "राजनांदगांव", "राजनांदगाँव": "राजनांदगांव",
+    "कोंडागाँव": "कोंडागांव", "कोण्डागांव": "कोंडागांव", "कोण्डागाँव": "कोंडागांव", "कोन्डागांव": "कोंडागांव",
+    "कविरधाम": "कबीरधाम", "कवरधा": "कवर्धा", "बीलासपुर": "बिलासपुर", "बिलाशपुर": "बिलासपुर",
+    "महासमुन्द": "महासमुंद", "महासमुद": "महासमुंद", "महासमूंद": "महासमुंद",
+    "गोरेला": "गौरेला", "पेन्ड्रा": "पेंड्रा", "अम्बिकापुर": "अंबिकापुर",
+    "मनेंद्रगढ़": "मनेन्द्रगढ़", "नारायनपुर": "नारायणपुर", "सुरजपुर": "सूरजपुर",
+    "कांकर": "कांकेर", "काँकेर": "कांकेर", "जसपुर": "जशपुर",
+    "बेमेत्रा": "बेमेतरा", "बेमेतारा": "बेमेतरा",
+    "दन्तेवाड़ा": "दंतेवाड़ा", "दंतेवाडा": "दंतेवाड़ा",
+    "जाँजगीर": "जांजगीर", "जांजगिर": "जांजगीर", "चाँपा": "चांपा",
+    "बैंकुठपुर": "बैकुंठपुर", "बैकुण्ठपुर": "बैकुंठपुर",
+    "खैरागढ": "खैरागढ़", "डोंगरगढ": "डोंगरगढ़", "सारंगढ": "सारंगढ़",
+    "नवागाव": "नवागांव", "नवागाँव": "नवागाँव", "भिलाइ": "भिलाई",
+    # Madhya Pradesh districts & towns
+    "बालघाट": "बालाघाट", "बालाघट": "बालाघाट", "बालाधाट": "बालाघाट",
+    "डिंडोरि": "डिंडोरी", "डिन्डोरी": "डिंडोरी", "डिंडौरी": "डिंडोरी", "डिन्दौरी": "डिंडोरी",
+    "मण्डला": "मंडला", "मंदला": "मंडला",
+    "अनुपपुर": "अनूपपुर", "अनूपपूर": "अनूपपुर", "अनुपपूर": "अनूपपुर",
+    "सहडोल": "शहडोल", "शहड़ोल": "शहडोल",
+    "सीवनी": "सिवनी", "सिवनि": "सिवनी",
+    "छिन्दवाड़ा": "छिंदवाड़ा", "छिंदवाडा": "छिंदवाड़ा", "छिंदवाड़ा": "छिंदवाड़ा",
+    "सिंगरोली": "सिंगरौली", "सिगरौली": "सिंगरौली",
+    "सिधी": "सीधी", "रिवा": "रीवा", "सत्ना": "सतना", "कटनि": "कटनी",
+    "नरसिहपुर": "नरसिंहपुर", "बेतूल": "बैतूल", "बैतुल": "बैतूल",
+    "इन्दौर": "इंदौर", "इंदोर": "इंदौर", "उज्जेन": "उज्जैन", "उजैन": "उज्जैन",
+    "ग्वालीयर": "ग्वालियर", "ग्वालयर": "ग्वालियर", "भौपाल": "भोपाल",
+    "छत्तरपुर": "छतरपुर", "टिकमगढ़": "टीकमगढ़", "टीकमगढ": "टीकमगढ़",
+    "खरगौन": "खरगोन", "खण्डवा": "खंडवा", "खन्डवा": "खंडवा",
+    "बडवानी": "बड़वानी", "बड़वानि": "बड़वानी", "पांढुर्णा": "पांढुर्ना", "पांढूरना": "पांढुर्ना",
+    "वारासिवनी": "वारासिवनी", "वारासिवनि": "वारासिवनी", "किरनापूर": "किरनापुर",
+    "बिरसा": "बिरसा", "लांजी": "लांजी", "लाँजी": "लांजी",
+    # Maharashtra / Odisha / Jharkhand districts
+    "गोन्दिया": "गोंदिया", "गोंदीया": "गोंदिया", "भण्डारा": "भंडारा",
+    "गडचिरौली": "गडचिरोली", "गड़चिरोली": "गडचिरोली", "चन्द्रपुर": "चंद्रपुर",
+    "सम्भलपुर": "संबलपुर", "सम्बलपुर": "संबलपुर",
+    "झारसुगुडा": "झारसुगुड़ा", "झारसुगड़ा": "झारसुगुड़ा",
+    "नुआपाडा": "नुआपाड़ा", "नुआपाड़ा": "नुआपाड़ा", "बरगढ": "बरगढ़",
+    "सीमडेगा": "सिमडेगा",
+}
+
+CG_DISTRICTS_AND_TOWNS = {
+    "रायपुर", "दुर्ग", "भिलाई", "बालोद", "बेमेतरा", "कबीरधाम", "कवर्धा",
+    "राजनांदगांव", "खैरागढ़", "खैरागढ़-छुईखदान-गंडई", "डोंगरगढ़", "डोंगरगांव",
+    "मोहला-मानपुर", "मोहला-मानपुर-अंबागढ़ चौकी", "बिलासपुर", "कोरबा",
+    "जांजगीर", "चांपा", "जांजगीर-चांपा", "सक्ती", "रायगढ़", "सारंगढ़",
+    "सारंगढ़-बिलाईगढ़", "मुंगेली", "गौरेला", "पेंड्रा", "मरवाही",
+    "गौरेला-पेंड्रा-मरवाही", "गौरेला पेंड्रा मरवाही", "सरगुजा", "अंबिकापुर",
+    "सूरजपुर", "बलरामपुर", "बलरामपुर-रामानुजगंज", "रामानुजगंज", "कोरिया",
+    "बैकुंठपुर", "मनेन्द्रगढ़", "मनेन्द्रगढ़-चिरमिरी-भरतपुर", "चिरमिरी", "जशपुर",
+    "धमतरी", "महासमुंद", "गरियाबंद", "बलौदाबाजार", "भाटापारा",
+    "बलौदाबाजार-भाटापारा", "बस्तर", "जगदलपुर", "कोंडागांव", "कांकेर",
+    "नारायणपुर", "दंतेवाड़ा", "सुकमा", "बीजापुर", "तखतपुर", "अकलतरा",
+    "दल्लीराजहरा", "कुरूद", "नगरी", "सरायपाली", "बसना", "पिथौरा", "राजिम",
+}
+
+MP_DISTRICTS_AND_TOWNS = {
+    "बालाघाट", "मंडला", "डिंडोरी", "अनूपपुर", "शहडोल", "उमरिया", "सिवनी",
+    "छिंदवाड़ा", "पांढुर्ना", "जबलपुर", "कटनी", "नरसिंहपुर", "दमोह", "पन्ना",
+    "सागर", "रीवा", "सतना", "मैहर", "मऊगंज", "सीधी", "सिंगरौली", "छतरपुर",
+    "टीकमगढ़", "निवाड़ी", "बैतूल", "नर्मदापुरम", "होशंगाबाद", "हरदा", "भोपाल",
+    "विदिशा", "रायसेन", "सीहोर", "राजगढ़", "इंदौर", "उज्जैन", "देवास", "धार",
+    "रतलाम", "मंदसौर", "नीमच", "शाजापुर", "आगर मालवा", "खरगोन", "खंडवा",
+    "बुरहानपुर", "बड़वानी", "झाबुआ", "अलीराजपुर", "ग्वालियर", "शिवपुरी",
+    "गुना", "अशोकनगर", "दतिया", "मुरैना", "भिंड", "श्योपुर",
+    # Common border MP towns/tehsils
+    "लांजी", "किरनापुर", "बैहर", "परसवाड़ा", "वारासिवनी", "कटंगी", "बिरसा",
+    "मलाजखंड", "अमरकंटक", "बिछिया", "नैनपुर", "शहपुरा", "बजाग", "करंजिया",
+    "चौरई", "लखनादौन", "घंसौर", "पुष्पराजगढ़", "जैतहरी", "कोतमा", "बिजुरी",
+    "बुढ़ार", "ब्यौहारी", "केवलारी", "बरघाट", "सौंसर",
+}
+
+MH_DISTRICTS_AND_TOWNS = {
+    "गोंदिया", "भंडारा", "गडचिरोली", "नागपुर", "चंद्रपुर", "अमरावती",
+    "वर्धा", "यवतमाल", "अकोला", "वाशिम", "बुलढाणा", "पुणे", "मुंबई", "ठाणे",
+    "नाशिक", "आमगांव", "सालेकसा", "देवरी", "अर्जुनी मोरगांव", "तिरोरा",
+}
+
+OD_DISTRICTS_AND_TOWNS = {
+    "बरगढ़", "संबलपुर", "झारसुगुड़ा", "नुआपाड़ा", "कालाहांडी", "सुंदरगढ़",
+    "बलांगीर", "कोरापुट", "नवरंगपुर", "मलकानगिरी", "राउरकेला", "भवानीपटना",
+    "पदम्पुर", "सोनपुर", "बौध", "कटक", "भुवनेश्वर", "पुरी",
+}
+
+JH_DISTRICTS_AND_TOWNS = {
+    "सिमडेगा", "गुमला", "लातेहार", "गढ़वा", "पलामू", "रांची", "लोहरदगा",
+    "खूंटी", "चाईबासा", "जमशेदपुर", "धनबाद", "बोकारो", "हजारीबाग",
+}
+
+UP_DISTRICTS_AND_TOWNS = {
+    "सोनभद्र", "मिर्जापुर", "प्रयागराज", "वाराणसी", "चंदौली", "जौनपुर",
+    "गोरखपुर", "लखनऊ", "कानपुर", "अयोध्या", "झांसी", "आगरा",
+}
+
+
+def fix_hindi_location_matras(text: str) -> str:
+    """Fixes common Hindi matra/spelling mistakes in village, tehsil, district, and state names."""
+    s = (text or "").strip()
+    if not s:
         return ""
-    d = district.strip()
-    if any(tag in d for tag in ["(छः गः)", "(छ.ग.)", "(छ. ग.)", "(छ०ग०)", "(छःगः)"]):
-        return d
-    if re.search(r"\([^)]+\)\s*$", d):
-        return d
-    d = re.sub(r'[\s,\-]+(छत्तीसगढ़|छ\.ग\.|छत्तीशगढ़)$', '', d).strip()
-    return f"{d} (छः गः)"
+    s = re.sub(r"\s+", " ", s).strip()
+    # Fix missing nukta on गढ -> गढ़ at word end
+    s = re.sub(r"([\u0900-\u097F])गढ(?=$|[\s,.)/-])", r"\1गढ़", s)
+    # Fix missing nukta on वाडा/वाड़ा -> वाड़ा at word end
+    s = re.sub(r"([\u0900-\u097F])वा(?:डा|ड़ा)(?=$|[\s,.)/-])", r"\1वाड़ा", s)
+    # Fix long 'ू' in -पूर -> -पुर (standard Hindi place suffix takes short 'ु')
+    s = re.sub(
+        r"([\u0900-\u097F]{2,})पूर(?=$|[\s,.)/-])",
+        lambda m: m.group(0) if m.group(0) in {"भरपूर", "कस्तूर"} else f"{m.group(1)}पुर",
+        s,
+    )
+    # Apply dictionary spelling/matra fixes token-by-token preserving separators
+    for wrong, right in _GEO_SPELLING_FIXES.items():
+        if wrong in s:
+            s = re.sub(
+                rf"(?<![\u0900-\u097F]){re.escape(wrong)}(?![\u0900-\u097F])",
+                right,
+                s,
+            )
+    return s.strip()
+
+
+def normalize_state_name(state_str: str) -> Tuple[str, str]:
+    """Maps a state string or abbreviation (with typos) to (canonical_full_state, short_tag)."""
+    raw = fix_hindi_location_matras((state_str or "").strip().strip("()[]").strip())
+    if not raw:
+        return "", ""
+    for pat, (full_name, tag) in _STATE_PATTERNS:
+        if pat.match(raw):
+            return full_name, tag
+    return raw, f"({raw})"
+
+
+def _detect_state_from_district_name(base_dist: str) -> Tuple[str, str]:
+    """Detects unambiguous Indian state for well-known CG / MP / MH / OD / JH / UP districts."""
+    clean = fix_hindi_location_matras(base_dist).strip()
+    tokens = [t.strip() for t in re.split(r"[\s,/-]+", clean) if t.strip()]
+    candidates = [clean] + tokens
+    for c in candidates:
+        if c in MP_DISTRICTS_AND_TOWNS:
+            return "मध्यप्रदेश", "(म.प्र.)"
+        if c in MH_DISTRICTS_AND_TOWNS:
+            return "महाराष्ट्र", "(महा.)"
+        if c in OD_DISTRICTS_AND_TOWNS:
+            return "ओडिशा", "(ओडिशा)"
+        if c in JH_DISTRICTS_AND_TOWNS:
+            return "झारखण्ड", "(झारखण्ड)"
+        if c in UP_DISTRICTS_AND_TOWNS:
+            return "उत्तर प्रदेश", "(उ.प्र.)"
+    for c in candidates:
+        if c in CG_DISTRICTS_AND_TOWNS:
+            return "छत्तीसगढ़", "(छः गः)"
+    return "", ""
+
+
+def normalize_district_and_state(district_raw: str, state_raw: str = "") -> Tuple[str, str]:
+    """
+    Normalizes district + state accurately across CG and outside-CG cards (MP, MH, OD, JH, UP, etc.).
+    Fixes matra mistakes, preserves non-CG states, and blocks erroneous Chhattisgarh tags on MP/outside-CG cards.
+    Returns: (formatted_district, canonical_state)
+    """
+    d = re.sub(r"^जिला\s*[-–:]?\s*", "", (district_raw or "").strip()).strip()
+    s_full_in, s_tag_in = normalize_state_name(state_raw)
+    if not d:
+        return "", s_full_in
+
+    explicit_state_full, explicit_state_tag = "", ""
+    base_dist = d
+
+    # 1. Check trailing parenthetical tag, e.g. "(म.प्र.)", "(छ.ग.)", "(मध्य प्रदेश)"
+    paren_m = re.search(r"\(([^)]+)\)\s*$", d)
+    if paren_m:
+        tag_inner = paren_m.group(1).strip()
+        cand_full, cand_tag = normalize_state_name(tag_inner)
+        # Only treat parenthetical as state if it matches a known state or is clearly a state abbreviation
+        known_states = {"छत्तीसगढ़", "मध्यप्रदेश", "महाराष्ट्र", "ओडिशा", "झारखण्ड", "उत्तर प्रदेश", "बिहार", "राजस्थान", "तेलंगाना", "आंध्र प्रदेश", "पश्चिम बंगाल", "गुजरात", "दिल्ली"}
+        if cand_full in known_states or "." in tag_inner or len(tag_inner) <= 6:
+            explicit_state_full, explicit_state_tag = cand_full, cand_tag
+            base_dist = d[:paren_m.start()].strip(" ,-")
+
+    # 2. Check trailing non-parenthetical state name, e.g. "बालाघाट, मध्य प्रदेश" or "बालाघाट म.प्र."
+    if not explicit_state_full:
+        tail_m = re.search(
+            r"[\s,\-]+("
+            r"छत्तीसगढ़|छत्तीसगढ|छत्तिसगढ़|छतीसगढ़|छ\.?\s*ग\.?|छः\s*गः|"
+            r"मध्य\s*प्रदेश|मध्यप्रदेष|मध्य\s*प्रदेष|मधयप्रदेश|म\.?\s*प्र\.?|एम\.?\s*पी\.?|MP|M\.P\.|"
+            r"महाराष्ट्र|महाराष्ट|महा\.?|MH|"
+            r"ओडिशा|उड़ीसा|उडीसा|ओडीसा|Odisha|Orissa|"
+            r"झारखण्ड|झारखंड|Jharkhand|"
+            r"उत्तर\s*प्रदेश|उ\.?\s*प्र\.?|UP|U\.P\.|"
+            r"बिहार|राजस्थान|तेलंगाना|गुजरात"
+            r")\.?\s*$",
+            base_dist,
+            re.IGNORECASE,
+        )
+        if tail_m:
+            explicit_state_full, explicit_state_tag = normalize_state_name(tail_m.group(1))
+            base_dist = base_dist[:tail_m.start()].strip(" ,-")
+
+    base_dist = fix_hindi_location_matras(base_dist)
+    inferred_full, inferred_tag = _detect_state_from_district_name(base_dist)
+
+    # Resolve final state:
+    # - Unambiguous non-CG district ALWAYS overrides erroneous "छत्तीसगढ़"
+    if inferred_full and inferred_full != "छत्तीसगढ़":
+        if explicit_state_full == "छत्तीसगढ़" or (not explicit_state_full and s_full_in == "छत्तीसगढ़"):
+            final_full, final_tag = inferred_full, inferred_tag
+        elif explicit_state_full:
+            final_full, final_tag = explicit_state_full, explicit_state_tag
+        elif s_full_in:
+            final_full, final_tag = s_full_in, s_tag_in
+        else:
+            # Card did not write a state at all for this non-CG district: keep clean without forcing Chhattisgarh
+            final_full, final_tag = inferred_full, ""
+    elif explicit_state_full:
+        final_full, final_tag = explicit_state_full, explicit_state_tag
+    elif s_full_in:
+        final_full, final_tag = s_full_in, s_tag_in
+    elif inferred_full == "छत्तीसगढ़":
+        final_full, final_tag = inferred_full, inferred_tag
+    else:
+        final_full, final_tag = "", ""
+
+    formatted_dist = f"{base_dist} {final_tag}".strip() if (base_dist and final_tag) else base_dist
+    return formatted_dist, final_full
+
+
+def format_cg_district(district: str, state: str = "") -> str:
+    """Formats district with accurate state tag (supports CG and all outside-CG states like MP, MH, OD, JH)."""
+    formatted_dist, _ = normalize_district_and_state(district, state)
+    return formatted_dist
 
 
 def format_inline_location(loc_parts: list, max_line_len: int = 42) -> str:
@@ -933,8 +1183,8 @@ def generate_wedding_xml(
     groom_father = (data.get("groom_father") or "").strip()
     groom_mother = (data.get("groom_mother") or "").strip()
     groom_grandparents = (data.get("groom_grandparents") or "").strip()
-    groom_village = (data.get("groom_village") or "").strip()
-    groom_dist = format_cg_district((data.get("groom_district") or "").strip())
+    groom_village = fix_hindi_location_matras((data.get("groom_village") or "").strip())
+    groom_dist = format_cg_district((data.get("groom_district") or "").strip(), (data.get("groom_state") or "").strip())
 
     groom_lines = []
     if groom_grandparents:
@@ -978,8 +1228,8 @@ def generate_wedding_xml(
     bride_father = (data.get("bride_father") or "").strip()
     bride_mother = (data.get("bride_mother") or "").strip()
     bride_grandparents = (data.get("bride_grandparents") or "").strip()
-    bride_village = (data.get("bride_village") or "").strip()
-    bride_dist = format_cg_district((data.get("bride_district") or "").strip())
+    bride_village = fix_hindi_location_matras((data.get("bride_village") or "").strip())
+    bride_dist = format_cg_district((data.get("bride_district") or "").strip(), (data.get("bride_state") or "").strip())
 
     bride_lines = []
     if bride_grandparents:
@@ -1021,17 +1271,18 @@ def generate_wedding_xml(
     slot1, slot2, slot3, slot4 = slots[0], slots[1], slots[2], slots[3]
 
     # 5. Venue (If card does not specify a venue/hall, fallback to host's native village & district from card)
-    venue_gram = (data.get("venue_gram") or "").strip()
+    venue_gram = fix_hindi_location_matras((data.get("venue_gram") or "").strip())
     venue_dist_raw = (data.get("venue_district") or "").strip()
+    venue_state_raw = (data.get("venue_state") or "").strip()
     if not venue_gram:
         if card_side == "bride":
             venue_gram = bride_village
-            venue_dist = format_cg_district(venue_dist_raw) if venue_dist_raw else bride_dist
+            venue_dist = format_cg_district(venue_dist_raw, venue_state_raw) if venue_dist_raw else bride_dist
         else:
             venue_gram = groom_village
-            venue_dist = format_cg_district(venue_dist_raw) if venue_dist_raw else groom_dist
+            venue_dist = format_cg_district(venue_dist_raw, venue_state_raw) if venue_dist_raw else groom_dist
     else:
-        venue_dist = format_cg_district(venue_dist_raw) if venue_dist_raw else (bride_dist if card_side == "bride" else groom_dist)
+        venue_dist = format_cg_district(venue_dist_raw, venue_state_raw) if venue_dist_raw else (bride_dist if card_side == "bride" else groom_dist)
 
     # 6. Vinit & Branding (Strictly no fake relative names if empty)
     vinit_names = (data.get("vinit_names") or "").strip()
