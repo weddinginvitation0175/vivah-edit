@@ -2128,36 +2128,20 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('inpBrideVillage').value = data.bride_village || '';
     document.getElementById('inpBrideDistrict').value = data.bride_district || '';
 
-    // Events with editable titles (NO Time)
-    if (document.getElementById('inpEv1Title')) {
-      document.getElementById('inpEv1Title').value = data.event1_title || 'हल्दी, मंडप';
+    // Events with exact card titles, dates, days (NO fake defaults, NO Time)
+    for (let idx = 1; idx <= 5; idx++) {
+      const elTitle = document.getElementById(`inpEv${idx}Title`);
+      const elDate = document.getElementById(`inpEv${idx}Date`);
+      const elDay = document.getElementById(`inpEv${idx}Day`);
+      if (elTitle) elTitle.value = (data[`event${idx}_title`] || '').trim();
+      if (elDate) elDate.value = (data[`event${idx}_date`] || '').trim();
+      if (elDay) elDay.value = (data[`event${idx}_day`] || '').trim();
     }
-    document.getElementById('inpEv1Date').value = data.event1_date || '10.07.2026';
-    document.getElementById('inpEv1Day').value = data.event1_day || 'मंगलवार';
-
-    if (document.getElementById('inpEv2Title')) {
-      document.getElementById('inpEv2Title').value = data.event2_title || 'तेल, मायन';
-    }
-    document.getElementById('inpEv2Date').value = data.event2_date || '11.07.2026';
-    document.getElementById('inpEv2Day').value = data.event2_day || 'बुधवार';
-
-    if (document.getElementById('inpEv3Title')) {
-      document.getElementById('inpEv3Title').value = data.event3_title || 'मंडप';
-    }
-    document.getElementById('inpEv3Date').value = data.event3_date || '10.07.2026';
-    document.getElementById('inpEv3Day').value = data.event3_day || 'मंगलवार';
-
-    if (document.getElementById('inpEv4Title')) {
-      const defaultEv4 = (data.card_side === 'bride') ? 'बारात स्वागत व शुभ विवाह' : 'बारात प्रस्थान';
-      document.getElementById('inpEv4Title').value = data.event4_title || defaultEv4;
-    }
-    document.getElementById('inpEv4Date').value = data.event4_date || '11.07.2026';
-    document.getElementById('inpEv4Day').value = data.event4_day || 'बुधवार';
 
     document.getElementById('inpVenueGram').value = data.venue_gram || '';
     document.getElementById('inpVenueDistrict').value = data.venue_district || '';
 
-    document.getElementById('inpVinit').value = data.vinit_names || 'श्री लखन (पापा)\nश्रीमती लता बाई (माँ)';
+    document.getElementById('inpVinit').value = data.vinit_names || '';
     loadStudioFieldsForEditor(getCurrentEditorId(), data);
 
     // Sync English Order Name and update Header
@@ -2193,64 +2177,69 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Gather Form Data
+  // Gather Form Data (strictly exact values entered/scanned — NO fake defaults)
   function getFormData() {
-    const groomRaw = document.getElementById('inpGroomName').value || 'राम';
-    const brideRaw = document.getElementById('inpBrideName').value || 'नेहा';
-    const groomEn = (aiEnglishNames.groomEn && groomRaw.trim() === aiEnglishNames.groomHindi)
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    const groomRaw = val('inpGroomName');
+    const brideRaw = val('inpBrideName');
+    const groomEn = (aiEnglishNames.groomEn && groomRaw === aiEnglishNames.groomHindi)
       ? aiEnglishNames.groomEn
       : devanagariToEnglish(groomRaw);
-    const brideEn = (aiEnglishNames.brideEn && brideRaw.trim() === aiEnglishNames.brideHindi)
+    const brideEn = (aiEnglishNames.brideEn && brideRaw === aiEnglishNames.brideHindi)
       ? aiEnglishNames.brideEn
       : devanagariToEnglish(brideRaw);
-    const orderNameRaw = (document.getElementById('inpOrderName')?.value || '').trim();
+    const orderNameRaw = val('inpOrderName');
     const orderNameEn = orderNameRaw
       ? (/[\u0900-\u097F]/.test(orderNameRaw) ? devanagariToEnglish(orderNameRaw) : orderNameRaw.replace(/[^\x20-\x7E]/g, '').trim())
       : (currentCardSide === 'bride' ? brideEn : groomEn);
 
     return {
       card_side: currentCardSide,
-      pariwar_name: document.getElementById('inpPariwar').value || 'साहू परिवार',
+      pariwar_name: val('inpPariwar'),
       groom_name: groomRaw,
       groom_name_en: groomEn,
       bride_name: brideRaw,
       bride_name_en: brideEn,
       order_name: orderNameEn || 'Vivah',
 
-      groom_father: document.getElementById('inpGroomFather').value || 'श्री मनोहर लाल',
-      groom_mother: document.getElementById('inpGroomMother').value || 'श्रीमती कमला बाई',
-      groom_grandparents: document.getElementById('inpGroomGrandparents') ? document.getElementById('inpGroomGrandparents').value : '',
-      groom_village: document.getElementById('inpGroomVillage').value || 'डोंगरगढ़',
-      groom_district: document.getElementById('inpGroomDistrict').value || 'राजनांदगांव',
-      groom_state: 'छत्तीसगढ़',
+      groom_father: val('inpGroomFather'),
+      groom_mother: val('inpGroomMother'),
+      groom_grandparents: val('inpGroomGrandparents'),
+      groom_village: val('inpGroomVillage'),
+      groom_district: val('inpGroomDistrict'),
+      groom_state: weddingData.groom_state || '',
 
-      bride_father: document.getElementById('inpBrideFather').value || 'श्री रमेश कुमार',
-      bride_mother: document.getElementById('inpBrideMother').value || 'श्रीमती गीता बाई',
-      bride_grandparents: document.getElementById('inpBrideGrandparents') ? document.getElementById('inpBrideGrandparents').value : '',
-      bride_village: document.getElementById('inpBrideVillage').value || 'खैरागढ़',
-      bride_district: document.getElementById('inpBrideDistrict').value || 'राजनांदगांव',
-      bride_state: 'छत्तीसगढ़',
+      bride_father: val('inpBrideFather'),
+      bride_mother: val('inpBrideMother'),
+      bride_grandparents: val('inpBrideGrandparents'),
+      bride_village: val('inpBrideVillage'),
+      bride_district: val('inpBrideDistrict'),
+      bride_state: weddingData.bride_state || '',
 
-      event1_title: document.getElementById('inpEv1Title') ? document.getElementById('inpEv1Title').value || 'हल्दी, मंडप' : 'हल्दी, मंडप',
-      event1_date: document.getElementById('inpEv1Date').value || '10.07.2026',
-      event1_day: document.getElementById('inpEv1Day').value || 'मंगलवार',
+      event1_title: val('inpEv1Title'),
+      event1_date: val('inpEv1Date'),
+      event1_day: val('inpEv1Day'),
 
-      event2_title: document.getElementById('inpEv2Title') ? document.getElementById('inpEv2Title').value || 'तेल, मायन' : 'तेल, मायन',
-      event2_date: document.getElementById('inpEv2Date').value || '11.07.2026',
-      event2_day: document.getElementById('inpEv2Day').value || 'बुधवार',
+      event2_title: val('inpEv2Title'),
+      event2_date: val('inpEv2Date'),
+      event2_day: val('inpEv2Day'),
 
-      event3_title: document.getElementById('inpEv3Title') ? document.getElementById('inpEv3Title').value || 'मंडप' : 'मंडप',
-      event3_date: document.getElementById('inpEv3Date').value || '10.07.2026',
-      event3_day: document.getElementById('inpEv3Day').value || 'मंगलवार',
+      event3_title: val('inpEv3Title'),
+      event3_date: val('inpEv3Date'),
+      event3_day: val('inpEv3Day'),
 
-      event4_title: document.getElementById('inpEv4Title') ? document.getElementById('inpEv4Title').value || 'बारात प्रस्थान' : 'बारात प्रस्थान',
-      event4_date: document.getElementById('inpEv4Date').value || '11.07.2026',
-      event4_day: document.getElementById('inpEv4Day').value || 'बुधवार',
+      event4_title: val('inpEv4Title'),
+      event4_date: val('inpEv4Date'),
+      event4_day: val('inpEv4Day'),
 
-      venue_gram: document.getElementById('inpVenueGram').value || 'जंगलपुर',
-      venue_district: document.getElementById('inpVenueDistrict').value || 'राजनांदगांव',
+      event5_title: val('inpEv5Title'),
+      event5_date: val('inpEv5Date'),
+      event5_day: val('inpEv5Day'),
 
-      vinit_names: document.getElementById('inpVinit').value || 'श्री लखन (पापा)\nश्रीमती लता बाई (माँ)',
+      venue_gram: val('inpVenueGram'),
+      venue_district: val('inpVenueDistrict'),
+
+      vinit_names: val('inpVinit'),
       studio_name: (document.getElementById('inpStudioName')?.value ?? '').trim(),
       studio_phone: (document.getElementById('inpStudioPhone')?.value ?? '').trim()
     };
@@ -2262,7 +2251,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Pariwar & Side
     const elPariwar = document.getElementById('previewCardPariwar');
-    if (elPariwar) elPariwar.textContent = data.pariwar_name || 'साहू परिवार';
+    if (elPariwar) elPariwar.textContent = data.pariwar_name || '—';
 
     const elBadge = document.getElementById('previewCardSideBadge');
     if (elBadge) {
@@ -2325,30 +2314,33 @@ document.addEventListener('DOMContentLoaded', () => {
         { t: data.event1_title, d: data.event1_date, dy: data.event1_day },
         { t: data.event2_title, d: data.event2_date, dy: data.event2_day },
         { t: data.event3_title, d: data.event3_date, dy: data.event3_day },
-        { t: data.event4_title, d: data.event4_date, dy: data.event4_day }
+        { t: data.event4_title, d: data.event4_date, dy: data.event4_day },
+        { t: data.event5_title, d: data.event5_date, dy: data.event5_day }
       ].filter(e => e.t || e.d);
 
-      elEvList.innerHTML = evs.map((ev, i) => `
+      elEvList.innerHTML = evs.length ? evs.map((ev, i) => `
         <div class="p-2 rounded-lg bg-black/40 border border-white/10 flex items-center justify-between">
           <div>
             <span class="text-amber-300 font-bold text-xs block">${i + 1}. ${ev.t || 'Ceremony'}</span>
             <span class="text-[10px] text-white font-medium">${ev.dy ? ev.dy + ', ' : ''}${ev.d || ''}</span>
           </div>
         </div>
-      `).join('');
+      `).join('') : '<div class="text-[11px] text-white/40">No ceremonies added</div>';
     }
 
     // Venue & Vinit
     const elVenue = document.getElementById('previewVenue');
     if (elVenue) {
-      const vparts = [data.venue_gram, data.venue_district].filter(Boolean);
-      elVenue.textContent = vparts.join(', ') || 'Venue';
+      const fallbackVillage = isBride ? data.bride_village : data.groom_village;
+      const fallbackDist = isBride ? data.bride_district : data.groom_district;
+      const vparts = [data.venue_gram || fallbackVillage, data.venue_district || fallbackDist].filter(Boolean);
+      elVenue.textContent = vparts.join(', ') || '—';
     }
 
     const elVinit = document.getElementById('previewVinit');
     if (elVinit) {
-      const vinitFirst = (data.vinit_names || '').split('\n').filter(Boolean)[0] || 'Family Elders';
-      elVinit.textContent = vinitFirst;
+      const vinitLines = (data.vinit_names || '').split('\n').map(s => s.trim()).filter(Boolean);
+      elVinit.textContent = vinitLines.join(', ') || '—';
     }
   }
 
@@ -2552,6 +2544,8 @@ document.addEventListener('DOMContentLoaded', () => {
       bridePhotoFile = null;
       aiEnglishNames = { groomHindi: '', groomEn: '', brideHindi: '', brideEn: '' };
       orderNameManuallyEdited = false;
+      weddingData = {};
+      populateForm({ card_side: 'groom' });
       const inpOrder = document.getElementById('inpOrderName');
       if (inpOrder) inpOrder.value = '';
       updatePhotoUiState();
@@ -2713,7 +2707,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const side = (d.card_side === 'bride') ? 'Bride Side' : 'Groom Side';
       const sideClass = (d.card_side === 'bride') ? 'text-pink-300 bg-pink-500/15 border-pink-500/30' : 'text-blue-300 bg-blue-500/15 border-blue-500/30';
 
-      const eventsSummary = [d.event1_title, d.event2_title, d.event3_title, d.event4_title].filter(Boolean).join(' • ');
+      const eventsSummary = [d.event1_title, d.event2_title, d.event3_title, d.event4_title, d.event5_title].filter(Boolean).join(' • ');
       const thumbSrc = card.has_thumbnail ? `/api/scanned-cards/${encodeURIComponent(card.scan_id)}/thumbnail` : '';
 
       const cardDiv = document.createElement('div');
