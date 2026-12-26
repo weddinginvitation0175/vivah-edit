@@ -14,6 +14,7 @@
     "bride_address": "202386603",
     "venue_header": "202387102",
     "venue_gram": "202387103",
+    "venue_include_district": true,
     "vinit_header": "202387201",
     "vinit_details": "202387202",
     "main_date": "202387304"
