@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vivahedit-v20';
+const CACHE_NAME = 'vivahedit-v21';
 const urlsToCache = [
   '/',
   '/index.html',
