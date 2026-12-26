@@ -2207,14 +2207,14 @@ document.addEventListener('DOMContentLoaded', () => {
       groom_grandparents: val('inpGroomGrandparents'),
       groom_village: val('inpGroomVillage'),
       groom_district: val('inpGroomDistrict'),
-      groom_state: weddingData.groom_state || '',
+      groom_state: (val('inpGroomDistrict') === (weddingData.groom_district || '').trim()) ? (weddingData.groom_state || '') : '',
 
       bride_father: val('inpBrideFather'),
       bride_mother: val('inpBrideMother'),
       bride_grandparents: val('inpBrideGrandparents'),
       bride_village: val('inpBrideVillage'),
       bride_district: val('inpBrideDistrict'),
-      bride_state: weddingData.bride_state || '',
+      bride_state: (val('inpBrideDistrict') === (weddingData.bride_district || '').trim()) ? (weddingData.bride_state || '') : '',
 
       event1_title: val('inpEv1Title'),
       event1_date: val('inpEv1Date'),
