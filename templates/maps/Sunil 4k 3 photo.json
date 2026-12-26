@@ -7,6 +7,7 @@
     "bride_details": "102380064",
     "venue_header": "102380093",
     "venue_gram": "102380091",
+    "venue_include_district": true,
     "vinit_header": "102380107",
     "vinit_details": "102380105",
     "main_date": "102380112",
