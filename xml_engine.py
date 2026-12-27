@@ -714,10 +714,11 @@ def _detect_state_from_district_name(base_dist: str) -> Tuple[str, str]:
     return "", ""
 
 
-def normalize_district_and_state(district_raw: str, state_raw: str = "") -> Tuple[str, str]:
+def normalize_district_and_state(district_raw: str, state_raw: str = "", preserve_explicit_tag: bool = False) -> Tuple[str, str]:
     """
     Normalizes district + state accurately across CG and outside-CG cards (MP, MH, OD, JH, UP, etc.).
-    Fixes matra mistakes, preserves non-CG states, and blocks erroneous Chhattisgarh tags on MP/outside-CG cards.
+    Fixes matra mistakes, preserves non-CG states, blocks erroneous Chhattisgarh tags on MP/outside-CG cards,
+    and optionally keeps an explicit parenthetical state tag verbatim (e.g. "(छ.ग.)" or "(म.प्र.)").
     Returns: (formatted_district, canonical_state)
     """
     d = re.sub(r"^जिला\s*[-–:]?\s*", "", (district_raw or "").strip()).strip()
@@ -725,7 +726,7 @@ def normalize_district_and_state(district_raw: str, state_raw: str = "") -> Tupl
     if not d:
         return "", s_full_in
 
-    explicit_state_full, explicit_state_tag = "", ""
+    explicit_state_full, explicit_state_tag, raw_paren_tag = "", "", ""
     base_dist = d
 
     # 1. Check trailing parenthetical tag, e.g. "(म.प्र.)", "(छ.ग.)", "(मध्य प्रदेश)"
@@ -737,6 +738,7 @@ def normalize_district_and_state(district_raw: str, state_raw: str = "") -> Tupl
         known_states = {"छत्तीसगढ़", "मध्यप्रदेश", "महाराष्ट्र", "ओडिशा", "झारखण्ड", "उत्तर प्रदेश", "बिहार", "राजस्थान", "तेलंगाना", "आंध्र प्रदेश", "पश्चिम बंगाल", "गुजरात", "दिल्ली"}
         if cand_full in known_states or "." in tag_inner or len(tag_inner) <= 6:
             explicit_state_full, explicit_state_tag = cand_full, cand_tag
+            raw_paren_tag = fix_hindi_location_matras(f"({tag_inner})")
             base_dist = d[:paren_m.start()].strip(" ,-")
 
     # 2. Check trailing non-parenthetical state name, e.g. "बालाघाट, मध्य प्रदेश" or "बालाघाट म.प्र."
@@ -782,13 +784,16 @@ def normalize_district_and_state(district_raw: str, state_raw: str = "") -> Tupl
     else:
         final_full, final_tag = "", ""
 
+    if preserve_explicit_tag and raw_paren_tag and explicit_state_full and final_full == explicit_state_full:
+        final_tag = raw_paren_tag
+
     formatted_dist = f"{base_dist} {final_tag}".strip() if (base_dist and final_tag) else base_dist
     return formatted_dist, final_full
 
 
-def format_cg_district(district: str, state: str = "") -> str:
+def format_cg_district(district: str, state: str = "", preserve_explicit_tag: bool = False) -> str:
     """Formats district with accurate state tag (supports CG and all outside-CG states like MP, MH, OD, JH)."""
-    formatted_dist, _ = normalize_district_and_state(district, state)
+    formatted_dist, _ = normalize_district_and_state(district, state, preserve_explicit_tag=preserve_explicit_tag)
     return formatted_dist
 
 
@@ -805,7 +810,8 @@ def format_village_line(village: str) -> str:
         return ""
     loc_prefixes = (
         "ग्राम", "पता", "मु.", "पो.", "वार्ड", "नगर", "शहर",
-        "मोहल्ला", "कॉलोनी", "निवास", "निज निवास", "वधू निवास", "वर निवास", "स्थल", "स्थान"
+        "मोहल्ला", "कॉलोनी", "निवास", "निज निवास", "वधू निवास", "वर निवास",
+        "स्थल", "स्थान", "तह.", "तहसील", "थाना", "साकिन", "हॉल मुकाम", "ब्लॉक",
     )
     if any(v.startswith(p) for p in loc_prefixes):
         return v
@@ -819,7 +825,7 @@ def format_venue_line(venue_gram: str) -> str:
         return ""
     raw_prefixes = (
         "ग्राम", "स्थल", "स्थान", "पता", "निज निवास", "वधू निवास", "वर निवास",
-        "कन्या निवास", "निवास स्थान", "मु.", "पो.", "वार्ड"
+        "कन्या निवास", "निवास स्थान", "मु.", "पो.", "वार्ड", "तह.", "तहसील", "साकिन"
     )
     if any(vg.startswith(p) for p in raw_prefixes):
         return vg
@@ -836,6 +842,142 @@ def format_district_line(district: str) -> str:
     """Formats district cleanly without duplicating 'जिला -'."""
     d = re.sub(r"^जिला\s*[-–:]?\s*", "", (district or "").strip()).strip()
     return f"जिला - {d}" if d else ""
+
+
+_LATIN_ONLY_FONT_MARKERS = (
+    "Handycheera",
+    "Pink Santa",
+    "SantioleScript",
+    "hidayatullah",
+    "Great Vibes",
+    "Lobster",
+    "Crimson Text",
+    "Acme",
+    "Merriweather",
+    "Roboto",
+)
+
+_PARICHAY_ADDR_PREFIXES = (
+    "ग्राम", "पता", "निवासी", "निवास", "निज निवास", "वर निवास", "वधू निवास",
+    "कन्या निवास", "मु.", "पो.", "तह.", "तहसील", "थाना", "ब्लॉक", "जिला",
+    "साकिन", "हॉल मुकाम", "वार्ड", "मोहल्ला", "कॉलोनी", "नगर",
+)
+
+_GRANDPARENT_RELATION_PREFIXES = (
+    "सुपौत्र", "पौत्र", "प्रपौत्र", "परपौत्र", "नाती", "नाति", "दोहिता",
+    "दादा", "दादी", "नाना", "नानी", "सुपौत्री", "पौत्री", "प्रपौत्री", "परपौत्री", "नातिन", "दोहिती",
+)
+
+_PARENT_RELATION_PREFIXES = (
+    "सुपुत्र", "पुत्र", "आत्मज", "सुत", "सुपुत्री", "पुत्री", "आत्मजा", "सुता", "माता", "पिता",
+)
+
+
+def _starts_with_prefix(line: str, prefixes: tuple) -> bool:
+    """Returns True when a Hindi line already begins with one of the known card prefixes."""
+    s = (line or "").strip()
+    return any(re.match(rf"^{re.escape(p)}(?:\b|[\s\-–:/,.]|$)", s) for p in prefixes)
+
+
+def _is_parichay_address_line(line: str) -> bool:
+    """Identifies address/location lines inside a verbatim parichay block when a template uses a separate address layer."""
+    s = (line or "").strip()
+    if not s:
+        return False
+    if _starts_with_prefix(s, _PARICHAY_ADDR_PREFIXES):
+        return True
+    if _starts_with_prefix(s, _GRANDPARENT_RELATION_PREFIXES) or _starts_with_prefix(s, _PARENT_RELATION_PREFIXES):
+        return False
+    if re.match(r"^(?:\(|स्व\.|श्री|श्रीमती|माता|पिता)", s):
+        return False
+    if re.search(r"\((?:छ\.?\s*ग\.?|छः\s*गः|म\.?\s*प्र\.?|महा\.?|ओडिशा|झारखण्ड|उ\.?\s*प्र\.?|MP|CG|MH|UP)\)", s, re.IGNORECASE):
+        return True
+    return bool(re.search(r"(?:नगर|पारा|टोला|बस्ती|कॉलोनी|मोहल्ला|वार्ड|तह\.?|तहसील|थाना|ब्लॉक|जिला|ग्राम|रोड|मार्ग|चौक)", s))
+
+
+def _ensure_hindi_font_if_needed(text_elem, text_val: str, unicode_font: str) -> None:
+    """Switches Latin-only or AMS fonts to a Devanagari-safe Unicode font when Hindi text is written."""
+    if not text_val or not re.search(r"[\u0900-\u097F]", text_val):
+        return
+    cur_font = text_elem.get("font", "")
+    if "AMS" in cur_font or any(marker in cur_font for marker in _LATIN_ONLY_FONT_MARKERS):
+        text_elem.set("font", unicode_font)
+
+
+def _build_person_details_block(data: dict, side: str, has_separate_address: bool) -> Tuple[str, str, str, str]:
+    """
+    Builds (details_text, address_text, village_clean, district_formatted) for groom or bride.
+    Preserves verbatim card wording (`{side}_parichay` or explicit prefixes) when provided,
+    while keeping full backward compatibility with bare individual inputs.
+    """
+    default_gp_prefix = "सुपौत्री" if side == "bride" else "सुपौत्र"
+    default_parent_prefix = "सुपुत्री" if side == "bride" else "सुपुत्र"
+
+    parichay_raw = (data.get(f"{side}_parichay") or "").strip()
+    father = (data.get(f"{side}_father") or "").strip()
+    mother = (data.get(f"{side}_mother") or "").strip()
+    grandparents = (data.get(f"{side}_grandparents") or "").strip()
+    village = fix_hindi_location_matras((data.get(f"{side}_village") or "").strip())
+    dist = format_cg_district(
+        (data.get(f"{side}_district") or "").strip(),
+        (data.get(f"{side}_state") or "").strip(),
+        preserve_explicit_tag=True,
+    )
+
+    if parichay_raw:
+        parichay_lines = [fix_hindi_location_matras(ln.strip()) for ln in parichay_raw.splitlines() if ln.strip()]
+        if has_separate_address:
+            fam_lines, addr_lines = [], []
+            in_addr = False
+            for ln in parichay_lines:
+                if in_addr or _is_parichay_address_line(ln):
+                    in_addr = True
+                    addr_lines.append(ln)
+                else:
+                    fam_lines.append(ln)
+            if not addr_lines:
+                if village:
+                    addr_lines.append(format_village_line(village))
+                if dist:
+                    addr_lines.append(format_district_line(dist))
+            details_text = ("\n".join(fam_lines) + "\n") if fam_lines else ("\n".join(parichay_lines) + "\n")
+            address_text = "\n".join(addr_lines)
+            return details_text, address_text, village, dist
+        details_text = "\n".join(parichay_lines) + "\n"
+        return details_text, "", village, dist
+
+    lines = []
+    if grandparents:
+        lines.append(
+            grandparents if _starts_with_prefix(grandparents, _GRANDPARENT_RELATION_PREFIXES)
+            else f"{default_gp_prefix} - {grandparents}"
+        )
+    if father:
+        p_str = (
+            father if _starts_with_prefix(father, _PARENT_RELATION_PREFIXES)
+            else f"{default_parent_prefix} - {father}"
+        )
+        if mother:
+            p_str = f"{p_str}\n{mother}"
+        lines.append(p_str)
+    elif mother:
+        lines.append(
+            mother if _starts_with_prefix(mother, _PARENT_RELATION_PREFIXES)
+            else f"{default_parent_prefix} - {mother}"
+        )
+
+    loc_parts = []
+    if village:
+        loc_parts.append(format_village_line(village))
+    if dist:
+        loc_parts.append(format_district_line(dist))
+
+    address_text = "\n".join(loc_parts) if loc_parts else ""
+    if not has_separate_address and loc_parts:
+        lines.append(format_inline_location(loc_parts))
+
+    details_text = ("\n".join(lines) + "\n") if lines else ""
+    return details_text, address_text, village, dist
 
 
 def _set_ams_or_unicode_text(text_elem, unicode_text: str, unicode_font: str, use_unicode: bool, is_ams: bool, pad_spaces: bool = False):
@@ -855,6 +997,7 @@ def _set_ams_or_unicode_text(text_elem, unicode_text: str, unicode_font: str, us
         else:
             content_elem.text = f" {ams_val} " if pad_spaces and ams_val else ams_val
     else:
+        _ensure_hindi_font_if_needed(text_elem, clean_u, unicode_font)
         content_elem.text = f" {clean_u} " if pad_spaces and clean_u else clean_u
 
 
@@ -1179,91 +1322,17 @@ def generate_wedding_xml(
     else:
         pariwar_display = pariwar_raw
 
-    # 2. Groom Details formatting (Grandparents + Parents + Location — strictly NO fake defaults)
-    groom_father = (data.get("groom_father") or "").strip()
-    groom_mother = (data.get("groom_mother") or "").strip()
-    groom_grandparents = (data.get("groom_grandparents") or "").strip()
-    groom_village = fix_hindi_location_matras((data.get("groom_village") or "").strip())
-    groom_dist = format_cg_district((data.get("groom_district") or "").strip(), (data.get("groom_state") or "").strip())
-
-    groom_lines = []
-    if groom_grandparents:
-        if re.match(r"^(?:नाती|नाति|दादा|दादी|नाना|नानी|परपौत्र)\b", groom_grandparents):
-            groom_lines.append(groom_grandparents)
-        else:
-            clean_ggp = clean_relation_prefix(groom_grandparents, ["सुपौत्र", "पौत्र"])
-            if clean_ggp:
-                groom_lines.append(f"सुपौत्र - {clean_ggp}")
-    if groom_father:
-        clean_gf = clean_relation_prefix(groom_father, ["सुपुत्र", "आत्मज", "पुत्र", "पिता"])
-        p_str = f"सुपुत्र - {clean_gf}" if clean_gf else ""
-        if groom_mother:
-            clean_gm = clean_relation_prefix(groom_mother, ["सुपुत्र", "आत्मज", "पुत्र"])
-            if clean_gm:
-                p_str = f"{p_str}\n{clean_gm}" if p_str else f"सुपुत्र - {clean_gm}"
-        if p_str:
-            groom_lines.append(p_str)
-    elif groom_mother:
-        clean_gm = clean_relation_prefix(groom_mother, ["सुपुत्र", "आत्मज", "पुत्र"])
-        if clean_gm:
-            groom_lines.append(f"सुपुत्र - {clean_gm}")
-
     has_separate_address = bool(
         layers.get("slide1_address") or layers.get("groom_address") or slide1_info.get("address_id")
     )
 
-    g_loc = []
-    if groom_village:
-        g_loc.append(format_village_line(groom_village))
-    if groom_dist:
-        g_loc.append(format_district_line(groom_dist))
-
-    groom_address_text = "\n".join(g_loc) if g_loc else ""
-    if not has_separate_address and g_loc:
-        groom_lines.append(format_inline_location(g_loc))
-
-    groom_details_text = ("\n".join(groom_lines) + "\n") if groom_lines else ""
-
-    # 3. Bride Details formatting (Grandparents + Parents + Location — strictly NO fake defaults)
-    bride_father = (data.get("bride_father") or "").strip()
-    bride_mother = (data.get("bride_mother") or "").strip()
-    bride_grandparents = (data.get("bride_grandparents") or "").strip()
-    bride_village = fix_hindi_location_matras((data.get("bride_village") or "").strip())
-    bride_dist = format_cg_district((data.get("bride_district") or "").strip(), (data.get("bride_state") or "").strip())
-
-    bride_lines = []
-    if bride_grandparents:
-        if re.match(r"^(?:नातिन|नाती|नाति|दादा|दादी|नाना|नानी|परपौत्री)\b", bride_grandparents):
-            bride_lines.append(bride_grandparents)
-        else:
-            clean_bgp = clean_relation_prefix(bride_grandparents, ["सुपौत्री", "पौत्री"])
-            if clean_bgp:
-                bride_lines.append(f"सुपौत्री - {clean_bgp}")
-    if bride_father:
-        clean_bf = clean_relation_prefix(bride_father, ["सुपुत्री", "आत्मजा", "पुत्री", "पिता"])
-        p_str = f"सुपुत्री - {clean_bf}" if clean_bf else ""
-        if bride_mother:
-            clean_bm = clean_relation_prefix(bride_mother, ["सुपुत्री", "आत्मजा", "पुत्री"])
-            if clean_bm:
-                p_str = f"{p_str}\n{clean_bm}" if p_str else f"सुपुत्री - {clean_bm}"
-        if p_str:
-            bride_lines.append(p_str)
-    elif bride_mother:
-        clean_bm = clean_relation_prefix(bride_mother, ["सुपुत्री", "आत्मजा", "पुत्री"])
-        if clean_bm:
-            bride_lines.append(f"सुपुत्री - {clean_bm}")
-
-    b_loc = []
-    if bride_village:
-        b_loc.append(format_village_line(bride_village))
-    if bride_dist:
-        b_loc.append(format_district_line(bride_dist))
-
-    bride_address_text = "\n".join(b_loc) if b_loc else ""
-    if not has_separate_address and b_loc:
-        bride_lines.append(format_inline_location(b_loc))
-
-    bride_details_text = ("\n".join(bride_lines) + "\n") if bride_lines else ""
+    # 2 & 3. Groom / Bride Details formatting (Verbatim parichay when provided, backward-compatible otherwise)
+    groom_details_text, groom_address_text, groom_village, groom_dist = _build_person_details_block(
+        data, "groom", has_separate_address
+    )
+    bride_details_text, bride_address_text, bride_village, bride_dist = _build_person_details_block(
+        data, "bride", has_separate_address
+    )
 
     # 4. Smart Events Adjustment (with editable titles, dates, days & times)
     target_ceremony_count = len(ceremonies) if len(ceremonies) > 0 else 4
@@ -1277,12 +1346,15 @@ def generate_wedding_xml(
     if not venue_gram:
         if card_side == "bride":
             venue_gram = bride_village
-            venue_dist = format_cg_district(venue_dist_raw, venue_state_raw) if venue_dist_raw else bride_dist
+            venue_dist = format_cg_district(venue_dist_raw, venue_state_raw, preserve_explicit_tag=True) if venue_dist_raw else bride_dist
         else:
             venue_gram = groom_village
-            venue_dist = format_cg_district(venue_dist_raw, venue_state_raw) if venue_dist_raw else groom_dist
+            venue_dist = format_cg_district(venue_dist_raw, venue_state_raw, preserve_explicit_tag=True) if venue_dist_raw else groom_dist
     else:
-        venue_dist = format_cg_district(venue_dist_raw, venue_state_raw) if venue_dist_raw else (bride_dist if card_side == "bride" else groom_dist)
+        venue_dist = (
+            format_cg_district(venue_dist_raw, venue_state_raw, preserve_explicit_tag=True)
+            if venue_dist_raw else (bride_dist if card_side == "bride" else groom_dist)
+        )
 
     # 6. Vinit & Branding (Strictly no fake relative names if empty)
     vinit_names = (data.get("vinit_names") or "").strip()
@@ -1291,7 +1363,7 @@ def generate_wedding_xml(
     studio_name = (raw_studio_name if raw_studio_name is not None else "Amar Edit").strip()
     studio_phone = (raw_studio_phone if raw_studio_phone is not None else "7067392032").strip()
 
-    unicode_devanagari_font = "googlefonts?name=Mukta&amp;weight=700"
+    unicode_devanagari_font = "googlefonts?name=Mukta&weight=700"
 
     # Count lines in Vinit for Auto-Font Scaling
     vinit_lines = [line.strip() for line in vinit_names.split("\n") if line.strip()]
@@ -1433,6 +1505,7 @@ def generate_wedding_xml(
             elif is_ams:
                 content_elem.text = slide1_title_ams
             else:
+                _ensure_hindi_font_if_needed(text_elem, slide1_title_unicode, unicode_devanagari_font)
                 content_elem.text = slide1_title_unicode
 
         elif tid in [slide1_info.get("name_id"), "102400159"]:
@@ -1447,6 +1520,7 @@ def generate_wedding_xml(
                 else:
                     content_elem.text = slide1_name_ams
             else:
+                _ensure_hindi_font_if_needed(text_elem, slide1_name_unicode, unicode_devanagari_font)
                 content_elem.text = slide1_name_unicode
             text_elem.set("label", f"{first_big_name}")
 
@@ -1454,6 +1528,8 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
+            else:
+                _ensure_hindi_font_if_needed(text_elem, slide1_details_text, unicode_devanagari_font)
             text_elem.set("size", get_scaled_font_size(text_elem, slide1_details_text, slide1_details_size, preserve_font_scale))
             content_elem.text = slide1_details_text
 
@@ -1461,6 +1537,8 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
+            else:
+                _ensure_hindi_font_if_needed(text_elem, slide1_address_text, unicode_devanagari_font)
             content_elem.text = slide1_address_text
 
         # Slide 2 (Later in video timeline) -> Honorific, Name, Details
@@ -1472,6 +1550,7 @@ def generate_wedding_xml(
             elif is_ams:
                 content_elem.text = slide2_title_ams
             else:
+                _ensure_hindi_font_if_needed(text_elem, slide2_title_unicode, unicode_devanagari_font)
                 content_elem.text = slide2_title_unicode
 
         elif tid in [slide2_info.get("name_id"), "102400173"]:
@@ -1486,6 +1565,7 @@ def generate_wedding_xml(
                 else:
                     content_elem.text = slide2_name_ams
             else:
+                _ensure_hindi_font_if_needed(text_elem, slide2_name_unicode, unicode_devanagari_font)
                 content_elem.text = slide2_name_unicode
             text_elem.set("label", f"{second_big_name}")
 
@@ -1493,6 +1573,8 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
+            else:
+                _ensure_hindi_font_if_needed(text_elem, slide2_details_text, unicode_devanagari_font)
             text_elem.set("size", get_scaled_font_size(text_elem, slide2_details_text, slide2_details_size, preserve_font_scale))
             content_elem.text = slide2_details_text
 
@@ -1500,6 +1582,8 @@ def generate_wedding_xml(
             processed_tids.add(tid)
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
+            else:
+                _ensure_hindi_font_if_needed(text_elem, slide2_address_text, unicode_devanagari_font)
             content_elem.text = slide2_address_text
 
         # Venue Header
@@ -1511,31 +1595,35 @@ def generate_wedding_xml(
             elif is_ams:
                 content_elem.text = " ivavaah sTala"
             else:
+                _ensure_hindi_font_if_needed(text_elem, " विवाह स्थल", unicode_devanagari_font)
                 content_elem.text = " विवाह स्थल"
 
         # Venue (Vivah Sthal) Details
         elif tid == layers.get("venue_gram") or tid == "102400216":
             processed_tids.add(tid)
-            if use_unicode:
-                text_elem.set("font", unicode_devanagari_font)
             if venue_gram:
                 base_venue = format_venue_line(venue_gram)
-                if layers.get("venue_include_district") and venue_dist and "जिला" not in venue_gram:
-                    content_elem.text = f"{base_venue}\n{format_district_line(venue_dist)} "
+                if layers.get("venue_include_district") and venue_dist and not re.search(r"जिला", venue_gram):
+                    v_txt = f"{base_venue}\n{format_district_line(venue_dist)} "
                 else:
-                    content_elem.text = f"{base_venue} "
+                    v_txt = f"{base_venue} "
             elif venue_dist and layers.get("venue_include_district"):
-                content_elem.text = f"{format_district_line(venue_dist)} "
+                v_txt = f"{format_district_line(venue_dist)} "
             else:
-                content_elem.text = "विवाह स्थल "
-        elif tid == layers.get("venue_district") or tid == "102400215":
-            processed_tids.add(tid)
+                v_txt = "विवाह स्थल "
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
-            if venue_dist:
-                content_elem.text = f"{format_district_line(venue_dist)} "
             else:
-                content_elem.text = ""
+                _ensure_hindi_font_if_needed(text_elem, v_txt, unicode_devanagari_font)
+            content_elem.text = v_txt
+        elif tid == layers.get("venue_district") or tid == "102400215":
+            processed_tids.add(tid)
+            vd_txt = f"{format_district_line(venue_dist)} " if venue_dist else ""
+            if use_unicode:
+                text_elem.set("font", unicode_devanagari_font)
+            else:
+                _ensure_hindi_font_if_needed(text_elem, vd_txt, unicode_devanagari_font)
+            content_elem.text = vd_txt
 
         # Vinit Header
         elif tid == layers.get("vinit_header") or tid == "102400226":
@@ -1546,21 +1634,23 @@ def generate_wedding_xml(
             elif is_ams:
                 content_elem.text = " ivanaIta"
             else:
+                _ensure_hindi_font_if_needed(text_elem, " विनीत", unicode_devanagari_font)
                 content_elem.text = " विनीत"
 
         # Vinit Host (Chief inviter / family head above vinit list)
         elif tid in vinit_host_ids:
             processed_tids.add(tid)
+            v_lines = [line.strip() for line in vinit_names.split("\n") if line.strip()]
+            vh_txt = v_lines[0] if v_lines else vinit_names
             if use_unicode:
                 text_elem.set("font", unicode_devanagari_font)
-            v_lines = [line.strip() for line in vinit_names.split("\n") if line.strip()]
-            content_elem.text = v_lines[0] if v_lines else vinit_names
+            else:
+                _ensure_hindi_font_if_needed(text_elem, vh_txt, unicode_devanagari_font)
+            content_elem.text = vh_txt
 
         # Vinit Names
         elif tid == layers.get("vinit_details") or tid == "102400225":
             processed_tids.add(tid)
-            if use_unicode:
-                text_elem.set("font", unicode_devanagari_font)
             v_lines = [line.strip() for line in vinit_names.split("\n") if line.strip()]
             if layers.get("vinit_host") and len(v_lines) > 1:
                 details_vinit = "\n".join(v_lines[1:])
@@ -1574,12 +1664,16 @@ def generate_wedding_xml(
                 v_loc = []
                 if venue_gram:
                     v_loc.append(format_venue_line(venue_gram))
-                if venue_dist and "जिला" not in (venue_gram or ""):
+                if venue_dist and not re.search(r"जिला", venue_gram or ""):
                     v_loc.append(format_district_line(venue_dist))
                 loc_block = ", \n".join(v_loc)
                 final_vinit_text = f"{details_vinit}\n{loc_block}" if details_vinit else loc_block
             else:
                 final_vinit_text = details_vinit
+            if use_unicode:
+                text_elem.set("font", unicode_devanagari_font)
+            else:
+                _ensure_hindi_font_if_needed(text_elem, final_vinit_text, unicode_devanagari_font)
             text_elem.set("size", get_scaled_font_size(text_elem, final_vinit_text, vinit_font_size, preserve_font_scale))
             content_elem.text = final_vinit_text
 
@@ -1730,13 +1824,16 @@ def generate_wedding_xml(
                     else:
                         d_clean = f"दिनांक - {d_str}"
                     day_trimmed = day_str.strip()
-                    if font_mode == "unicode":
-                        el.set("font", unicode_devanagari_font)
                     if day_trimmed:
                         day_clean = day_trimmed if (day_trimmed.startswith("दिन") or "||" in day_trimmed) else f"दिन - {day_trimmed}"
-                        el.find("content").text = f"{d_clean}\n{day_clean} " if d_clean else f"{day_clean} "
+                        dd_txt = f"{d_clean}\n{day_clean} " if d_clean else f"{day_clean} "
                     else:
-                        el.find("content").text = d_clean
+                        dd_txt = d_clean
+                    if font_mode == "unicode":
+                        el.set("font", unicode_devanagari_font)
+                    else:
+                        _ensure_hindi_font_if_needed(el, dd_txt, unicode_devanagari_font)
+                    el.find("content").text = dd_txt
         elif slot_info.get("type") == "combined_inline":
             dd_id = slot_info.get("date_day_id")
             if dd_id and dd_id not in processed_tids:
@@ -1748,40 +1845,49 @@ def generate_wedding_xml(
                     day_val = slot.get("day", "").strip()
                     for p in ["दिन - ", "दिन : ", "दिन-", "दिन"]:
                         day_val = day_val.replace(p, "").strip()
-                    if font_mode == "unicode":
-                        el.set("font", unicode_devanagari_font)
                     if slot_info.get("day_first"):
                         prefix_day = f"दिन- {day_val}" if (day_val and not day_val.startswith("दिन")) else day_val
-                        el.find("content").text = f"{prefix_day} {d_val}".strip() if prefix_day else d_val
+                        dd_txt = f"{prefix_day} {d_val}".strip() if prefix_day else d_val
                     else:
-                        el.find("content").text = f"{d_val}, {day_val}" if (d_val and day_val) else (d_val or day_val)
+                        dd_txt = f"{d_val}, {day_val}" if (d_val and day_val) else (d_val or day_val)
+                    if font_mode == "unicode":
+                        el.set("font", unicode_devanagari_font)
+                    else:
+                        _ensure_hindi_font_if_needed(el, dd_txt, unicode_devanagari_font)
+                    el.find("content").text = dd_txt
         elif slot_info.get("type") == "separate":
             d_id = slot_info.get("date_id")
             if d_id and d_id not in processed_tids:
                 el = root.find(f".//text[@id='{d_id}']")
                 if el is not None and el.find("content") is not None:
-                    if font_mode == "unicode":
-                        el.set("font", unicode_devanagari_font)
                     if slot_info.get("raw"):
                         d_val = slot.get("date", "").strip()
                         for p in ["दिनांक - ", "दिनांक : ", "दिनांक-", "दिनांक"]:
                             d_val = d_val.replace(p, "").strip()
-                        el.find("content").text = d_val
+                        d_txt = d_val
                     else:
-                        el.find("content").text = format_slot_date(slot)
+                        d_txt = format_slot_date(slot)
+                    if font_mode == "unicode":
+                        el.set("font", unicode_devanagari_font)
+                    else:
+                        _ensure_hindi_font_if_needed(el, d_txt, unicode_devanagari_font)
+                    el.find("content").text = d_txt
             day_id = slot_info.get("day_id")
             if day_id and day_id not in processed_tids:
                 el = root.find(f".//text[@id='{day_id}']")
                 if el is not None and el.find("content") is not None:
-                    if font_mode == "unicode":
-                        el.set("font", unicode_devanagari_font)
                     if slot_info.get("raw"):
                         day_val = slot.get("day", "").strip()
                         for p in ["दिन - ", "दिन : ", "दिन-", "दिन"]:
                             day_val = day_val.replace(p, "").strip()
-                        el.find("content").text = day_val
+                        day_txt = day_val
                     else:
-                        el.find("content").text = format_slot_day(slot)
+                        day_txt = format_slot_day(slot)
+                    if font_mode == "unicode":
+                        el.set("font", unicode_devanagari_font)
+                    else:
+                        _ensure_hindi_font_if_needed(el, day_txt, unicode_devanagari_font)
+                    el.find("content").text = day_txt
 
         time_id = slot_info.get("time_id")
         if time_id and time_id not in processed_tids:
@@ -1789,10 +1895,13 @@ def generate_wedding_xml(
             if el is not None and el.find("content") is not None:
                 time_val = slot.get("time", "").strip()
                 if time_val:
+                    has_deva = bool(re.search(r"[\u0900-\u097F]", time_val))
+                    t_txt = time_val if (time_val.startswith("at ") or "बजे" in time_val or has_deva) else f"at {time_val}"
                     if font_mode == "unicode":
                         el.set("font", unicode_devanagari_font)
-                    has_deva = bool(re.search(r"[\u0900-\u097F]", time_val))
-                    el.find("content").text = time_val if (time_val.startswith("at ") or "बजे" in time_val or has_deva) else f"at {time_val}"
+                    else:
+                        _ensure_hindi_font_if_needed(el, t_txt, unicode_devanagari_font)
+                    el.find("content").text = t_txt
                 elif slot_info.get("clear_if_empty"):
                     el.find("content").text = ""
                     el.set("hidden", "true")
