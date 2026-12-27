@@ -47,6 +47,7 @@
     {
       "type": "combined_inline",
       "day_first": true,
+      "clear_if_empty": true,
       "title_id": "102380036",
       "date_day_id": "102380034",
       "time_id": "102380033"
@@ -54,6 +55,7 @@
     {
       "type": "combined_inline",
       "day_first": true,
+      "clear_if_empty": true,
       "title_id": "102380137",
       "date_day_id": "102380135",
       "time_id": "102380134"
