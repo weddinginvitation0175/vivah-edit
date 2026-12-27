@@ -21,7 +21,8 @@ Read all provided wedding card images/pages carefully and extract all factual de
 
 CRITICAL EXTRACTION RULES (SAME-TO-SAME CARD FIDELITY):
 1. EXACT SAME-TO-SAME RULE (ZERO HALLUCINATION):
-   - Copy every detail EXACTLY as printed on the wedding card (same names, exact Hindi spellings, nicknames in brackets like "(सोनू)" if printed, exact ceremony titles, exact dates, exact days, exact village/post/tehsil/ward, exact venue).
+   - Copy every detail EXACTLY as printed on the wedding card (same names, exact Hindi spellings, nicknames in brackets like "(सोनू)" or "(पीहू)" if printed, exact ceremony titles, exact dates, exact days, exact village/post/tehsil/ward, exact venue).
+   - ROTATED PHOTO AWARENESS: Mobile/WhatsApp card photos may be rotated 90 degrees sideways or upside down! Always detect text direction first and carefully read every section upright — including small Devanagari anusvaras/matras and bottom-corner text like "विनीत" or "स्थान".
    - NEVER invent, guess, auto-complete, translate/rename, or copy any missing detail from examples or from another section of the card.
    - If ANY field is NOT explicitly written on the wedding card, you MUST return an empty string "" for that field (NEVER output "N/A", "None", "-", or guessed names).
 
@@ -39,13 +40,15 @@ CRITICAL EXTRACTION RULES (SAME-TO-SAME CARD FIDELITY):
        - Vinit / प्रेषक / दर्शनाभिलाषी are bride's parents or relatives
    - Set "card_side": "groom" or "bride".
 
-3. GROOM & BRIDE DETAILS (STRICT SIDE ISOLATION — DO NOT MIX OR ADD MISSING MOTHERS):
-   - Groom (वर / दूल्हा): Read ONLY inside the Groom's block ("चि.", "आयुष्मान", "सुपुत्र").
-     * Extract groom_name (without leading "चि."/"आयुष्मान", but keep nickname in brackets like "(सोनू)" if printed), groom_father, groom_mother, groom_village (include para/post/tehsil/ward if printed on card), groom_district, groom_state.
-     * Grandparents: Check ONLY if printed for the groom ("सुपौत्र / पौत्र स्व. श्री..." -> strip "सुपौत्र"/"पौत्र" prefix; if it says "नाती", KEEP "नाती - ..." so the relation stays exact). If NOT printed, return "".
-   - Bride (वधू / दुल्हन): Read ONLY inside the Bride's block ("सौ.कां.", "आयुष्मती", "सुपुत्री").
-     * Extract bride_name (without leading "सौ.कां."/"आयुष्मती", but keep nickname in brackets if printed), bride_father, bride_mother, bride_village (include para/post/tehsil/ward if printed on card), bride_district, bride_state.
-     * Grandparents: Check ONLY if printed for the bride ("सुपौत्री / पौत्री स्व. श्री..." -> strip "सुपौत्री"/"पौत्री" prefix; if it says "नातिन", KEEP "नातिन - ..."). If NOT printed, return "".
+3. GROOM & BRIDE DETAILS (STRICT SIDE ISOLATION & EXACT SAME-TO-SAME PARICHAY):
+   - Groom (वर / दूल्हा): Read ONLY inside the Groom's block ("चि.", "आयुष्मान", "सुपुत्र", "पुत्र", "आत्मज").
+     * Extract groom_name (without leading "चि."/"आयुष्मान", keep nickname in brackets like "(सोनू)" if printed).
+     * Extract `groom_parichay`: Copy the EXACT multi-line family & address introduction block VERBATIM as printed on the card inside the Groom's block (excluding the main groom name line "चि. ..."). Preserve the EXACT prefixes ("सुपौत्र -", "पौत्र -", "नाती -", "सुपुत्र -", "आत्मज -", "पुत्र -", "कनिष्ठ सुपुत्र -", "माता -", "श्रीमती", "स्व.", "ग्राम -", "निवासी -", "पता -", "मु.पो.", "तह.", "जिला -", "(छ.ग.)", "(म.प्र.)"), the EXACT line order, and the EXACT wording printed on the card! NEVER add "सुपौत्र", "सुपुत्र", "ग्राम -", or "(छः गः)" if not printed, and NEVER convert "(छ.ग.)" to "(छः गः)".
+     * Also fill groom_grandparents, groom_father, groom_mother, groom_village, groom_district, groom_state keeping any printed prefix (e.g. "पौत्र - ...", "आत्मज - ...", "ग्राम - ...", "जिला - ...") intact instead of stripping or rewriting it.
+   - Bride (वधू / दुल्हन): Read ONLY inside the Bride's block ("सौ.कां.", "आयुष्मती", "सुपुत्री", "पुत्री", "आत्मजा").
+     * Extract bride_name (without leading "सौ.कां."/"आयुष्मती", keep nickname in brackets if printed).
+     * Extract `bride_parichay`: Copy the EXACT multi-line family & address introduction block VERBATIM as printed on the card inside the Bride's block (excluding the main bride name line "सौ.कां. ..."). Preserve EXACT prefixes ("सुपौत्री -", "पौत्री -", "नातिन -", "सुपुत्री -", "आत्मजा -", "पुत्री -", "माता -", "श्रीमती", "स्व.", "ग्राम -", "निवासी -", "पता -", "मु.पो.", "तह.", "जिला -", "(छ.ग.)", "(म.प्र.)"), exact line order, and exact wording!
+     * Also fill bride_grandparents, bride_father, bride_mother, bride_village, bride_district, bride_state keeping any printed prefix intact.
    - CRITICAL MOTHER'S NAME RULE:
      * On Groom-side cards ("card_side": "groom" / दुल्हा शादी), the Bride's mother's name (`bride_mother`) and Bride's grandparents (`bride_grandparents`) are very often NOT printed on the card.
      * Extract `bride_mother` ONLY if the bride's mother's name is explicitly printed inside the Bride's own block ("सुपुत्री ..."). If NOT printed there, you MUST return "" for `bride_mother`! NEVER copy the groom's mother's name, grandmother's name, or any name from विनीत / दर्शनाभिलाषी.
@@ -53,12 +56,11 @@ CRITICAL EXTRACTION RULES (SAME-TO-SAME CARD FIDELITY):
    - HONORIFIC & DECEASED MARKER FIDELITY:
      * Preserve "स्व." / "स्व. श्री" / "स्व. श्रीमती" / "श्रीमती" / "श्री" EXACTLY as written on the card. Never remove "स्व." from a deceased parent/grandparent, and never add "श्रीमती" if there is no name.
    - DISTRICT, VILLAGE & STATE RULE (CHECK OUTSIDE CHHATTISGARH — MP, MH, OD, JH, UP, ETC.):
-     * DO NOT assume every card is from Chhattisgarh! Many wedding cards are from **Madhya Pradesh** (मध्यप्रदेश / म.प्र. / MP — e.g. बालाघाट, मंडला, डिंडोरी, अनूपपुर, शहडोल, सिवनी, छिंदवाड़ा, जबलपुर, कटनी, रीवा, सतना, सिंगरौली, बैतूल, भोपाल, इंदौर, etc.), **Maharashtra** (गोंदिया, भंडारा, गडचिरोली, नागपुर, चंद्रपुर), **Odisha** (बरगढ़, संबलपुर, झारसुगुड़ा, नुआपाड़ा, सुंदरगढ़), **Jharkhand**, or **Uttar Pradesh** — OR groom and bride may be from two DIFFERENT states!
+     * DO NOT assume every card is from Chhattisgarh! Many wedding cards are from **Madhya Pradesh** (मध्यप्रदेश / म.प्र. / MP — e.g. बालाघाट, मंडला, डिंडोरी, अनूपपुर, शहडोल, सिवनी, छिंदवाड़ा, जबलपुर, कटनी, सागर, रीवा, सतना, सिंगरौली, बैतूल, भोपाल, इंदौर, etc.), **Maharashtra** (गोंदिया, भंडारा, गडचिरोली, नागपुर, चंद्रपुर), **Odisha** (बरगढ़, संबलपुर, झारसुगुड़ा, नुआपाड़ा, सुंदरगढ़), **Jharkhand**, or **Uttar Pradesh** — OR groom and bride may be from two DIFFERENT states!
      * Check ALL pages carefully for state names, abbreviations (`म.प्र.`, `मध्यप्रदेश`, `MP`, `महा.`, `महाराष्ट्र`, `ओडिशा`, `उड़ीसा`, `छ.ग.`, `छः गः`, `छत्तीसगढ़`), tehsil names, and PIN codes (`45xxxx–48xxxx` = MP, `49xxxx` = CG, `44xxxx` = Maharashtra, `76xxxx–77xxxx` = Odisha, `82xxxx–83xxxx` = Jharkhand).
-     * NEVER write "छत्तीसगढ़" or "(छः गः)" on a Madhya Pradesh or outside-Chhattisgarh address!
-     * If a district has a state printed on the card (in that block, header, or Vinit/Venue of that side), write the district with that EXACT state tag: `(म.प्र.)` for Madhya Pradesh, `(महा.)` for Maharashtra, `(ओडिशा)` for Odisha, `(झारखण्ड)` for Jharkhand, `(उ.प्र.)` for UP, and `(छः गः)` for Chhattisgarh.
-     * If the card is from outside Chhattisgarh and NO state is printed anywhere for that address, output just the district name and `""` for `*_state` (never add छत्तीसगढ़!).
-     * MATRA & SPELLING CORRECTION (GAON, JILA, STATE): If the card print has Hindi matra/spelling mistakes in village (`ग्राम`), post (`पो.`), tehsil (`तह.`), district (`जिला`), or state (`राज्य`) — e.g., `छत्तिसगढ़`->`छत्तीसगढ़`, `मध्यप्रदेष`->`मध्यप्रदेश`, `बिलासपूर`->`बिलासपुर`, `जबलपूर`->`जबलपुर`, `डोंगरगढ`->`डोंगरगढ़`, `डिंडोरि`->`डिंडोरी`, `सिवनि`->`सिवनी`, `बालौदाबाजार`->`बलौदाबाजार`, `किरनापूर`->`किरनापुर`, `तिह.`->`तह.` — fix the matra mistake cleanly while keeping the exact same place name!
+     * NEVER write "छत्तीसगढ़" or "(छः गः)" on a Madhya Pradesh or outside-Chhattisgarh address, and NEVER change "(छ.ग.)" printed on the card to "(छः गः)"!
+     * Copy the district and state tag as printed on the card; if a state is written without abbreviation, keep the exact printed form (or standard short tag like `(म.प्र.)`, `(महा.)`, `(छ.ग.)` if abbreviated). If NO state is printed anywhere for that address, output just the district name and `""` for `*_state` (never add छत्तीसगढ़!).
+     * MATRA & SPELLING CORRECTION (GAON, JILA, STATE): Fix clear printing/OCR Hindi matra typos in village/district/state names (e.g., `छत्तिसगढ़`->`छत्तीसगढ़`, `मध्यप्रदेष`->`मध्यप्रदेश`, `बिलासपूर`->`बिलासपुर`, `जबलपूर`->`जबलपुर`, `डोंगरगढ`->`डोंगरगढ़`, `डिंडोरि`->`डिंडोरी`, `सिवनि`->`सिवनी`, `बालौदाबाजार`->`बलौदाबाजार`, `किरनापूर`->`किरनापुर`, `तिह.`->`तह.`), while keeping every prefix and word exact!
      * If no district is printed for a field, return "".
    - NOTE: DO NOT extract Gotra. Gotra is strictly excluded and never needed.
 
@@ -78,7 +80,7 @@ CRITICAL EXTRACTION RULES (SAME-TO-SAME CARD FIDELITY):
    - ONLY if NO separate wedding venue/hall/address is printed anywhere on the card, set "venue_gram" to the native village of the card's host family (groom_village for groom card, bride_village for bride card) and "venue_district" to that district.
 
 7. INVITER (विनीत / दर्शनाभिलाषी):
-   - Extract the exact names listed under विनीत / प्रेषक (or दर्शनाभिलाषी if विनीत is not present) into "vinit_names", preserving exact honorifics ("स्व.", "श्री", "श्रीमती") and relations as printed on the card. Do NOT invent "(पापा)" or "(माँ)" if not printed, and return "" if none is printed.
+   - Extract ONLY the exact names listed under "विनीत" (or "प्रेषक"; use "दर्शनाभिलाषी" ONLY if "विनीत" is not printed) into "vinit_names", with **each person/line separated by a newline (`\n`)**, preserving exact honorifics ("स्व.", "श्री", "श्रीमती") and relations/labels ("(पापा)", "(मम्मी)", "(माँ)") VERBATIM as printed! Do NOT rewrite "(मम्मी)" to "(माँ)", do NOT invent labels if not printed, and NEVER copy names from "आशीर्वाद है जिनका", "स्वागतौत्सुक", "ननिहाल पक्ष", "प्रतिष्ठास्त", or "मीठी मुस्कान". Return "" if none is printed.
 
 Return ONLY a valid JSON object matching this schema:
 {
@@ -86,19 +88,21 @@ Return ONLY a valid JSON object matching this schema:
   "pariwar_name": "Surname / Family name or \"\"",
   "groom_name": "Groom's name as printed on card (without चि. prefix)",
   "groom_name_en": "Groom's name in English letters (e.g. Rahul)",
-  "groom_father": "Father's name exactly as printed (e.g. श्री .../स्व. श्री ...) or \"\"",
-  "groom_mother": "Mother's name exactly as printed or \"\"",
-  "groom_grandparents": "Grandfather/Grandmother exactly as printed or \"\"",
-  "groom_village": "Village / town / para / post as printed (with matras fixed) or \"\"",
-  "groom_district": "District with exact card state tag (e.g. बालाघाट (म.प्र.) or दुर्ग (छः गः)) or \"\"",
+  "groom_parichay": "EXACT multi-line family & address introduction block copied verbatim from the card's groom section (preserving सुपौत्र/पौत्र/नाती/सुपुत्र/आत्मज/माता/ग्राम/निवासी/पता/तह./जिला/state tags exactly as printed)",
+  "groom_father": "Father's name with printed prefix as on card (e.g. सुपुत्र - श्री .../आत्मज - श्री ...) or \"\"",
+  "groom_mother": "Mother's name as printed (including माता - if printed) or \"\"",
+  "groom_grandparents": "Grandfather/Grandmother with exact printed prefix (e.g. सुपौत्र - .../पौत्र - .../नाती - ...) or \"\"",
+  "groom_village": "Village / town / para / post / niwasi exactly as printed (with matras fixed) or \"\"",
+  "groom_district": "District with exact printed state tag (e.g. सागर (म.प्र.) or दुर्ग (छ.ग.)) or \"\"",
   "groom_state": "Exact state printed on card (e.g. मध्यप्रदेश, छत्तीसगढ़, महाराष्ट्र) or \"\"",
   "bride_name": "Bride's name as printed on card (without सौ.कां. prefix)",
   "bride_name_en": "Bride's name in English letters (e.g. Priya)",
-  "bride_father": "Father's name exactly as printed (e.g. श्री .../स्व. श्री ...) or \"\"",
+  "bride_parichay": "EXACT multi-line family & address introduction block copied verbatim from the card's bride section (preserving सुपौत्री/पौत्री/नातिन/सुपुत्री/आत्मजा/माता/ग्राम/निवासी/पता/तह./जिला/state tags exactly as printed)",
+  "bride_father": "Father's name with printed prefix as on card (e.g. सुपुत्री - श्री .../आत्मजा - श्री ...) or \"\"",
   "bride_mother": "Mother's name ONLY if explicitly printed in bride's section, else \"\"",
-  "bride_grandparents": "Grandfather/Grandmother ONLY if printed in bride's section, else \"\"",
-  "bride_village": "Village / town / para / post as printed (with matras fixed) or \"\"",
-  "bride_district": "District with exact card state tag (e.g. बालाघाट (म.प्र.) or दुर्ग (छः गः)) or \"\"",
+  "bride_grandparents": "Grandfather/Grandmother ONLY if printed in bride's section (with exact printed prefix), else \"\"",
+  "bride_village": "Village / town / para / post / niwasi exactly as printed (with matras fixed) or \"\"",
+  "bride_district": "District with exact printed state tag (e.g. सागर (म.प्र.) or दुर्ग (छ.ग.)) or \"\"",
   "bride_state": "Exact state printed on card (e.g. मध्यप्रदेश, छत्तीसगढ़, महाराष्ट्र) or \"\"",
   "event1_title": "Exact title of ceremony 1 or \"\"",
   "event1_date": "DD.MM.YYYY or \"\"",
@@ -136,9 +140,10 @@ MANDATORY AUDIT CHECKLIST:
    - Double-check whether this invitation is from the Groom's Side ("groom") or Bride's Side ("bride").
    - Confirm Groom (दूल्हा) and Bride (दुल्हन) names are NOT swapped!
 
-2. FAMILY RELATIONSHIPS & NAMES (NO ADDED OR HALLUCINATED MOTHERS):
-   - Grandparents: Verify if grandparents are explicitly mentioned in that person's section; if not, set "". Clean "सुपौत्र"/"पौत्र"/"सुपौत्री"/"पौत्री" prefix, but KEEP "नाती"/"नातिन" if printed.
-   - Parents: Verify father and mother names match the card verbatim (including "स्व."). If `bride_mother` (especially on Groom-side cards) or `groom_mother` is NOT printed in that person's section on the card, it MUST be "". Ensure Groom's parents and Bride's parents are not mixed up.
+2. FAMILY RELATIONSHIPS, PARICHAY & EXACT CARD FORMAT:
+   - Check `groom_parichay` and `bride_parichay` line by line against the card images (even if the card photo is rotated sideways): MUST be verbatim same-to-same as printed on the card! Verify every letter, anusvara, and matra carefully (e.g. "कुंदरापारा" vs "कुंडरापारा", "प्रिया (पीहू)" vs "पीरू", "(इनकी द्वितीय कन्या)", exact grandfather & father names). Preserve exact prefixes (`सुपौत्र`, `पौत्र`, `नाती`, `सुपुत्र`, `आत्मज`, `पुत्र`, `सुपौत्री`, `पौत्री`, `नातिन`, `सुपुत्री`, `आत्मजा`, `पुत्री`, `माता`, `ग्राम`, `निवासी`, `पता`, `मु.पो.`, `तह.`, `जिला`, `(छ.ग.)`, `(म.प्र.)`) and exact line order. Do NOT invent missing lines and do NOT strip or rename printed prefixes.
+   - Parents: Verify father and mother names match the card verbatim (including "स्व."). If `bride_mother` (especially on Groom-side cards) or `groom_mother` is NOT printed INSIDE that person's own parichay block on the card, it MUST be "" (never copy the mother's name from `विनीत`). Ensure Groom's parents and Bride's parents are not mixed up.
+   - Vinit: Check `विनीत` at the bottom corner carefully — keep each inviter on its own line (`\n`) with exact printed suffix like `(पापा)` / `(मम्मी)` and do NOT pull in `स्वागतौत्सुक` / `ननिहाल पक्ष` / `आशीर्वाद है जिनका`.
 
 3. DISTRICT, VILLAGE & STATE ACCURACY (OUTSIDE-CG & MATRA CHECK):
    - Check whether each address (Groom, Bride, Venue) is in Madhya Pradesh (म.प्र.), Maharashtra (महा.), Odisha, Jharkhand, UP, or Chhattisgarh! NEVER force "(छः गः)" onto a non-Chhattisgarh card.
@@ -260,6 +265,9 @@ def _extract_json_from_response(resp_json: Dict[str, Any]) -> Dict[str, Any]:
             raise
         parsed = json.loads(text[s_idx:e_idx + 1])
 
+    if isinstance(parsed, list):
+        parsed = parsed[0] if (parsed and isinstance(parsed[0], dict)) else {}
+
     if not isinstance(parsed, dict) or len(parsed) == 0:
         raise ValueError("Gemini returned empty or non-object JSON")
     return parsed
@@ -315,16 +323,20 @@ def _try_gemini_model(
 ) -> tuple:
     """Attempts a single Gemini generateContent call; returns (parsed, error, is_dead_key, retry_delay)."""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={current_key}"
+    gen_config: Dict[str, Any] = {
+        "temperature": 0.1,
+        "response_mime_type": "application/json",
+    }
+    if model.startswith("gemini-3") and "lite" not in model:
+        gen_config["thinkingConfig"] = {"thinkingLevel": "LOW"}
+
     payload = {
         "contents": [{"parts": parts}],
-        "generationConfig": {
-            "temperature": 0.1,
-            "response_mime_type": "application/json",
-        },
+        "generationConfig": gen_config,
         "safetySettings": safety_settings,
     }
     headers = {"Content-Type": "application/json"}
-    req_timeout = 16 if attempt == 0 else 22
+    req_timeout = 14 if attempt == 0 else 20
 
     try:
         res = requests.post(url, json=payload, headers=headers, timeout=req_timeout)
@@ -335,9 +347,17 @@ def _try_gemini_model(
         print(f"⚠️ [AI Scanner] {model} error: {req_err}")
         return None, f"{model} connection exception: {str(req_err)}", False, 0.0
 
-    # Retry once without response_mime_type if rejected by a specific model
-    if res.status_code == 400 and ("response_mime_type" in res.text or "generation_config" in res.text.lower()):
-        payload["generationConfig"].pop("response_mime_type", None)
+    # Retry once without unsupported generationConfig fields if rejected by a specific model
+    if res.status_code == 400 and (
+        "response_mime_type" in res.text
+        or "thinking" in res.text.lower()
+        or "generation_config" in res.text.lower()
+    ):
+        if "thinking" in res.text.lower():
+            payload["generationConfig"].pop("thinkingConfig", None)
+        else:
+            payload["generationConfig"].pop("response_mime_type", None)
+            payload["generationConfig"].pop("thinkingConfig", None)
         try:
             res = requests.post(url, json=payload, headers=headers, timeout=req_timeout)
         except requests.exceptions.Timeout:
@@ -388,16 +408,14 @@ def call_gemini_vision(parts: List[Dict[str, Any]], api_key: str = None) -> Dict
     if not candidate_keys:
         raise RuntimeError("No Gemini API key available. Please configure GEMINI_API_KEY.")
 
-    # Ordered across distinct active Flash / Flash-Lite model families for speed & resilience
+    # Ordered across highest-accuracy fast Flash models first, then fast Lite fallbacks
     candidate_models = [
-        "gemini-flash-lite-latest",
-        "gemini-3.1-flash-lite",
-        "gemini-3.5-flash",
-        "gemini-3.6-flash",
         "gemini-3-flash-preview",
         "gemini-3.5-flash-lite",
-        "gemini-3.1-flash-lite-preview",
-        "gemini-3.7-flash",
+        "gemini-3.1-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.6-flash",
+        "gemini-flash-latest",
     ]
 
     safety_settings = [
@@ -529,9 +547,10 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
         raise ValueError("No card images or PDF pages provided for scan")
 
     # -----------------------------------------------------------------
-    # FAST SINGLE-PASS DEEP EXTRACTION (Ultra-Optimized)
+    # PASS 1 + FAST VERIFICATION AUDIT (PASS 2) FOR EXACT CARD FIDELITY
     # -----------------------------------------------------------------
-    print(f"\n🔍 [AI Scanner] Ultra-Speed Card Extraction on {len(pages_list)} page(s)...")
+    t_start = time.time()
+    print(f"\n🔍 [AI Scanner] Card Extraction Pass 1 on {len(pages_list)} page(s)...")
     parts = [{"text": CHHATTISGARHI_CARD_SYSTEM_PROMPT}]
 
     for idx, page in enumerate(pages_list):
@@ -547,16 +566,43 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
     prompt = (
         f"This wedding card consists of {num_pages} uploaded image/page(s). "
         "Carefully examine ALL pages together and extract every factual piece of information "
-        "(host family clan, groom vs bride side, names, parents, grandparents, all ceremonies with dates/days, venue, vinit) "
-        "EXACTLY as written on the card (same-to-same). If a detail (like bride_mother on a groom card or grandparents) is NOT written on the card, return \"\". "
+        "(host family clan, groom vs bride side, names, EXACT verbatim groom_parichay and bride_parichay blocks, parents, grandparents, all ceremonies with dates/days, venue, vinit) "
+        "EXACTLY as printed on the card (same-to-same). Keep exact printed prefixes like सुपौत्र/पौत्र/नाती/सुपुत्र/आत्मज/माता/ग्राम/निवासी/पता/तह./जिला/(छ.ग.)/(म.प्र.). "
+        "If a detail (like bride_mother on a groom card or grandparents) is NOT written on the card, return \"\". "
         "Check carefully if the card is from outside Chhattisgarh (such as Madhya Pradesh / म.प्र., Maharashtra, Odisha, etc.) — NEVER force छत्तीसगढ़ onto non-CG addresses. "
-        "Fix any Hindi matra/spelling mistakes in village (gaon), district (jila), and state names. "
         "Follow all rules strictly: NO GOTRA, NO TIME. Return a single consolidated, 100% accurate JSON:"
     )
     parts.append({"text": prompt})
 
     final_data = call_gemini_vision(parts, api_key)
-    print(f"✅ [AI Scanner] Ultra-Speed Extraction Completed: Side={final_data.get('card_side')}, Groom={final_data.get('groom_name')}, Bride={final_data.get('bride_name')}")
+    p1_elapsed = time.time() - t_start
+    print(f"✅ [AI Scanner] Pass 1 Completed in {p1_elapsed:.1f}s: Side={final_data.get('card_side')}, Groom={final_data.get('groom_name')}, Bride={final_data.get('bride_name')}")
+
+    # Pass 2 verification audit when Pass 1 finished quickly (< 12s) to catch matra/prefix/side/vinit errors
+    if p1_elapsed < 12.0:
+        try:
+            verify_parts = [{"text": CHHATTISGARHI_CARD_VERIFY_PROMPT}]
+            for page in pages_list:
+                verify_parts.append({
+                    "inline_data": {
+                        "mime_type": page.get("mime_type", "image/jpeg"),
+                        "data": base64.b64encode(page["bytes"]).decode("utf-8"),
+                    }
+                })
+            verify_parts.append({
+                "text": (
+                    "Pass 1 JSON:\n"
+                    + json.dumps(final_data, ensure_ascii=False)
+                    + "\n\nAudit every field (especially groom_parichay, bride_parichay, card_side, ceremony dates/days, venue, vinit) against the card images. "
+                    "Ensure same-to-same fidelity with exact card prefixes and NO hallucinated fields. Return ONLY the verified JSON:"
+                )
+            })
+            verified = call_gemini_vision(verify_parts, api_key)
+            if isinstance(verified, dict) and (verified.get("groom_name") or verified.get("bride_name")):
+                final_data = verified
+                print(f"✅ [AI Scanner] Pass 2 Audit Verified in {time.time() - t_start:.1f}s total!")
+        except Exception as ver_err:
+            print(f"⚠️ [AI Scanner] Pass 2 skipped ({ver_err}); keeping Pass 1 extraction.")
 
     # -----------------------------------------------------------------
     # DETERMINISTIC POST-PROCESSING & COMPLIANCE RULES
@@ -584,6 +630,15 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
     if b_raw:
         final_data["bride_name"] = re.sub(r"^(?:आयुष्मती|सौ\.?\s*कां\.?|कु\.?|सुश्री)\s*[-–:]?\s*", "", b_raw).strip()
 
+    # Clean exact verbatim parichay blocks line-by-line (preserve all prefixes/wording)
+    for pkey in ("groom_parichay", "bride_parichay"):
+        p_raw = (final_data.get(pkey) or "").strip()
+        if p_raw:
+            cleaned_lines = [fix_hindi_location_matras(ln.strip()) for ln in p_raw.splitlines() if ln.strip()]
+            final_data[pkey] = "\n".join(cleaned_lines)
+        else:
+            final_data[pkey] = ""
+
     # 1. Geo Matra Correction & Multi-State District Normalization (CG, MP, MH, OD, JH, UP, etc.)
     for vkey in ("groom_village", "bride_village", "venue_gram"):
         v_val = (final_data.get(vkey) or "").strip()
@@ -598,7 +653,7 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
         d_raw = (final_data.get(dkey) or "").strip()
         s_raw = (final_data.get(skey) or "").strip()
         if d_raw:
-            norm_d, norm_s = normalize_district_and_state(d_raw, s_raw)
+            norm_d, norm_s = normalize_district_and_state(d_raw, s_raw, preserve_explicit_tag=True)
             final_data[dkey] = norm_d
             if skey != "venue_state":
                 final_data[skey] = norm_s
@@ -610,20 +665,6 @@ def scan_wedding_card(pages: Union[bytes, List[Dict[str, Any]]], mime_type: str 
     # 2. Strict Gotra Exclude
     if "gotra" in final_data:
         del final_data["gotra"]
-
-    # 3. Clean duplicate relation prefixes (preserve नाती / नातिन!)
-    for key, pfxs in [
-        ("groom_grandparents", ["सुपौत्र", "पौत्र"]),
-        ("bride_grandparents", ["सुपौत्री", "पौत्री"]),
-        ("groom_father", ["सुपुत्र", "आत्मज", "पुत्र"]),
-        ("bride_father", ["सुपुत्री", "आत्मजा", "पुत्री"])
-    ]:
-        val = (final_data.get(key) or "").strip()
-        if val:
-            for p in pfxs:
-                if val.startswith(p):
-                    val = val[len(p):].lstrip(" -:–,")
-            final_data[key] = val.strip()
 
     # 4. Clean any time strings from all 5 ceremonies
     for i in range(1, 6):
@@ -656,6 +697,7 @@ def get_demo_sample_data() -> Dict[str, Any]:
         "pariwar_name": "साहू परिवार",
         "groom_name": "संदीप",
         "groom_name_en": "Sandeep",
+        "groom_parichay": "सुपौत्र - स्व. श्री रामरतन साहू (दादा जी) एवं श्रीमती सुमित्रा देवी\nसुपुत्र - श्री मनोहर लाल साहू एवं श्रीमती कमला बाई\nग्राम - डोंगरगढ़, जिला - राजनांदगांव (छः गः)",
         "groom_father": "श्री मनोहर लाल साहू",
         "groom_mother": "श्रीमती कमला बाई",
         "groom_grandparents": "स्व. श्री रामरतन साहू (दादा जी) एवं श्रीमती सुमित्रा देवी",
@@ -664,6 +706,7 @@ def get_demo_sample_data() -> Dict[str, Any]:
         "groom_state": "छत्तीसगढ़",
         "bride_name": "पूजा",
         "bride_name_en": "Pooja",
+        "bride_parichay": "सुपुत्री - श्री रमेश कुमार साहू\nग्राम - खैरागढ़, जिला - राजनांदगांव (छः गः)",
         "bride_father": "श्री रमेश कुमार साहू",
         "bride_mother": "",
         "bride_grandparents": "",
