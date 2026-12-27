@@ -2091,6 +2091,58 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  function hasLeadingPrefix(text, prefixes) {
+    const t = (text || '').trim();
+    if (!t) return false;
+    return prefixes.some(p => {
+      const esc = p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`^${esc}(?:\\b|[\\s\\-–:/,.]|$)`).test(t);
+    });
+  }
+
+  function buildParichayFromFields(side, dataObj) {
+    const isBride = side === 'bride';
+    const gpDef = isBride ? 'सुपौत्री' : 'सुपौत्र';
+    const pDef = isBride ? 'सुपुत्री' : 'सुपुत्र';
+    const gpPrefixes = ['सुपौत्र', 'पौत्र', 'प्रपौत्र', 'परपौत्र', 'नाती', 'नाति', 'दादा', 'दादी', 'नाना', 'नानी', 'सुपौत्री', 'पौत्री', 'प्रपौत्री', 'परपौत्री', 'नातिन'];
+    const pPrefixes = ['सुपुत्र', 'पुत्र', 'आत्मज', 'सुत', 'सुपुत्री', 'पुत्री', 'आत्मजा', 'सुता', 'माता', 'पिता'];
+    const addrPrefixes = ['ग्राम', 'पता', 'निवासी', 'निवास', 'निज निवास', 'वर निवास', 'वधू निवास', 'कन्या निवास', 'मु.', 'पो.', 'तह.', 'तहसील', 'थाना', 'ब्लॉक', 'जिला', 'साकिन', 'हॉल मुकाम', 'वार्ड', 'मोहल्ला', 'कॉलोनी', 'नगर'];
+
+    const gp = (dataObj[`${side}_grandparents`] || '').trim();
+    const fa = (dataObj[`${side}_father`] || '').trim();
+    const mo = (dataObj[`${side}_mother`] || '').trim();
+    const vi = (dataObj[`${side}_village`] || '').trim();
+    const di = (dataObj[`${side}_district`] || '').trim();
+
+    const lines = [];
+    if (gp) lines.push(hasLeadingPrefix(gp, gpPrefixes) ? gp : `${gpDef} - ${gp}`);
+    if (fa) {
+      lines.push(hasLeadingPrefix(fa, pPrefixes) ? fa : `${pDef} - ${fa}`);
+      if (mo) lines.push(mo);
+    } else if (mo) {
+      lines.push(hasLeadingPrefix(mo, pPrefixes) ? mo : `${pDef} - ${mo}`);
+    }
+    const loc = [];
+    if (vi) loc.push(hasLeadingPrefix(vi, addrPrefixes) ? vi : `ग्राम - ${vi}`);
+    if (di) loc.push(/^जिला(?:\b|[\s\-–:])/.test(di) ? di : `जिला - ${di}`);
+    if (loc.length) lines.push(loc.join(', '));
+    return lines.join('\n');
+  }
+
+  function syncParichayFromSplitInputs(side) {
+    const cap = side === 'bride' ? 'Bride' : 'Groom';
+    const elParichay = document.getElementById(`inp${cap}Parichay`);
+    if (!elParichay) return;
+    const val = (id) => (document.getElementById(id)?.value || '').trim();
+    elParichay.value = buildParichayFromFields(side, {
+      [`${side}_grandparents`]: val(`inp${cap}Grandparents`),
+      [`${side}_father`]: val(`inp${cap}Father`),
+      [`${side}_mother`]: val(`inp${cap}Mother`),
+      [`${side}_village`]: val(`inp${cap}Village`),
+      [`${side}_district`]: val(`inp${cap}District`),
+    });
+  }
+
   // Form Population
   function populateForm(data) {
     if (data.card_side) {
@@ -2119,6 +2171,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('inpGroomMother').value = data.groom_mother || '';
     document.getElementById('inpGroomVillage').value = data.groom_village || '';
     document.getElementById('inpGroomDistrict').value = data.groom_district || '';
+    if (document.getElementById('inpGroomParichay')) {
+      document.getElementById('inpGroomParichay').value = (data.groom_parichay || '').trim() || buildParichayFromFields('groom', data);
+    }
 
     if (document.getElementById('inpBrideGrandparents')) {
       document.getElementById('inpBrideGrandparents').value = data.bride_grandparents || '';
@@ -2127,6 +2182,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('inpBrideMother').value = data.bride_mother || '';
     document.getElementById('inpBrideVillage').value = data.bride_village || '';
     document.getElementById('inpBrideDistrict').value = data.bride_district || '';
+    if (document.getElementById('inpBrideParichay')) {
+      document.getElementById('inpBrideParichay').value = (data.bride_parichay || '').trim() || buildParichayFromFields('bride', data);
+    }
 
     // Events with exact card titles, dates, days (NO fake defaults, NO Time)
     for (let idx = 1; idx <= 5; idx++) {
@@ -2177,6 +2235,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  ['inpGroomGrandparents', 'inpGroomFather', 'inpGroomMother', 'inpGroomVillage', 'inpGroomDistrict'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => syncParichayFromSplitInputs('groom'));
+  });
+  ['inpBrideGrandparents', 'inpBrideFather', 'inpBrideMother', 'inpBrideVillage', 'inpBrideDistrict'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => syncParichayFromSplitInputs('bride'));
+  });
+
   // Gather Form Data (strictly exact values entered/scanned — NO fake defaults)
   function getFormData() {
     const val = (id) => (document.getElementById(id)?.value || '').trim();
@@ -2202,6 +2269,7 @@ document.addEventListener('DOMContentLoaded', () => {
       bride_name_en: brideEn,
       order_name: orderNameEn || 'Vivah',
 
+      groom_parichay: val('inpGroomParichay'),
       groom_father: val('inpGroomFather'),
       groom_mother: val('inpGroomMother'),
       groom_grandparents: val('inpGroomGrandparents'),
@@ -2209,6 +2277,7 @@ document.addEventListener('DOMContentLoaded', () => {
       groom_district: val('inpGroomDistrict'),
       groom_state: (val('inpGroomDistrict') === (weddingData.groom_district || '').trim()) ? (weddingData.groom_state || '') : '',
 
+      bride_parichay: val('inpBrideParichay'),
       bride_father: val('inpBrideFather'),
       bride_mother: val('inpBrideMother'),
       bride_grandparents: val('inpBrideGrandparents'),
@@ -2271,40 +2340,48 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Groom side details
+    // Groom side details (prefer exact verbatim parichay block when present)
     const elGgp = document.getElementById('previewGroomGrandparents');
-    if (elGgp) elGgp.textContent = data.groom_grandparents ? data.groom_grandparents : '';
-
     const elGp = document.getElementById('previewGroomParents');
-    if (elGp) {
-      const p1 = data.groom_father || '';
-      const p2 = data.groom_mother ? `\n${data.groom_mother}` : '';
-      elGp.textContent = `${p1}${p2}`.trim();
-    }
-
     const elGpl = document.getElementById('previewGroomPlace');
-    if (elGpl) {
-      const d = data.groom_district || '';
-      const parts = [data.groom_village || '', d].filter(Boolean);
-      elGpl.textContent = parts.join(', ');
+    if ((data.groom_parichay || '').trim()) {
+      if (elGgp) elGgp.textContent = '';
+      if (elGp) elGp.textContent = data.groom_parichay.trim();
+      if (elGpl) elGpl.textContent = '';
+    } else {
+      if (elGgp) elGgp.textContent = data.groom_grandparents ? data.groom_grandparents : '';
+      if (elGp) {
+        const p1 = data.groom_father || '';
+        const p2 = data.groom_mother ? `\n${data.groom_mother}` : '';
+        elGp.textContent = `${p1}${p2}`.trim();
+      }
+      if (elGpl) {
+        const d = data.groom_district || '';
+        const parts = [data.groom_village || '', d].filter(Boolean);
+        elGpl.textContent = parts.join(', ');
+      }
     }
 
-    // Bride side details
+    // Bride side details (prefer exact verbatim parichay block when present)
     const elBgp = document.getElementById('previewBrideGrandparents');
-    if (elBgp) elBgp.textContent = data.bride_grandparents ? data.bride_grandparents : '';
-
     const elBp = document.getElementById('previewBrideParents');
-    if (elBp) {
-      const p1 = data.bride_father || '';
-      const p2 = data.bride_mother ? `\n${data.bride_mother}` : '';
-      elBp.textContent = `${p1}${p2}`.trim();
-    }
-
     const elBpl = document.getElementById('previewBridePlace');
-    if (elBpl) {
-      const d = data.bride_district || '';
-      const parts = [data.bride_village || '', d].filter(Boolean);
-      elBpl.textContent = parts.join(', ');
+    if ((data.bride_parichay || '').trim()) {
+      if (elBgp) elBgp.textContent = '';
+      if (elBp) elBp.textContent = data.bride_parichay.trim();
+      if (elBpl) elBpl.textContent = '';
+    } else {
+      if (elBgp) elBgp.textContent = data.bride_grandparents ? data.bride_grandparents : '';
+      if (elBp) {
+        const p1 = data.bride_father || '';
+        const p2 = data.bride_mother ? `\n${data.bride_mother}` : '';
+        elBp.textContent = `${p1}${p2}`.trim();
+      }
+      if (elBpl) {
+        const d = data.bride_district || '';
+        const parts = [data.bride_village || '', d].filter(Boolean);
+        elBpl.textContent = parts.join(', ');
+      }
     }
 
     // Events list (No Time)
