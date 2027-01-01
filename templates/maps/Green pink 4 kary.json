@@ -1,0 +1,66 @@
+{
+  "layers": {
+    "pariwar": "10225954",
+    "pariwar_name_only": true,
+    "preserve_font_scale": true,
+    "sang": "10225971",
+    "big_name_top": "10225972",
+    "big_name_bottom": "10225970",
+    "big_name_1": "10225972",
+    "big_name_2": "10225970",
+    "groom_honorific": "10225961",
+    "groom_slide_name": "10225960",
+    "groom_details": "102391642",
+    "bride_honorific": "10225959",
+    "bride_slide_name": "102391649",
+    "bride_details": "102391650",
+    "venue_header": "102402609",
+    "venue_gram": "102402608",
+    "venue_include_district": true,
+    "vinit_header": "102402614",
+    "vinit_details": "102402613",
+    "branding": "102402655",
+    "slide1_photo_group": "10225968",
+    "slide1_photo_shape": "102402626",
+    "slide2_photo_group": "10225969",
+    "slide2_photo_shape": "102402627",
+    "slide3_photo_group": "10225982",
+    "slide3_photo_shape": "102402620"
+  },
+  "person_slides": [
+    {
+      "startTime": 16266,
+      "honorific_id": "10225961",
+      "name_id": "10225960",
+      "details_id": "102391642"
+    },
+    {
+      "startTime": 20900,
+      "honorific_id": "10225959",
+      "name_id": "102391649",
+      "details_id": "102391650"
+    }
+  ],
+  "ceremonies": [
+    {
+      "type": "combined_inline",
+      "title_id": "102391663",
+      "date_day_id": "102391662"
+    },
+    {
+      "type": "combined_inline",
+      "title_id": "102391676",
+      "date_day_id": "102391675"
+    },
+    {
+      "type": "combined_inline",
+      "title_id": "102391681",
+      "date_day_id": "102391680"
+    },
+    {
+      "type": "combined_inline",
+      "title_id": "102402617",
+      "date_day_id": "102402616"
+    }
+  ]
+}
